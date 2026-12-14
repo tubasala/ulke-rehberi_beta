@@ -170,9 +170,9 @@ export default {
   'contact.name': 'Ad soyad',
   'contact.email': 'E-posta',
   'contact.message': 'Mesaj',
-  'contact.submit': 'Formu kontrol et',
+  'contact.submit': 'Gönder',
   'contact.errors.name': 'Lütfen en az 2 karakterlik bir ad gir.',
   'contact.errors.email': 'Geçerli bir e-posta adresi gir (ör. ad@site.com).',
   'contact.errors.message': 'Mesaj en az 10 karakter olmalı.',
-  'contact.success': 'Teşekkürler! Form geçerli. Bu bir demo olduğu için mesaj gönderilmedi ve taslak silindi.'
+  'contact.success': 'Teşekkürler, formun başarıyla gönderildi! Not: Bu statik bir ders projesi olduğu için mesaj bir sunucuya iletilmez; taslağın silindi.'
 };

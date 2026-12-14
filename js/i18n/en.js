@@ -169,9 +169,9 @@ export default {
   'contact.name': 'Full name',
   'contact.email': 'E-mail',
   'contact.message': 'Message',
-  'contact.submit': 'Check the form',
+  'contact.submit': 'Send',
   'contact.errors.name': 'Please enter a name of at least 2 characters.',
   'contact.errors.email': 'Enter a valid e-mail address (e.g. name@site.com).',
   'contact.errors.message': 'The message must be at least 10 characters long.',
-  'contact.success': 'Thank you! The form is valid. As this is a demo, nothing was sent and your draft was cleared.'
+  'contact.success': 'Thank you, your form was submitted successfully! Note: this is a static course project, so the message is not delivered to a server; your draft was cleared.'
 };

@@ -99,15 +99,16 @@ test.describe('contact', () => {
       const offSite = new URL(request.url()).origin !== new URL(page.url()).origin;
       if (request.method() !== 'GET' || offSite) requests.push(`${request.method()} ${request.url()}`);
     });
-    await page.getByRole('button', { name: 'Check the form' }).click();
+    await page.getByRole('button', { name: 'Send' }).click();
     await expect(page.getByLabel('Full name')).toHaveAttribute('aria-invalid', 'true');
     await expect(page.getByLabel('Full name')).toBeFocused();
     await expect(page.locator('#nameError')).toHaveText('Please enter a name of at least 2 characters.');
     await page.getByLabel('Full name').fill('Ada Lovelace');
     await page.getByLabel('E-mail').fill('ada@example.com');
     await page.getByLabel('Message', { exact: true }).fill('A helpful suggestion.');
-    await page.getByRole('button', { name: 'Check the form' }).click();
-    await expect(page.locator('#formStatus')).toContainText('nothing was sent');
+    await page.getByRole('button', { name: 'Send' }).click();
+    await expect(page.locator('#formStatus')).toContainText('submitted successfully');
+    await expect(page.locator('#formStatus')).toContainText('not delivered to a server');
     expect(requests).toEqual([]);
   });
 
@@ -223,4 +224,20 @@ test('opening index.html from disk explains why the page is empty and links to t
 test('served over http, the file notice is not shown', async ({ page }) => {
   await page.goto('/index.html');
   await expect(page.locator('.file-notice')).toHaveCount(0);
+});
+
+test('contact: without JavaScript the browser still enforces the validation attributes', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/contact.html');
+  expect(await page.locator('#contactForm').evaluate(form => /** @type {HTMLFormElement} */ (form).noValidate)).toBe(false);
+  expect(await page.locator('#email').evaluate(input => /** @type {HTMLInputElement} */ (input).checkValidity())).toBe(false);
+  await context.close();
+});
+
+test('data: a failed data.json request shows an error message instead of an empty page', async ({ page }) => {
+  await page.route('**/data.json', route => route.fulfill({ status: 500, body: '' }));
+  await page.goto('/countries.html?lang=en');
+  await expect(page.locator('#countryStatus')).toHaveText('Country data could not be loaded. Check your connection and reload the page.');
+  await expect(page.locator('#countryStatus')).toHaveClass(/err/);
 });

@@ -63,7 +63,7 @@
 
     <section aria-labelledby="formTitle">
     <h2 id="formTitle" data-i18n="contact.formTitle">Mesaj formu</h2>
-    <form id="contactForm" novalidate>
+    <form id="contactForm">
       <div class="field">
         <label for="name" data-i18n="contact.name">Ad soyad</label>
         <input id="name" name="name" type="text" required minlength="2" autocomplete="name" aria-describedby="nameError">
@@ -79,7 +79,7 @@
         <textarea id="message" name="message" rows="5" required minlength="10" aria-describedby="messageError"></textarea>
         <span id="messageError" class="error"></span>
       </div>
-      <button class="btn" type="submit" data-i18n="contact.submit">Formu kontrol et</button>
+      <button class="btn" type="submit" data-i18n="contact.submit">Gönder</button>
       <p id="formStatus" class="ok" role="status"></p>
     </form>
     </section>

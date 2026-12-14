@@ -41,6 +41,10 @@ export function mountContactPage({ store, i18n }) {
     } catch { /* a corrupt draft is ignored */ }
   }
 
+  // Progressive enhancement: without JavaScript the browser checks the required/minlength/email
+  // attributes itself; with it, our messages replace the browser bubbles and sit next to each field.
+  form.noValidate = true;
+
   form.addEventListener('input', (/** @type {Event} */ event) => {
     store.set(DRAFT_KEY, JSON.stringify(values()));
     const field = /** @type {ContactField} */ (/** @type {HTMLInputElement} */ (event.target).id);
