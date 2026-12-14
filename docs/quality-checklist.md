@@ -82,8 +82,8 @@ Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit th
 
 | Item | Verified by | Status |
 |---|---|---|
-| Lint (JS, CSS, HTML) and type check pass | `npm run check` | 🟡 |
+| Lint (JS, CSS, HTML) and type check pass | `npm run check` | ✅ |
 | Unit tests for core, adapters, i18n, data | `npm test` | ✅ |
-| End-to-end tests for every page | accessibility suite covers every page; feature tests follow | 🟡 |
-| CI runs all checks on push and pull request | GitHub Actions | ⬜ |
+| End-to-end tests for every page | tests/e2e/features.spec.js, accessibility, security | ✅ |
+| CI runs all checks on push and pull request | .github/workflows/ci.yml; deploy waits for it | ✅ |
 | Licence and changelog | review | ⬜ |

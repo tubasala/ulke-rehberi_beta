@@ -1,9 +1,12 @@
-# Publishes site/ (and only site/) to GitHub Pages. See docs/adr/0008-separate-site-from-tooling.md.
+# Publishes site/ (and only site/) to GitHub Pages after CI has passed on main.
+# See docs/adr/0008-separate-site-from-tooling.md.
 # One-time setup: Settings → Pages → Source: "GitHub Actions".
 name: Deploy to GitHub Pages
 
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
@@ -18,12 +21,16 @@ concurrency:
 
 jobs:
   deploy:
+    # Manual runs always deploy; automatic runs only when CI succeeded on a push to main
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
