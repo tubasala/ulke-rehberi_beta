@@ -43,5 +43,6 @@ export const PAGES = [
   { path: 'countries.html', ready: '#grid li' },
   { path: 'oyun.html', ready: '#options button' },
   { path: 'karsilastir.html', ready: '#cmp:not([hidden])' },
-  { path: 'contact.html', ready: '#contactForm' }
+  { path: 'contact.html', ready: '#contactForm' },
+  { path: '404.html', ready: 'h1' }
 ];

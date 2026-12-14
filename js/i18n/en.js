@@ -90,6 +90,12 @@ export default {
   'places.title': '5 places you must see',
   'places.date': 'Selection for {date}. The list changes every day.',
 
+  // Not found
+  'notFound.title': 'World Guide – Page not found',
+  'notFound.heading': 'Page not found',
+  'notFound.text': 'The page you are looking for may have moved or never existed.',
+  'notFound.home': 'Back to the home page',
+
   // Countries
   'countries.title': 'World Guide – Countries',
   'countries.description': 'Search countries by name, filter by continent and sort by population.',

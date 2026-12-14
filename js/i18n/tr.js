@@ -91,6 +91,12 @@ export default {
   'places.title': 'Mutlaka görmeniz gereken 5 yer',
   'places.date': '{date} seçkisi. Liste her gün yenilenir.',
 
+  // Not found
+  'notFound.title': 'Dünya Rehberi – Sayfa bulunamadı',
+  'notFound.heading': 'Sayfa bulunamadı',
+  'notFound.text': 'Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.',
+  'notFound.home': 'Ana sayfaya dön',
+
   // Countries
   'countries.title': 'Dünya Rehberi – Ülkeler',
   'countries.description': 'Ülkeleri ada göre ara, kıtaya göre filtrele, nüfusa göre sırala.',
