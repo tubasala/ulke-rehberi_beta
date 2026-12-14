@@ -14,7 +14,8 @@ const FORECAST = 'https://api.open-meteo.com/v1/forecast';
 export function createWeatherService({ fetchImpl } = {}) {
   return {
     async getCurrent(city, countryCode) {
-      const geoParams = new URLSearchParams({ name: city, country_code: countryCode, count: '1' });
+      // The geocoding API reads `countryCode`; an unknown parameter such as `country_code` is silently ignored
+      const geoParams = new URLSearchParams({ name: city, countryCode, count: '1' });
       const place = (await fetchJson(`${GEOCODING}?${geoParams}`, { fetchImpl })).results?.[0];
       if (!place) return null;
       const params = new URLSearchParams({

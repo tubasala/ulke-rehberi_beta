@@ -18,7 +18,7 @@ test('weather: geocodes the capital within its country, then reads current condi
   });
   const weather = await createWeatherService({ fetchImpl }).getCurrent('Bishkek', 'KG');
   assert.deepEqual(weather, { temperature: -12.4, code: 45 });
-  assert.match(calls[0], /name=Bishkek&country_code=KG&count=1/);
+  assert.match(calls[0], /name=Bishkek&countryCode=KG&count=1/);
   assert.match(calls[1], /latitude=42.87&longitude=74.59/);
 });
 
