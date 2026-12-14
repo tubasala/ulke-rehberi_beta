@@ -41,8 +41,8 @@ export { expect };
 export const PAGES = [
   { path: 'index.html', ready: '#dCard:not([hidden])' },
   { path: 'countries.html', ready: '#grid li' },
-  { path: 'oyun.html', ready: '#options button' },
-  { path: 'karsilastir.html', ready: '#cmp:not([hidden])' },
+  { path: 'quiz.html', ready: '#options button' },
+  { path: 'compare.html', ready: '#cmp:not([hidden])' },
   { path: 'contact.html', ready: '#contactForm' },
   { path: '404.html', ready: 'h1' }
 ];

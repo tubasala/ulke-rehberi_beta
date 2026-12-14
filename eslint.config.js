@@ -19,8 +19,8 @@ export default [
     }
   },
   {
-    // Runs before first paint as a classic script, so it cannot be a module
-    files: ['site/assets/js/theme-init.js'],
+    // Classic scripts in <head> (they must run before first paint or before the page renders)
+    files: ['site/assets/js/theme-init.js', 'site/assets/js/redirect.js'],
     languageOptions: { sourceType: 'script' }
   },
   {

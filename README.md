@@ -29,8 +29,8 @@ desteği (WCAG 2.2 AA) vardır. Ders gereksinimlerinin hangi dosyada karşıland
 |---|---|
 | `index.html` | Country of the day (same for everyone on a given date) with live weather in its capital; dotted globe saying hello in 20 languages (pausable); 8 world clocks; five little-known facts with credited Wikipedia photos and sources; five must-see places that change daily |
 | `countries.html` | Search in Turkish or English, with or without diacritics; filter by continent; sort by name or population; details dialog with neighbours and places to visit; state kept in the URL |
-| `oyun.html` | 10-question flag quiz; look-alike flags never appear together; best score saved |
-| `karsilastir.html` | Two countries side by side: population, share aged 0–14, life expectancy, live local time, languages, currencies, neighbours; shareable URL |
+| `quiz.html` | 10-question flag quiz; look-alike flags never appear together; best score saved |
+| `compare.html` | Two countries side by side: population, share aged 0–14, life expectancy, live local time, languages, currencies, neighbours; shareable URL |
 | `contact.html` | Validated form with accessible error messages and a saved draft (demo: nothing is sent) |
 
 Everywhere: Turkish and English (`?lang=en`), light and dark theme following the system,

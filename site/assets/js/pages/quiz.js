@@ -1,4 +1,4 @@
-// Composition root for oyun.html (the file name is a public URL and stays Turkish).
+// Composition root for quiz.html.
 import { createLocalStore } from '../adapters/storage.js';
 import { createCountryRepository } from '../adapters/country-repository.js';
 import { initShell } from '../ui/shell.js';

@@ -8,9 +8,9 @@ const out = new URL('../docs/screenshots/', import.meta.url);
 const SHOTS = [
   { name: 'home-desktop', path: '/index.html?lang=tr', device: { viewport: { width: 1280, height: 800 } } },
   { name: 'countries-desktop', path: '/countries.html?lang=tr', device: { viewport: { width: 1280, height: 800 } } },
-  { name: 'compare-desktop-dark', path: '/karsilastir.html?lang=en', device: { viewport: { width: 1280, height: 800 }, colorScheme: 'dark' } },
+  { name: 'compare-desktop-dark', path: '/compare.html?lang=en', device: { viewport: { width: 1280, height: 800 }, colorScheme: 'dark' } },
   { name: 'home-phone', path: '/index.html?lang=tr', device: devices['iPhone 13'] },
-  { name: 'quiz-phone', path: '/oyun.html?lang=en', device: devices['iPhone 13'] }
+  { name: 'quiz-phone', path: '/quiz.html?lang=en', device: devices['iPhone 13'] }
 ];
 
 await mkdir(out, { recursive: true });

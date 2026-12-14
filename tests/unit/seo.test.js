@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 export const SITE = 'https://tubasala.github.io/ulke-rehberi/';
-const PAGES = ['index.html', 'countries.html', 'oyun.html', 'karsilastir.html', 'contact.html'];
+const PAGES = ['index.html', 'countries.html', 'quiz.html', 'compare.html', 'contact.html'];
 const root = new URL('../../site/', import.meta.url);
 const read = (/** @type {string} */ file) => readFile(new URL(file, root), 'utf8');
 

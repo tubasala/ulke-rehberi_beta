@@ -13,16 +13,16 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi/countries.html"/>
   </url>
   <url>
-    <loc>https://tubasala.github.io/ulke-rehberi/oyun.html</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi/oyun.html?lang=tr"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi/oyun.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi/oyun.html"/>
+    <loc>https://tubasala.github.io/ulke-rehberi/quiz.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi/quiz.html?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi/quiz.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi/quiz.html"/>
   </url>
   <url>
-    <loc>https://tubasala.github.io/ulke-rehberi/karsilastir.html</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi/karsilastir.html?lang=tr"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi/karsilastir.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi/karsilastir.html"/>
+    <loc>https://tubasala.github.io/ulke-rehberi/compare.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi/compare.html?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi/compare.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi/compare.html"/>
   </url>
   <url>
     <loc>https://tubasala.github.io/ulke-rehberi/contact.html</loc>

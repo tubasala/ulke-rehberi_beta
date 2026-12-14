@@ -1,6 +1,6 @@
 # 0007. Language policy: English for code, Turkish-first UI
 
-- Status: Accepted
+- Status: Superseded in part by [0009](0009-english-urls-and-storage-keys.md) (URLs and storage keys)
 - Date: 2026-12-14
 
 ## Context

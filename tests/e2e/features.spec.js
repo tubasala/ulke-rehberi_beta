@@ -39,7 +39,7 @@ test.describe('countries', () => {
 
 test.describe('compare', () => {
   test('defaults to Türkiye and Japan, highlights the higher value and keeps the pair in the URL', async ({ page }) => {
-    await page.goto('/karsilastir.html?lang=en');
+    await page.goto('/compare.html?lang=en');
     await expect(page.locator('#hA')).toHaveText('Türkiye');
     await expect(page.locator('#hB')).toHaveText('Japan');
     await expect(page).toHaveURL(/a=TUR&b=JPN/);
@@ -48,7 +48,7 @@ test.describe('compare', () => {
   });
 
   test('late indicator responses still fill the table (race regression)', async ({ page }) => {
-    await page.goto('/karsilastir.html?lang=en');
+    await page.goto('/compare.html?lang=en');
     await expect(page.locator('#cmpBody')).not.toContainText('Loading…');
     // Delay the World Bank answer for Germany so the second change happens while it is pending
     await page.route(/api\.worldbank\.org\/v2\/country\/DEU\//, async route => {
@@ -63,7 +63,7 @@ test.describe('compare', () => {
 
 test.describe('quiz', () => {
   test('a full round ends with a score and saves it as the best score when above zero', async ({ page }) => {
-    await page.goto('/oyun.html?lang=en');
+    await page.goto('/quiz.html?lang=en');
     for (let question = 1; question <= 10; question++) {
       await expect(page.locator('#progress')).toHaveText(`Question ${question} of 10`);
       await page.locator('#options button').first().click();
@@ -79,7 +79,7 @@ test.describe('quiz', () => {
   });
 
   test('answering marks the correct option, and a wrong choice when there is one', async ({ page }) => {
-    await page.goto('/oyun.html?lang=en');
+    await page.goto('/quiz.html?lang=en');
     await page.locator('#options button').first().click();
     const feedback = await page.locator('#feedback').textContent();
     await expect(page.locator('#options .right')).toHaveCount(1);
@@ -172,7 +172,7 @@ test.describe('site shell', () => {
     /** @type {string[]} */
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto('/oyun.html');
+    await page.goto('/quiz.html');
     await expect(page.locator('#options button')).toHaveCount(4);
     await page.locator('#themeBtn').click();
     await expect(page.locator('html')).toHaveClass(/dark/);
@@ -195,9 +195,19 @@ test('storage: values saved under the old Turkish keys are kept after the rename
     localStorage.setItem('dil', 'en');
     localStorage.setItem('bayrakEnYuksek', '9');
   });
-  await page.goto('/oyun.html');
+  await page.goto('/quiz.html');
   await expect(page.locator('html')).toHaveClass(/dark/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('#best')).toHaveText('Best: 9');
   expect(await page.evaluate(() => [localStorage.getItem('tema'), localStorage.getItem('theme')])).toEqual([null, 'dark']);
+});
+
+test('redirects: old Turkish page addresses forward to the English ones with their parameters', async ({ page }) => {
+  await page.goto('/oyun.html?lang=en');
+  await expect(page).toHaveURL(/\/quiz\.html\?lang=en$/);
+  await expect(page.locator('h1')).toHaveText('Flag quiz');
+  await page.goto('/karsilastir.html?a=DEU&b=FRA');
+  await expect(page).toHaveURL(/\/compare\.html\?a=DEU&b=FRA/);
+  // English stays selected from the first visit (saved preference)
+  await expect(page.locator('#hA')).toHaveText('Germany');
 });

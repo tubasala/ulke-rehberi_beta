@@ -54,7 +54,8 @@ Use the matching skill for each kind of work; they encode this repository's work
 
 - `localStorage` key names live in `site/assets/js/core/storage-keys.js`. The old Turkish keys are
   migrated once by `adapters/storage.js`; renaming a key needs another entry in `LEGACY_STORAGE_KEYS`.
-- Public page file names (`oyun.html`, `karsilastir.html`) are URLs; do not rename them.
+- Page file names are public URLs. `oyun.html` and `karsilastir.html` are redirects to `quiz.html`
+  and `compare.html` for old links ([ADR 0009](docs/adr/0009-english-urls-and-storage-keys.md)); keep them.
 - `site/assets/data/countries.json` is a snapshot ([ADR 0004](docs/adr/0004-local-country-snapshot.md)); some
   territories have `population: null`, empty `capital`, `languages` or `currencies`.
 - A new external host must be added to the CSP `<meta>` in every HTML page, or requests fail.
