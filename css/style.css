@@ -150,3 +150,6 @@ html:has(.dialog[open]){overflow:hidden}
 .compare .compare-flag{width:6rem;border-radius:4px;border:1px solid var(--line)}
 .score-bar h2.score-item{font:inherit;font-weight:700;margin:0}
 .feedback{min-height:1.6em;font-weight:700}
+.notice{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:var(--r);padding:.8rem 1rem}
+[aria-invalid="true"]{border-color:#b3261e}
+html.dark [aria-invalid="true"]{border-color:#ffb4a8}

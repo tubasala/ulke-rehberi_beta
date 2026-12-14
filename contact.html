@@ -1,12 +1,68 @@
-<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><title>Dünya Rehberi – İletişim</title></head><body>
-<header class="site-header"><a class="brand" href="index.html">Dünya Rehberi</a>
-<button id="menuBtn" class="icon-btn menu-btn" aria-label="Menüyü aç/kapat" aria-expanded="false">☰</button>
-<nav id="mainNav" aria-label="Ana menü"><a href="index.html">Ana sayfa</a><a href="countries.html">Ülkeler</a><a href="contact.html" class="active" aria-current="page">İletişim</a>
-<a href="oyun.html">Bayrak oyunu</a><a href="karsilastir.html">Karşılaştır</a><button id="themeBtn" class="icon-btn" aria-label="Karanlık modu aç/kapat">◐</button></nav></header>
-<main class="wrap narrow"><h1>İletişim</h1><p>Öneri ya da eklememizi istediğin bir ülke özelliği varsa yaz.</p>
-<form id="contactForm" novalidate>
-<div class="field"><label for="name">Ad soyad</label><input id="name" name="name" type="text" required minlength="2" autocomplete="name"><span class="error" id="nameErr"></span></div>
-<div class="field"><label for="email">E-posta</label><input id="email" name="email" type="email" required autocomplete="email"><span class="error" id="emailErr"></span></div>
-<div class="field"><label for="message">Mesaj</label><textarea id="message" name="message" rows="5" required minlength="10"></textarea><span class="error" id="messageErr"></span></div>
-<button class="btn" type="submit">Mesajı gönder</button><p id="formOk" class="ok" role="status"></p></form></main>
-<footer class="site-footer"><p>Veriler: REST Countries, Open-Meteo, Vikipedi ve Dünya Bankası. CEN303 Final Projesi.</p></footer><script src="js/common.js"></script><script src="js/contact.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="contact.title">Dünya Rehberi – İletişim</title>
+  <meta name="description" content="Öneri ya da eklenmesini istediğin bir ülke özelliği için yaz." data-i18n-attr="content:contact.description">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#2D5A27">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme-init.js"></script>
+  <script type="module" src="js/pages/contact.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="site.skip">İçeriğe geç</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" data-i18n="site.name">Dünya Rehberi</a>
+    <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç/kapat" data-i18n-attr="aria-label:nav.toggle">☰</button>
+    <nav id="mainNav" class="main-nav" aria-label="Ana menü" data-i18n-attr="aria-label:nav.label">
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="nav.home">Ana sayfa</a></li>
+        <li><a href="countries.html" data-i18n="nav.countries">Ülkeler</a></li>
+        <li><a href="oyun.html" data-i18n="nav.quiz">Bayrak oyunu</a></li>
+        <li><a href="karsilastir.html" data-i18n="nav.compare">Karşılaştır</a></li>
+        <li><a href="contact.html" aria-current="page" data-i18n="nav.contact">İletişim</a></li>
+      </ul>
+      <div class="nav-tools">
+        <a id="langSwitch" class="icon-btn" href="?lang=en" hreflang="en" lang="en" data-i18n="lang.switch">English</a>
+        <button id="themeBtn" class="icon-btn" type="button" aria-pressed="false" aria-label="Karanlık mod" data-i18n-attr="aria-label:theme.toggle">◐</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap narrow" tabindex="-1">
+    <h1 data-i18n="contact.heading">İletişim</h1>
+    <p data-i18n="contact.intro">Öneri ya da eklememizi istediğin bir ülke özelliği varsa yaz.</p>
+    <p class="notice" data-i18n="contact.demoNotice">Bu site statik bir ders projesidir: form doğrulamayı gösterir, ancak mesajı hiçbir yere göndermez.</p>
+
+    <form id="contactForm" novalidate>
+      <div class="field">
+        <label for="name" data-i18n="contact.name">Ad soyad</label>
+        <input id="name" name="name" type="text" required minlength="2" autocomplete="name" aria-describedby="nameErr">
+        <span id="nameErr" class="error"></span>
+      </div>
+      <div class="field">
+        <label for="email" data-i18n="contact.email">E-posta</label>
+        <input id="email" name="email" type="email" required autocomplete="email" spellcheck="false" aria-describedby="emailErr">
+        <span id="emailErr" class="error"></span>
+      </div>
+      <div class="field">
+        <label for="message" data-i18n="contact.message">Mesaj</label>
+        <textarea id="message" name="message" rows="5" required minlength="10" aria-describedby="messageErr"></textarea>
+        <span id="messageErr" class="error"></span>
+      </div>
+      <button class="btn" type="submit" data-i18n="contact.submit">Formu kontrol et</button>
+      <p id="formOk" class="ok" role="status"></p>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.credits">Veriler: REST Countries, Open-Meteo, Vikipedi ve Dünya Bankası. CEN303 final projesi.</p>
+  </footer>
+</body>
+</html>
