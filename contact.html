@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><title>Dünya Rehberi – İletişim</title></head><body>
+<header class="site-header"><a class="brand" href="index.html">Dünya Rehberi</a>
+<button id="menuBtn" class="icon-btn menu-btn" aria-label="Menüyü aç/kapat" aria-expanded="false">☰</button>
+<nav id="mainNav" aria-label="Ana menü"><a href="index.html">Ana sayfa</a><a href="countries.html">Ülkeler</a><a href="contact.html" class="active" aria-current="page">İletişim</a>
+<a href="oyun.html">Bayrak oyunu</a><a href="karsilastir.html">Karşılaştır</a><button id="themeBtn" class="icon-btn" aria-label="Karanlık modu aç/kapat">◐</button></nav></header>
+<main class="wrap narrow"><h1>İletişim</h1><p>Öneri ya da eklememizi istediğin bir ülke özelliği varsa yaz.</p>
+<form id="contactForm" novalidate>
+<div class="field"><label for="name">Ad soyad</label><input id="name" name="name" type="text" required minlength="2" autocomplete="name"><span class="error" id="nameErr"></span></div>
+<div class="field"><label for="email">E-posta</label><input id="email" name="email" type="email" required autocomplete="email"><span class="error" id="emailErr"></span></div>
+<div class="field"><label for="message">Mesaj</label><textarea id="message" name="message" rows="5" required minlength="10"></textarea><span class="error" id="messageErr"></span></div>
+<button class="btn" type="submit">Mesajı gönder</button><p id="formOk" class="ok" role="status"></p></form></main>
+<footer class="site-footer"><p>Veriler: REST Countries, Open-Meteo, Vikipedi ve Dünya Bankası. CEN303 Final Projesi.</p></footer><script src="js/common.js"></script><script src="js/contact.js"></script></body></html>

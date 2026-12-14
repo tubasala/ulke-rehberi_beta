@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><title>Dünya Rehberi – Ülkeler</title></head><body>
+<header class="site-header"><a class="brand" href="index.html">Dünya Rehberi</a>
+<button id="menuBtn" class="icon-btn menu-btn" aria-label="Menüyü aç/kapat" aria-expanded="false">☰</button>
+<nav id="mainNav" aria-label="Ana menü"><a href="index.html">Ana sayfa</a><a href="countries.html" class="active" aria-current="page">Ülkeler</a><a href="contact.html">İletişim</a>
+<a href="oyun.html">Bayrak oyunu</a><a href="karsilastir.html">Karşılaştır</a><button id="themeBtn" class="icon-btn" aria-label="Karanlık modu aç/kapat">◐</button></nav></header>
+<main class="wrap">
+<h1>Ülkeler</h1>
+<form class="controls" id="controls" role="search">
+<div><label for="search">Ülke ara</label><input id="search" type="search" placeholder="Örn. Japan"></div>
+<div><label for="region">Kıta</label><select id="region"><option value="">Tümü</option><option>Africa</option><option>Americas</option><option>Asia</option><option>Europe</option><option>Oceania</option><option>Antarctic</option></select></div>
+<div><label for="sort">Sırala</label><select id="sort"><option value="name">Ada göre (A-Z)</option><option value="popDesc">Nüfus (çoktan aza)</option><option value="popAsc">Nüfus (azdan çoğa)</option></select></div>
+</form>
+<div class="layout"><section aria-label="Ülke listesi"><p id="status" class="status" role="status" aria-live="polite">Ülkeler yükleniyor…</p><div id="grid" class="grid"></div></section>
+</div>
+</main>
+<div id="modal" class="modal" hidden><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle"><button id="modalClose" class="icon-btn close" aria-label="Kapat">✕</button><div id="modalBody"></div></div></div>
+<footer class="site-footer"><p>Veriler: REST Countries, Open-Meteo, Vikipedi ve Dünya Bankası. CEN303 Final Projesi.</p></footer><script src="js/common.js"></script><script src="js/countries.js"></script></body></html>
