@@ -86,4 +86,4 @@ Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit th
 | Unit tests for core, adapters, i18n, data | `npm test` | ✅ |
 | End-to-end tests for every page | tests/e2e/features.spec.js, accessibility, security | ✅ |
 | CI runs all checks on push and pull request | .github/workflows/ci.yml; deploy waits for it | ✅ |
-| Licence and changelog | review | ⬜ |
+| Licence and changelog | CHANGELOG.md added; licence is the author's choice | 🟡 |

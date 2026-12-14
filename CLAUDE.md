@@ -52,7 +52,7 @@ Use the matching skill for each kind of work; they encode this repository's work
 
 ## Gotchas
 
-- Keep existing `localStorage` keys (`tema`, `bayrakEnYuksek`, `iletisimTaslak`) so saved user
+- Keep existing `localStorage` keys (`tema`, `dil`, `bayrakEnYuksek`, `iletisimTaslak`) so saved user
   preferences survive.
 - Public page file names (`oyun.html`, `karsilastir.html`) are URLs; do not rename them.
 - `site/assets/data/countries.json` is a snapshot ([ADR 0004](docs/adr/0004-local-country-snapshot.md)); some
