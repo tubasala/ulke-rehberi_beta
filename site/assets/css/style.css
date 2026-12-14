@@ -110,6 +110,14 @@ a {
   color: inherit;
 }
 
+/* Form controls do not inherit the page font by default */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
 img {
   max-width: 100%;
 }
