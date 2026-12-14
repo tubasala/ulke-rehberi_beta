@@ -14,14 +14,15 @@ const PHOTO_LIMIT = 4;
 const PLACES_PER_DAY = 5;
 
 /**
- * Small flag and country name line; the flag is decorative because the name follows it.
+ * Small flag and country name line.
  * @param {string[]} countryCodes
  * @param {I18n} i18n
  */
 function countryLine(countryCodes, i18n) {
   const line = el('p', null, 'news-meta');
   for (const code of countryCodes) {
-    line.append(image(`https://flagcdn.com/w40/${code.toLowerCase()}.png`, '', { lazy: true }));
+    const flagAlt = i18n.t('common.flagAlt', { country: i18n.countryNameFromCode(code) });
+    line.append(image(`https://flagcdn.com/w40/${code.toLowerCase()}.png`, flagAlt, { lazy: true }));
   }
   line.append(el('span', countryCodes.map(code => i18n.countryNameFromCode(code)).join(', ')));
   return line;

@@ -105,7 +105,7 @@ test.describe('contact', () => {
     await expect(page.locator('#nameErr')).toHaveText('Please enter a name of at least 2 characters.');
     await page.getByLabel('Full name').fill('Ada Lovelace');
     await page.getByLabel('E-mail').fill('ada@example.com');
-    await page.getByLabel('Message').fill('A helpful suggestion.');
+    await page.getByLabel('Message', { exact: true }).fill('A helpful suggestion.');
     await page.getByRole('button', { name: 'Check the form' }).click();
     await expect(page.locator('#formOk')).toContainText('nothing was sent');
     expect(requests).toEqual([]);

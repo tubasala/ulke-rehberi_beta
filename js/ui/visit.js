@@ -23,7 +23,7 @@ function placeCard(name, { placeInfo, i18n }) {
       if (!info) { text.textContent = t('visit.none'); return; }
       text.textContent = info.extract;
       if (info.image) {
-        item.prepend(image(info.image, '', { lazy: true }));
+        item.prepend(image(info.image, t('visit.photoAlt', { place: name }), { lazy: true }));
         item.classList.remove('no-img');
       }
       if (info.url) body.append(externalLink(info.url, t('common.readOnWikipedia')));

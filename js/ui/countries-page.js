@@ -70,8 +70,7 @@ export async function mountCountriesPage({ repository, placeInfo, i18n }) {
       el('p', `${t('field.population')}: ${i18n.formatNumber(country.population)}`),
       el('p', `${t('field.language')}: ${languages.join(', ') || '—'}`),
       actions);
-    // The flag is decorative here: the country name is the card heading
-    article.append(image(country.flag, '', { lazy: true }), body);
+    article.append(image(country.flag, t('common.flagAlt', { country: nameOf(country) }), { lazy: true }), body);
     item.append(article);
     return item;
   }

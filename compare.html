@@ -60,7 +60,9 @@
     <p data-i18n="compare.intro">İki ülke seç, bilgilerini yan yana gör.</p>
     <p id="status" class="status" role="status" data-i18n="common.loading">Yükleniyor…</p>
 
-    <div class="pickers">
+    <section aria-labelledby="pickersTitle">
+      <h2 id="pickersTitle" class="sr-only" data-i18n="compare.pickersTitle">Ülkeleri seç</h2>
+      <div class="pickers">
       <div>
         <label for="selA" data-i18n="compare.first">1. ülke</label>
         <select id="selA" name="a"></select>
@@ -69,9 +71,12 @@
         <label for="selB" data-i18n="compare.second">2. ülke</label>
         <select id="selB" name="b"></select>
       </div>
-    </div>
+      </div>
+    </section>
 
-    <div class="table-wrap">
+    <section aria-labelledby="resultTitle">
+      <h2 id="resultTitle" class="sr-only" data-i18n="compare.resultTitle">Karşılaştırma</h2>
+      <div class="table-wrap">
       <table id="cmp" class="compare" hidden>
         <caption data-i18n="compare.caption">Seçilen iki ülkenin karşılaştırması. Vurgulu hücre daha yüksek değeri gösterir.</caption>
         <thead>
@@ -83,7 +88,8 @@
         </thead>
         <tbody id="cmpBody"></tbody>
       </table>
-    </div>
+      </div>
+    </section>
     <p class="status" data-i18n="compare.note">Yaşam süresi ve 0-14 yaş nüfus oranı: Dünya Bankası (her ülke için en son mevcut yıl). Saatler yerel saat dilimine göre canlı güncellenir.</p>
   </main>
 
