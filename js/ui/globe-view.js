@@ -12,7 +12,9 @@ const BUBBLE_MS = 3800;
 const COOLDOWN_MS = 15000;
 const MAX_ACTIVE = 3;
 const SPAWN_GAP_MS = 1500;
-const ROTATION_PER_FRAME = 0.004;
+const ROTATION_PER_SECOND = 0.24; // radians; the same speed on 60 Hz and 120 Hz screens
+const MAX_FRAME_SECONDS = 0.1; // avoids a jump after the tab was in the background
+const DEPTH_BUCKETS = 8; // dots are drawn in this many opacity groups, one fill each
 const COLORS = { oceanLight: '#3A7233', oceanDark: '#173514', land: '250,249,246', accent: '#D97706', ink: '#1C2B1A', muted: '#566052', paper: '#FAF9F6' };
 
 /** Land dots as [lat, lon] in radians; thinned towards the poles so they do not bunch up */
@@ -113,6 +115,28 @@ export function mountGlobe(canvas, i18n) {
     ctx.restore();
   }
 
+  /**
+   * Visible land dots, grouped by depth so each group is one path and one fill (a few fills per
+   * frame instead of one per dot); nearer dots are larger and brighter.
+   * @param {number} radius @param {number} centre
+   */
+  function drawLand(radius, centre) {
+    const buckets = Array.from({ length: DEPTH_BUCKETS }, () => new Path2D());
+    for (const [lat, lon] of dots) {
+      const p = project(lat, lon, radius, centre);
+      if (p.z <= 0) continue; // far side is hidden
+      const bucket = Math.min(DEPTH_BUCKETS - 1, Math.floor(p.z * DEPTH_BUCKETS));
+      const depth = (bucket + 0.5) / DEPTH_BUCKETS;
+      const dotRadius = size / 230 * (0.6 + 0.7 * depth);
+      buckets[bucket].moveTo(p.x + dotRadius, p.y);
+      buckets[bucket].arc(p.x, p.y, dotRadius, 0, Math.PI * 2);
+    }
+    buckets.forEach((path, bucket) => {
+      ctx.fillStyle = `rgba(${COLORS.land},${0.2 + 0.8 * (bucket + 0.5) / DEPTH_BUCKETS})`;
+      ctx.fill(path);
+    });
+  }
+
   /** @param {number} now */
   function draw(now) {
     if (size <= 0) return;
@@ -125,14 +149,7 @@ export function mountGlobe(canvas, i18n) {
     ctx.beginPath(); ctx.arc(centre, centre, radius, 0, Math.PI * 2);
     ctx.fillStyle = glow; ctx.fill();
     ctx.strokeStyle = 'rgba(250,249,246,.4)'; ctx.lineWidth = 1; ctx.stroke();
-    for (const [lat, lon] of dots) {
-      const p = project(lat, lon, radius, centre);
-      if (p.z <= 0) continue; // far side is hidden
-      ctx.fillStyle = `rgba(${COLORS.land},${0.2 + 0.8 * p.z})`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, size / 230 * (0.6 + 0.7 * p.z), 0, Math.PI * 2);
-      ctx.fill();
-    }
+    drawLand(radius, centre);
     const k = Math.max(0.8, size / 416);
     let activeCount = greetings.filter(g => g.active).length;
     for (const g of greetings) {
@@ -157,18 +174,38 @@ export function mountGlobe(canvas, i18n) {
   }
 
   let frame = 0;
+  let lastTime = 0;
+  let paused = false;
+  let onScreen = true;
 
   /** @param {number} now */
   function loop(now) {
-    angle += ROTATION_PER_FRAME;
+    const seconds = lastTime ? Math.min((now - lastTime) / 1000, MAX_FRAME_SECONDS) : 0;
+    lastTime = now;
+    angle += ROTATION_PER_SECOND * seconds;
     draw(now);
     frame = requestAnimationFrame(loop);
   }
 
-  /** @param {boolean} paused */
-  function setPaused(paused) {
-    cancelAnimationFrame(frame);
-    frame = paused ? 0 : requestAnimationFrame(loop);
+  // Runs only while visible, on screen and not paused: no work for a globe nobody sees
+  function update() {
+    const shouldRun = !paused && onScreen && !document.hidden;
+    if (shouldRun && !frame) {
+      lastTime = 0;
+      frame = requestAnimationFrame(loop);
+    } else if (!shouldRun && frame) {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  }
+
+  new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; update(); }).observe(canvas);
+  document.addEventListener('visibilitychange', update);
+
+  /** @param {boolean} value */
+  function setPaused(value) {
+    paused = value;
+    update();
   }
 
   window.addEventListener('resize', resize);

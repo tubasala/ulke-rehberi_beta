@@ -52,7 +52,7 @@ Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit th
 | Images have intrinsic size (`width`/`height` or `aspect-ratio`) to avoid layout shift | review | 🟡 |
 | Below-the-fold images lazy-loaded; the main image is not | review | 🟡 |
 | Fonts with `display=swap` and preconnect | review | ✅ |
-| Animation loop pauses off-screen and in background tabs; speed independent of refresh rate | review | ⬜ |
+| Animation loop pauses off-screen and in background tabs; speed independent of refresh rate | fill-call count measured in the browser | ✅ |
 | No long tasks on input (search filtering stays under 50 ms for 250 countries) | e2e timing | ⬜ |
 | Network calls have timeouts and loading states | adapter tests | ✅ |
 

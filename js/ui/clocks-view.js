@@ -73,5 +73,7 @@ export function mountClocks(container, { t, locale }) {
     }
   }
   tick();
-  setInterval(tick, TICK_MS);
+  // No work while the tab is hidden; catch up at once when it becomes visible again
+  setInterval(() => { if (!document.hidden) tick(); }, TICK_MS);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 }
