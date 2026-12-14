@@ -11,7 +11,7 @@ English.
 ## Commands
 
 ```bash
-npm run serve       # static server on http://localhost:8080 (modules need HTTP, not file://)
+npm run serve       # static server on http://localhost:8899 (modules need HTTP, not file://)
 npm test            # unit tests (node:test)
 npm run test:e2e    # Playwright end-to-end tests
 npm run lint        # ESLint + Stylelint + html-validate

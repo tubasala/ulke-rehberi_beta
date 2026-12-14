@@ -11,8 +11,7 @@ export default {
   'nav.compare': 'Compare',
   'nav.contact': 'Contact',
   'theme.toggle': 'Dark mode',
-  'lang.switch': 'TR',
-  'lang.switchLabel': 'Türkçeye geç',
+  'lang.switch': 'Türkçe',
   'footer.credits': 'Data: REST Countries, Open-Meteo, Wikipedia and the World Bank. CEN303 final project.',
   'dialog.close': 'Close',
 

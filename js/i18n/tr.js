@@ -12,8 +12,7 @@ export default {
   'nav.compare': 'Karşılaştır',
   'nav.contact': 'İletişim',
   'theme.toggle': 'Karanlık mod',
-  'lang.switch': 'EN',
-  'lang.switchLabel': 'Switch to English',
+  'lang.switch': 'English',
   'footer.credits': 'Veriler: REST Countries, Open-Meteo, Vikipedi ve Dünya Bankası. CEN303 final projesi.',
   'dialog.close': 'Kapat',
 
@@ -82,7 +81,7 @@ export default {
   'weather.unknown': 'değişken',
   'news.title': 'Ülkeler hakkında az bilinenler',
   'news.readMore': 'Devamını oku',
-  'news.readMoreLabel': '{title}: devamını oku',
+  'news.readMoreLabel': 'Devamını oku: {title}',
   'news.photos': 'Fotoğraflar',
   'news.photosLoading': 'Fotoğraflar yükleniyor…',
   'news.photosError': 'Fotoğraflar şu an yüklenemedi.',
@@ -109,7 +108,7 @@ export default {
   'countries.count': '{count} ülke gösteriliyor.',
   'countries.empty': 'Sonuç bulunamadı. Aramayı veya filtreyi değiştir.',
   'countries.details': 'Detay',
-  'countries.detailsLabel': '{country}: ayrıntılar',
+  'countries.detailsLabel': 'Detay: {country}',
 
   // Quiz
   'quiz.title': 'Dünya Rehberi – Bayrak oyunu',

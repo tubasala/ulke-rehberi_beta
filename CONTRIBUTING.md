@@ -7,7 +7,7 @@ Requirements: Node.js 22 or newer, Python 3 (for the local static server) and Go
 
 ```bash
 npm ci
-npm run serve        # http://localhost:8080
+npm run serve        # http://localhost:8899
 npm run check        # lint, type check and all tests
 ```
 

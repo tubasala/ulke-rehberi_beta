@@ -19,6 +19,11 @@ export default [
     }
   },
   {
+    // Runs before first paint as a classic script, so it cannot be a module
+    files: ['js/theme-init.js'],
+    languageOptions: { sourceType: 'script' }
+  },
+  {
     files: ['tests/**/*.js', '*.config.js'],
     languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: globals.node }
   }
