@@ -34,7 +34,21 @@ Read [docs/architecture.md](docs/architecture.md) before structural changes.
 - English for code, comments, commits and docs ([ADR 0007](docs/adr/0007-language-policy.md)).
 - Conventional Commits with a "What changed / Why" body; see [CONTRIBUTING.md](CONTRIBUTING.md).
 - Test-first for behaviour in `core/`, `i18n/` and adapters.
-- Significant decisions get an ADR (skill: `write-adr`). New UI strings: skill `add-ui-string`.
+
+## Skills (`.claude/skills/`)
+
+Use the matching skill for each kind of work; they encode this repository's workflow.
+
+| Skill | When |
+|---|---|
+| `tdd-core` | Any domain rule (search, sorting, quiz, daily pick, validation): failing test first |
+| `add-adapter` | Anything that needs `fetch` or `localStorage`: port, adapter, fake-fetch tests, CSP |
+| `build-page` | New page or migrating a page: HTML skeleton, shell, composition root, view |
+| `add-ui-string` | Any user-visible text: key in every catalog, `t()` or `data-i18n` |
+| `refactor-safely` | Behaviour-preserving restructuring, one kind of change per step |
+| `verify-in-browser` | Before committing HTML/CSS/UI changes: languages, themes, mobile, keyboard |
+| `commit-change` | Every commit: checks, scoped staging, "What changed / Why" message |
+| `write-adr` | Structural decisions (new layer, dependency, external API, policy) |
 
 ## Gotchas
 
