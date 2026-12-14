@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { filterCountries, sortCountries } from '../../js/core/countries.js';
+import { filterCountries, sortCountries } from '../../../site/assets/js/core/countries.js';
 
 const germany = { cca3: 'DEU', name: { common: 'Germany', official: 'Federal Republic of Germany' }, region: 'Europe', population: 83 };
 const ivoryCoast = { cca3: 'CIV', name: { common: 'Ivory Coast', official: "Republic of Côte d'Ivoire" }, region: 'Africa', population: 31 };

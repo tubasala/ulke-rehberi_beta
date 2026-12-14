@@ -13,5 +13,6 @@ instead of editing it.
 | [0005](0005-i18n-catalogs-and-intl.md) | i18n with message catalogs and Intl | Accepted |
 | [0006](0006-test-strategy-and-tooling.md) | Test strategy and tooling | Accepted |
 | [0007](0007-language-policy.md) | Language policy: English for code, Turkish-first UI | Accepted |
+| [0008](0008-separate-site-from-tooling.md) | Separate the deployed site from tooling | Accepted |
 
 New record: copy [template.md](template.md), take the next number, add a row above.

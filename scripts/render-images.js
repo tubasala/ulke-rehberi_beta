@@ -1,11 +1,11 @@
 // Renders the social preview image and app icons from HTML/SVG with Playwright, so they can be
-// regenerated after a brand change: `npm run images`. Output goes to img/.
+// regenerated after a brand change: `npm run images`. Output goes to site/assets/images/.
 import { chromium } from '@playwright/test';
 import { readFile, mkdir } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
-const out = new URL('img/', root);
-const favicon = await readFile(new URL('favicon.svg', root), 'utf8');
+const out = new URL('site/assets/images/', root);
+const favicon = await readFile(new URL('site/favicon.svg', root), 'utf8');
 const glyph = favicon.replace('<svg ', '<svg width="100%" height="100%" ');
 
 const ICON_PAGE = size => `<!DOCTYPE html><html><body style="margin:0">
@@ -43,4 +43,4 @@ for (const [size, file] of [[180, 'apple-touch-icon.png'], [192, 'icon-192.png']
   await render(ICON_PAGE(size), size, size, file);
 }
 await browser.close();
-console.log('Rendered img/og-image.png and icons');
+console.log('Rendered site/assets/images/og-image.png and icons');

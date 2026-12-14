@@ -3,7 +3,7 @@
 import { test as base, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
-const IMAGE = await readFile(new URL('../../favicon.svg', import.meta.url));
+const IMAGE = await readFile(new URL('../../site/favicon.svg', import.meta.url));
 
 /** @param {any} body */
 const json = body => ({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });

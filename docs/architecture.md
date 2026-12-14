@@ -1,8 +1,29 @@
 # Architecture
 
 Dünya Rehberi is a static, multi-page site (vanilla HTML, CSS and JavaScript ES modules) served
-by GitHub Pages. There is no build step: the files in the repository are the files the browser
+by GitHub Pages. There is no build step: the files in `site/` are exactly the files the browser
 loads. `package.json` exists only for development tools (linters, tests, type checking).
+
+## Repository layout
+
+```
+site/                     Deployed as-is to GitHub Pages (ADR 0008)
+  *.html                  One file per page; file names are public URLs
+  404.html                Served by GitHub Pages for unknown paths
+  favicon.svg, manifest.webmanifest, robots.txt, sitemap.xml, .well-known/security.txt
+  assets/
+    css/style.css         The single stylesheet
+    js/                   ES modules, layered as below
+    data/countries.json   Country snapshot (ADR 0004)
+    images/               Social preview image and app icons (generated)
+tests/
+  unit/                   node:test: core/, adapters/, i18n/, data and SEO checks
+  e2e/                    Playwright: accessibility, security, features
+scripts/                  Developer scripts (image rendering)
+docs/                     Architecture, ADRs, quality checklist
+.claude/                  Project skills and preview configuration for Claude Code
+.github/workflows/        CI and Pages deployment
+```
 
 ## Maturity review (starting point)
 
@@ -21,10 +42,10 @@ loads. `package.json` exists only for development tools (linters, tests, type ch
 ## Layers
 
 ```
-js/
+site/assets/js/
   core/       Pure domain logic. No DOM, no fetch, no storage. Unit tested in Node.
   ports.js    JSDoc type definitions of what the core and UI need from the outside world.
-  adapters/   Implementations of the ports: data.json, Open-Meteo, World Bank, Wikipedia, localStorage.
+  adapters/   Implementations of the ports: country snapshot, Open-Meteo, World Bank, Wikipedia, localStorage.
   i18n/       Message catalogs and locale-aware formatting (Intl).
   ui/         DOM helpers and views. Receives ports as arguments; never calls fetch directly.
   pages/      Composition roots: one per HTML page, wires adapters into views.
@@ -47,10 +68,10 @@ writing one adapter without touching the views.
 
 ## Testing strategy
 
-- **Unit (TDD)**: every core module has a test file under `tests/core/`, written before the code.
+- **Unit (TDD)**: every core module has a test file under `tests/unit/core/`, written before the code.
 - **Adapters**: tested with a fake `fetch` (status codes, malformed payloads, timeouts).
 - **i18n**: every key exists in every catalog; every `data-i18n` key in the HTML exists.
-- **Data**: `data.json` matches the schema the core expects.
+- **Data**: `site/assets/data/countries.json` matches the schema the core expects.
 - **End to end**: Playwright drives the real pages in the system Chrome (no browser download).
 
 Run everything with `npm run check`.

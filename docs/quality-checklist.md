@@ -32,18 +32,18 @@ Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit th
 | UI in Turkish and English from catalogs; switcher; `<html lang>` follows | i18n tests, e2e | ✅ |
 | Country, language, currency names localized (Intl) | i18n tests | ✅ |
 | Locale-aware numbers, dates, sorting, diacritic-insensitive search | core and i18n tests | ✅ |
-| `hreflang` alternates for both languages | tests/seo.test.js | ✅ |
+| `hreflang` alternates for both languages | tests/unit/seo.test.js | ✅ |
 
 ## Search and sharing
 
 | Item | Verified by | Status |
 |---|---|---|
-| Meta description per page | tests/seo.test.js (50–160 characters) | ✅ |
-| Canonical URL | tests/seo.test.js | ✅ |
-| Open Graph and Twitter card tags with a preview image | tests/seo.test.js; image rendered by `npm run images` | ✅ |
-| Structured data (JSON-LD `WebSite`) | tests/seo.test.js | ✅ |
-| `robots.txt` and `sitemap.xml` | tests/seo.test.js | ✅ |
-| Custom `404.html` (GitHub Pages serves it) | tests/seo.test.js, axe in e2e | ✅ |
+| Meta description per page | tests/unit/seo.test.js (50–160 characters) | ✅ |
+| Canonical URL | tests/unit/seo.test.js | ✅ |
+| Open Graph and Twitter card tags with a preview image | tests/unit/seo.test.js; image rendered by `npm run images` | ✅ |
+| Structured data (JSON-LD `WebSite`) | tests/unit/seo.test.js | ✅ |
+| `robots.txt` and `sitemap.xml` | tests/unit/seo.test.js | ✅ |
+| Custom `404.html` (GitHub Pages serves it) | tests/unit/seo.test.js, axe in e2e | ✅ |
 
 ## Performance (Core Web Vitals: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1)
 
@@ -60,8 +60,8 @@ Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit th
 
 | Item | Verified by | Status |
 |---|---|---|
-| Favicon (SVG) and Apple touch icon | tests/seo.test.js | ✅ |
-| Web app manifest with name, icons, theme colour | tests/seo.test.js (icons exist, maskable 512 px) | ✅ |
+| Favicon (SVG) and Apple touch icon | tests/unit/seo.test.js | ✅ |
+| Web app manifest with name, icons, theme colour | tests/unit/seo.test.js (icons exist, maskable 512 px) | ✅ |
 | `theme-color` and `color-scheme` meta; dark mode follows the system by default | review | ✅ |
 | Useful message when JavaScript is off (`<noscript>`) | review | ⬜ |
 | Print stylesheet for country details | review | ⬜ |

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchJson, HttpError } from '../../js/adapters/http.js';
-import { createCountryRepository } from '../../js/adapters/country-repository.js';
+import { fetchJson, HttpError } from '../../../site/assets/js/adapters/http.js';
+import { createCountryRepository } from '../../../site/assets/js/adapters/country-repository.js';
 import { fakeFetch } from './fake-fetch.js';
 
 test('fetchJson: parses a successful JSON response', async () => {
@@ -23,8 +23,8 @@ test('fetchJson: aborts a request that exceeds the timeout', async () => {
   await assert.rejects(fetchJson('https://api.test/slow', { fetchImpl: neverAnswers, timeoutMs: 20 }), { name: 'TimeoutError' });
 });
 
-test('countryRepository: requests data.json once and shares the result', async () => {
-  const { fetchImpl, calls } = fakeFetch({ 'data.json': [{ cca3: 'TUR' }] });
+test('countryRepository: requests the country file once and shares the result', async () => {
+  const { fetchImpl, calls } = fakeFetch({ 'assets/data/countries.json': [{ cca3: 'TUR' }] });
   const repository = createCountryRepository({ fetchImpl });
   const [first, second] = await Promise.all([repository.getAll(), repository.getAll()]);
   assert.deepEqual(first, [{ cca3: 'TUR' }]);
@@ -41,5 +41,5 @@ test('countryRepository: a failed request is retried on the next call', async ()
   };
   const repository = createCountryRepository({ fetchImpl: flaky });
   await assert.rejects(repository.getAll());
-  assert.deepEqual(await repository.getAll(), [{ cca3: 'data.json' }]);
+  assert.deepEqual(await repository.getAll(), [{ cca3: 'assets/data/countries.json' }]);
 });

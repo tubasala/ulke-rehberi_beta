@@ -2,10 +2,10 @@ import js from '@eslint/js';
 import globals from 'globals';
 
 export default [
-  { ignores: ['node_modules/', 'js/content/land-mask.js'] },
+  { ignores: ['node_modules/', 'site/assets/js/content/land-mask.js'] },
   js.configs.recommended,
   {
-    files: ['js/**/*.js'],
+    files: ['site/assets/js/**/*.js'],
     languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: globals.browser },
     rules: {
       eqeqeq: ['error', 'smart'],
@@ -20,7 +20,7 @@ export default [
   },
   {
     // Runs before first paint as a classic script, so it cannot be a module
-    files: ['js/theme-init.js'],
+    files: ['site/assets/js/theme-init.js'],
     languageOptions: { sourceType: 'script' }
   },
   {

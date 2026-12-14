@@ -94,7 +94,7 @@ trigger when a dialog closes, status updates announced through `role="status"`.
 
 - Never hard-code user-visible text in JavaScript; use `t('key')`.
 - Write messages so that inserted values need no grammatical suffix.
-- Format numbers and dates with the helpers in `js/i18n/`, never by hand.
+- Format numbers and dates with the helpers in `site/assets/js/i18n/`, never by hand.
 
 ## Testing
 

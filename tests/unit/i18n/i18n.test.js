@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { CATALOGS, LOCALES, DEFAULT_LOCALE, resolveLocale, createI18n } from '../../js/i18n/index.js';
+import { CATALOGS, LOCALES, DEFAULT_LOCALE, resolveLocale, createI18n } from '../../../site/assets/js/i18n/index.js';
 
 const placeholders = (/** @type {string} */ message) => [...message.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort();
 
@@ -23,7 +23,7 @@ test('catalogs: no empty messages', () => {
 });
 
 test('html: every data-i18n key used in a page exists in the catalogs', async () => {
-  const root = new URL('../../', import.meta.url);
+  const root = new URL('../../../site/', import.meta.url);
   const pages = (await readdir(root)).filter(name => name.endsWith('.html'));
   assert.ok(pages.length >= 5);
   for (const page of pages) {

@@ -5,15 +5,15 @@ description: Create a new page or migrate an old page of Dünya Rehberi to the m
 
 # Build or migrate a page
 
-Reference implementation: `countries.html`, `js/pages/countries.js`, `js/ui/countries-page.js`.
+Reference implementation: `site/countries.html`, `site/assets/js/pages/countries.js`, `site/assets/js/ui/countries-page.js`.
 
-## HTML (`<name>.html`)
+## HTML (`site/<name>.html`)
 
-Copy the skeleton of `countries.html` and keep, in order:
+Copy the skeleton of `site/countries.html` and keep, in order:
 
 - `<head>`: charset, viewport, `<title data-i18n>`, `<meta name="description"
   data-i18n-attr="content:…">`, `color-scheme`, `theme-color`, favicon, font preconnects and
-  stylesheet, `css/style.css`, `js/theme-init.js` (classic), `js/pages/<name>.js`
+  stylesheet, `site/assets/css/style.css`, `site/assets/js/theme-init.js` (classic), `site/assets/js/pages/<name>.js`
   (`type="module"`), plus the CSP and SEO tags every page shares.
 - `<body>`: skip link → header (brand, menu button with `aria-controls`, nav list with
   `aria-current="page"` on this page, language link, theme button) → `<main id="main"
@@ -23,13 +23,13 @@ Copy the skeleton of `countries.html` and keep, in order:
   `<form method="dialog">` with a `type="submit"` close button, a static `h2` with an id.
 - Forms: `<label for>` on every control; error `<span id="…Err">` linked with
   `aria-describedby`; live filters use a `role="search"` region, not a `<form>`.
-- One element per line, two-space indent. `npx html-validate <name>.html` must pass.
+- One element per line, two-space indent. `npm run lint:html` must pass.
 
 ## JavaScript
 
-- `js/pages/<name>.js`: composition root only – create adapters, call
+- `site/assets/js/pages/<name>.js`: composition root only – create adapters, call
   `initShell(createLocalStore())`, call `mount<Name>Page({ …ports, i18n })`. No logic.
-- `js/ui/<name>-page.js`: `export async function mount<Name>Page(deps)`. Read elements with
+- `site/assets/js/ui/<name>-page.js`: `export async function mount<Name>Page(deps)`. Read elements with
   `byId`, build DOM with `el`/`image`/`externalLink`, text through `i18n.t`, names through
   `i18n.countryName` etc. Decisions go to `core/` (skill `tdd-core`).
 - Loading and error states in a `role="status"` element; errors with `common.loadError` or a
