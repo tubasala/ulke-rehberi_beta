@@ -147,9 +147,17 @@ Briefin kuralı gereği yapay zekânın **nerede ve nasıl** kullanıldığı a�
 | Görseller | Claude Code | Paylaşım görseli ve ikonlar, [scripts/render-images.js](scripts/render-images.js) ile koddan üretildi |
 | Kodun açıklaması | — | Her dosyanın ne yaptığı Türkçe olarak [docs/kod-rehberi.md](docs/kod-rehberi.md) belgesinde anlatılır |
 
-> **Yazarın kendi katkısı (doldurulacak):** konu seçimi, içerik araştırması ve kaynaklar,
-> tasarım kararları, test edilen tarayıcı/cihazlar, kendi yaptığın değişiklikler ve neyi nasıl
-> doğruladığın.
+### Yazarın kendi katkısı
+
+- **Konu ve kapsam:** Ülke rehberi konusunu ve sitenin bölümlerini (günün ülkesi, ülke listesi,
+  bayrak oyunu, ülke karşılaştırma, dünya saatleri, iletişim formu) ben seçtim ve planladım.
+- **İçerik ve kaynaklar:** Az bilinen 5 bilgiyi ve 20 gezilecek yeri seçtim; Britannica, CIA World
+  Factbook, CNN, Vatican News, EBSCO, ESA, World Economic Forum ve IMF gibi kaynakları okuyup
+  bilgileri kendi cümlelerimle Türkçe özetledim ve kaynak bağlantılarını ekledim.
+- **Veri:** [data.json](data.json) dosyasını REST Countries v3.1 verisi (mledoze/countries) ile Dünya
+  Bankası nüfus verisini birleştirerek hazırladım ve ülkelere gezilecek yerleri ekledim.
+- **Tasarım ve test:** Renkleri ve genel görünümü seçtim; yapay zekâ ile üretilen kodu inceledim,
+  çalıştırdım ve siteyi telefonda ve bilgisayarda deneyerek düzeltilmesi gereken yerleri belirledim.
 
 ## Yerelde çalıştırma
 
