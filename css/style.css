@@ -1053,6 +1053,24 @@ html.motion-paused *::after {
   top: 1rem;
 }
 
+.file-notice {
+  padding: 1rem 1.5rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--surface);
+  border-bottom: 4px solid var(--danger);
+}
+
+.file-notice p {
+  max-width: 74rem;
+  margin: 0.3rem auto;
+}
+
+.file-notice a {
+  color: var(--accent-text);
+  word-break: break-all;
+}
+
 /* 7. Responsive and user preferences --------------------------------------- */
 
 /* Hover effects only where a pointer can hover (no sticky hover on touch) */

@@ -20,7 +20,7 @@ export default [
   },
   {
     // Classic scripts in <head> (they must run before first paint or before the page renders)
-    files: ['js/theme-init.js', 'js/redirect.js'],
+    files: ['js/theme-init.js', 'js/redirect.js', 'js/file-notice.js'],
     languageOptions: { sourceType: 'script' }
   },
   {

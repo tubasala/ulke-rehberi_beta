@@ -211,3 +211,16 @@ test('redirects: old Turkish page addresses forward to the English ones with the
   // English stays selected from the first visit (saved preference)
   await expect(page.locator('#firstCountryHeading')).toHaveText('Germany');
 });
+
+test('opening index.html from disk explains why the page is empty and links to the live site', async ({ page }) => {
+  const fileUrl = new URL('../../index.html', import.meta.url).href;
+  await page.goto(fileUrl);
+  const notice = page.locator('.file-notice');
+  await expect(notice).toBeVisible();
+  await expect(notice.locator('a').first()).toHaveAttribute('href', 'https://tubasala.github.io/ulke-rehberi_beta/');
+});
+
+test('served over http, the file notice is not shown', async ({ page }) => {
+  await page.goto('/index.html');
+  await expect(page.locator('.file-notice')).toHaveCount(0);
+});

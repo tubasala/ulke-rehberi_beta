@@ -5,13 +5,11 @@ import { mkdir } from 'node:fs/promises';
 
 const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:8899';
 const out = new URL('../docs/screenshots/', import.meta.url);
-const SHOTS = [
-  { name: 'home-desktop', path: '/index.html?lang=tr', device: { viewport: { width: 1280, height: 800 } } },
-  { name: 'countries-desktop', path: '/countries.html?lang=tr', device: { viewport: { width: 1280, height: 800 } } },
-  { name: 'compare-desktop-dark', path: '/compare.html?lang=en', device: { viewport: { width: 1280, height: 800 }, colorScheme: 'dark' } },
-  { name: 'home-phone', path: '/index.html?lang=tr', device: devices['iPhone 13'] },
-  { name: 'quiz-phone', path: '/quiz.html?lang=en', device: devices['iPhone 13'] }
-];
+// The brief asks for every page in phone and desktop view
+const PAGES = [['home', 'index.html'], ['countries', 'countries.html'], ['quiz', 'quiz.html'], ['compare', 'compare.html'], ['contact', 'contact.html']];
+const VIEWS = [['desktop', { viewport: { width: 1280, height: 800 } }], ['phone', devices['iPhone 13']]];
+const SHOTS = PAGES.flatMap(([name, file]) => VIEWS.map(([view, device]) =>
+  ({ name: `${name}-${view}`, path: `/${file}?lang=tr`, device })));
 
 await mkdir(out, { recursive: true });
 const browser = await chromium.launch({ channel: process.env.CI ? undefined : 'chrome' });

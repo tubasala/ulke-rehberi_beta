@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "images": "node scripts/render-images.js",
     "typecheck": "tsc -p jsconfig.json",
-    "screenshots": "node scripts/screenshots.js"
+    "screenshots": "node scripts/screenshots.js",
+    "package": "node scripts/package.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

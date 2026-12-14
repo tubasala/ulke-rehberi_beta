@@ -7,9 +7,9 @@ indicators, world clocks and little-known facts. CEN303 final project.
 **Live site:** https://tubasala.github.io/ulke-rehberi_beta/ ·
 **Repository:** https://github.com/tubasala/ulke-rehberi_beta
 
-| Home (desktop) | Countries | Compare (dark, English) |
+| Home (desktop) | Countries | Compare |
 |---|---|---|
-| ![Home page with the spinning globe and world clocks](docs/screenshots/home-desktop.png) | ![Country list with search, continent filter and sort](docs/screenshots/countries-desktop.png) | ![Two countries side by side in dark mode](docs/screenshots/compare-desktop-dark.png) |
+| ![Home page with the spinning globe and world clocks](docs/screenshots/home-desktop.png) | ![Country list with search, continent filter and sort](docs/screenshots/countries-desktop.png) | ![Two countries side by side](docs/screenshots/compare-desktop.png) |
 
 | Home (phone) | Flag quiz (phone) |
 |---|---|
