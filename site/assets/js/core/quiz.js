@@ -4,7 +4,7 @@ import { shuffle } from './random.js';
 /** @typedef {import('./random.js').RandomSource} RandomSource */
 /** @typedef {{ answer: Country, options: Country[] }} Question */
 
-export const OPTIONS_PER_QUESTION = 4;
+const OPTIONS_PER_QUESTION = 4;
 
 /**
  * Groups of independent countries whose flags are identical or nearly so at thumbnail size.

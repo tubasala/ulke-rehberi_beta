@@ -1,6 +1,6 @@
 /** @typedef {(input: string, init?: RequestInit) => Promise<Response>} FetchLike */
 
-export const DEFAULT_TIMEOUT_MS = 8000;
+const DEFAULT_TIMEOUT_MS = 8000;
 
 export class HttpError extends Error {
   /**

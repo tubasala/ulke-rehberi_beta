@@ -62,7 +62,7 @@ test.describe('compare', () => {
 });
 
 test.describe('quiz', () => {
-  test('a full round ends with a score and saves the best score', async ({ page }) => {
+  test('a full round ends with a score and saves it as the best score when above zero', async ({ page }) => {
     await page.goto('/oyun.html?lang=en');
     for (let question = 1; question <= 10; question++) {
       await expect(page.locator('#progress')).toHaveText(`Question ${question} of 10`);
@@ -70,9 +70,12 @@ test.describe('quiz', () => {
       await expect(page.locator('#feedback')).not.toBeEmpty();
       await page.locator('#next').click();
     }
-    await expect(page.locator('#resultTitle')).toHaveText(/of 10 correct/);
+    await expect(page.locator('#resultTitle')).toHaveText(/^\d+ of 10 correct$/);
     await expect(page.locator('#again')).toBeFocused();
-    expect(await page.evaluate(() => localStorage.getItem('bayrakEnYuksek'))).not.toBeNull();
+    // A fresh browser has no best score, so any score above zero becomes the new best
+    const score = Number((await page.locator('#resultTitle').textContent())?.split(' ')[0]);
+    const saved = await page.evaluate(() => localStorage.getItem('bayrakEnYuksek'));
+    expect(saved).toBe(score > 0 ? String(score) : null);
   });
 
   test('answering marks the correct option, and a wrong choice when there is one', async ({ page }) => {
