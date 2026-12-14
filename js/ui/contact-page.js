@@ -16,7 +16,7 @@ const DRAFT_KEY = STORAGE_KEYS.contactDraft;
 export function mountContactPage({ store, i18n }) {
   const { t } = i18n;
   const form = byId('contactForm');
-  const successEl = byId('formOk');
+  const successEl = byId('formStatus');
   /** @param {ContactField} field @returns {HTMLInputElement} */
   const input = field => byId(field);
   const values = () => Object.fromEntries(CONTACT_FIELDS.map(field => [field, input(field).value]));
@@ -27,7 +27,7 @@ export function mountContactPage({ store, i18n }) {
    * @param {string|null} errorKey
    */
   function showError(field, errorKey) {
-    byId(`${field}Err`).textContent = errorKey ? t(errorKey) : '';
+    byId(`${field}Error`).textContent = errorKey ? t(errorKey) : '';
     input(field).setAttribute('aria-invalid', String(Boolean(errorKey)));
     return !errorKey;
   }

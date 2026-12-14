@@ -19,11 +19,11 @@ const SORT_KEYS = ['name', 'popDesc', 'popAsc'];
  */
 export async function mountCountriesPage({ repository, placeInfo, i18n }) {
   const { t } = i18n;
-  const searchInput = byId('search');
-  const regionSelect = byId('region');
-  const sortSelect = byId('sort');
-  const statusEl = byId('status');
-  const list = byId('grid');
+  const searchInput = byId('countrySearch');
+  const regionSelect = byId('regionFilter');
+  const sortSelect = byId('sortOrder');
+  const statusEl = byId('countryStatus');
+  const list = byId('countryList');
   const dialogTitle = byId('countryDialogTitle');
   const dialogBody = byId('countryDialogBody');
   const dialog = createDialog(byId('countryDialog'));

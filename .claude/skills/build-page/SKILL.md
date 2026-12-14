@@ -21,7 +21,7 @@ Copy the skeleton of `countries.html` and keep, in order:
 - Every visible text: Turkish in the markup plus `data-i18n` (skill `add-ui-string`).
 - Dialogs: `<dialog class="dialog" aria-labelledby="…Title">` containing `.modal-box`,
   `<form method="dialog">` with a `type="submit"` close button, a static `h2` with an id.
-- Forms: `<label for>` on every control; error `<span id="…Err">` linked with
+- Forms: `<label for>` on every control; error `<span id="…Error">` linked with
   `aria-describedby`; live filters use a `role="search"` region, not a `<form>`.
 - One element per line, two-space indent. `npm run lint:html` must pass.
 

@@ -20,11 +20,11 @@ const CLOCK_INTERVAL_MS = 1000;
  */
 export async function mountComparePage({ repository, indicators, i18n }) {
   const { t } = i18n;
-  const selects = [byId('selA'), byId('selB')];
-  const headers = [byId('hA'), byId('hB')];
-  const statusEl = byId('status');
-  const table = byId('cmp');
-  const tbody = byId('cmpBody');
+  const selects = [byId('firstCountry'), byId('secondCountry')];
+  const headers = [byId('firstCountryHeading'), byId('secondCountryHeading')];
+  const statusEl = byId('compareStatus');
+  const table = byId('comparisonTable');
+  const tbody = byId('comparisonBody');
   /** @type {Map<string, Country>} */
   let byCode = new Map();
   /** @type {Map<string, StatsEntry>} */

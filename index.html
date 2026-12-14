@@ -50,7 +50,7 @@
   <a class="skip-link" href="#main" data-i18n="site.skip">İçeriğe geç</a>
   <header class="site-header">
     <a class="brand" href="index.html" data-i18n="site.name">Dünya Rehberi</a>
-    <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç/kapat" data-i18n-attr="aria-label:nav.toggle">☰</button>
+    <button id="menuButton" class="icon-btn menu-btn" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç/kapat" data-i18n-attr="aria-label:nav.toggle">☰</button>
     <nav id="mainNav" class="main-nav" aria-label="Ana menü" data-i18n-attr="aria-label:nav.label">
       <ul class="nav-links">
         <li><a href="index.html" aria-current="page" data-i18n="nav.home">Ana sayfa</a></li>
@@ -60,8 +60,8 @@
         <li><a href="contact.html" data-i18n="nav.contact">İletişim</a></li>
       </ul>
       <div class="nav-tools">
-        <a id="langSwitch" class="icon-btn" href="?lang=en" hreflang="en" lang="en" data-i18n="lang.switch">English</a>
-        <button id="themeBtn" class="icon-btn" type="button" aria-pressed="false" aria-label="Karanlık mod" data-i18n-attr="aria-label:theme.toggle">◐</button>
+        <a id="languageSwitch" class="icon-btn" href="?lang=en" hreflang="en" lang="en" data-i18n="lang.switch">English</a>
+        <button id="themeButton" class="icon-btn" type="button" aria-pressed="false" aria-label="Karanlık mod" data-i18n-attr="aria-label:theme.toggle">◐</button>
       </div>
     </nav>
   </header>
@@ -77,34 +77,34 @@
         <canvas id="globe" class="globe" role="img" aria-label="Yavaşça dönen noktalı dünya; ülkelerden kendi dillerinde selam veren balonlar çıkıyor" data-i18n-attr="aria-label:globe.label"></canvas>
       </div>
       <div class="motion-bar">
-        <button id="motionBtn" class="icon-btn" type="button" aria-pressed="false" data-i18n="motion.pause">Animasyonları durdur</button>
+        <button id="motionButton" class="icon-btn" type="button" aria-pressed="false" data-i18n="motion.pause">Animasyonları durdur</button>
       </div>
       <div id="clockWall" class="clock-wall" role="group" aria-label="Dünya saatleri" data-i18n-attr="aria-label:clocks.label"></div>
     </section>
 
-    <section id="daily" class="daily" aria-labelledby="dTitle">
-      <h2 id="dTitle" data-i18n="daily.title">Günün ülkesi</h2>
-      <p id="dDate" class="status"></p>
-      <p id="dStatus" class="status" role="status" data-i18n="common.loading">Yükleniyor…</p>
-      <article id="dCard" class="daily-card" hidden>
-        <img id="dFlag" class="daily-flag" src="favicon.svg" alt="Günün ülkesinin bayrağı" width="352" height="235" data-i18n-attr="alt:daily.flagAlt">
+    <section id="daily" class="daily" aria-labelledby="dailyTitle">
+      <h2 id="dailyTitle" data-i18n="daily.title">Günün ülkesi</h2>
+      <p id="dailyDate" class="status"></p>
+      <p id="dailyStatus" class="status" role="status" data-i18n="common.loading">Yükleniyor…</p>
+      <article id="dailyCard" class="daily-card" hidden>
+        <img id="dailyFlag" class="daily-flag" src="favicon.svg" alt="Günün ülkesinin bayrağı" width="352" height="235" data-i18n-attr="alt:daily.flagAlt">
         <div class="daily-text">
           <p class="daily-kicker" data-i18n="daily.kicker">Bugün seni bekliyor</p>
-          <h3 id="dName" data-i18n="daily.title">Günün ülkesi</h3>
-          <p id="dPitch"></p>
-          <p id="dWeather" aria-live="polite"></p>
-          <button id="dCta" class="btn" type="button" data-i18n="daily.cta">Detayları ve gezilecek yerleri gör</button>
+          <h3 id="dailyName" data-i18n="daily.title">Günün ülkesi</h3>
+          <p id="dailyPitch"></p>
+          <p id="dailyWeather" aria-live="polite"></p>
+          <button id="dailyDetailsButton" class="btn" type="button" data-i18n="daily.cta">Detayları ve gezilecek yerleri gör</button>
         </div>
       </article>
     </section>
 
-    <section class="news" aria-labelledby="nTitle">
-      <h2 id="nTitle" data-i18n="news.title">Ülkeler hakkında az bilinenler</h2>
-      <ul id="newsGrid" class="news-grid"></ul>
+    <section class="home-section" aria-labelledby="factsTitle">
+      <h2 id="factsTitle" data-i18n="facts.title">Ülkeler hakkında az bilinenler</h2>
+      <ul id="factList" class="fact-list"></ul>
     </section>
 
-    <section class="news" aria-labelledby="pTitle">
-      <h2 id="pTitle" data-i18n="places.title">Mutlaka görmeniz gereken 5 yer</h2>
+    <section class="home-section" aria-labelledby="placesTitle">
+      <h2 id="placesTitle" data-i18n="places.title">Mutlaka görmeniz gereken 5 yer</h2>
       <p id="placeDate" class="status"></p>
       <ol id="placeList" class="place-list"></ol>
     </section>
@@ -120,13 +120,13 @@
     </div>
   </dialog>
 
-  <dialog id="newsDialog" class="dialog" aria-labelledby="newsDialogTitle">
+  <dialog id="factDialog" class="dialog" aria-labelledby="factDialogTitle">
     <div class="modal-box">
       <form method="dialog">
         <button type="submit" class="icon-btn close" autofocus aria-label="Kapat" data-i18n-attr="aria-label:dialog.close">✕</button>
       </form>
-      <h2 id="newsDialogTitle" data-i18n="news.title">Ülkeler hakkında az bilinenler</h2>
-      <div id="newsDialogBody"></div>
+      <h2 id="factDialogTitle" data-i18n="facts.title">Ülkeler hakkında az bilinenler</h2>
+      <div id="factDialogBody"></div>
     </div>
   </dialog>
 

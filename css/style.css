@@ -742,13 +742,13 @@ html.motion-paused *::after {
 }
 
 /* Home: facts and places */
-.news {
+.home-section {
   max-width: 74rem;
   margin: 3rem auto;
   padding: 0 1.5rem;
 }
 
-.news-grid {
+.fact-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
   gap: 1rem;
@@ -757,11 +757,11 @@ html.motion-paused *::after {
   list-style: none;
 }
 
-.news-grid > li {
+.fact-list > li {
   display: flex;
 }
 
-.news-card {
+.fact-card {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -775,23 +775,23 @@ html.motion-paused *::after {
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.news-card h3 {
+.fact-card h3 {
   margin: 0;
   font-size: 1.15rem;
 }
 
-.news-card p {
+.fact-card p {
   margin: 0;
   font-size: 0.9rem;
   color: var(--muted);
 }
 
-.news-card .btn {
+.fact-card .btn {
   align-self: flex-start;
   margin-top: auto;
 }
 
-.news-meta {
+.country-line {
   display: flex;
   gap: 0.5rem;
   align-items: center;
@@ -800,12 +800,12 @@ html.motion-paused *::after {
   font-weight: 700;
 }
 
-.news-meta,
-.news-card .news-meta {
+.country-line,
+.fact-card .country-line {
   color: var(--accent-text);
 }
 
-.news-meta img {
+.country-line img {
   width: 1.6rem;
   height: 1.1rem;
   object-fit: cover;
@@ -1083,7 +1083,7 @@ html.motion-paused *::after {
   }
 
   .card:hover,
-  .news-card:hover,
+  .fact-card:hover,
   .daily-card:hover {
     box-shadow: 0 8px 20px var(--shadow);
     transform: translateY(-3px);

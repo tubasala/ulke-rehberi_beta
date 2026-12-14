@@ -39,7 +39,7 @@
   <a class="skip-link" href="#main" data-i18n="site.skip">İçeriğe geç</a>
   <header class="site-header">
     <a class="brand" href="index.html" data-i18n="site.name">Dünya Rehberi</a>
-    <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç/kapat" data-i18n-attr="aria-label:nav.toggle">☰</button>
+    <button id="menuButton" class="icon-btn menu-btn" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç/kapat" data-i18n-attr="aria-label:nav.toggle">☰</button>
     <nav id="mainNav" class="main-nav" aria-label="Ana menü" data-i18n-attr="aria-label:nav.label">
       <ul class="nav-links">
         <li><a href="index.html" data-i18n="nav.home">Ana sayfa</a></li>
@@ -49,8 +49,8 @@
         <li><a href="contact.html" data-i18n="nav.contact">İletişim</a></li>
       </ul>
       <div class="nav-tools">
-        <a id="langSwitch" class="icon-btn" href="?lang=en" hreflang="en" lang="en" data-i18n="lang.switch">English</a>
-        <button id="themeBtn" class="icon-btn" type="button" aria-pressed="false" aria-label="Karanlık mod" data-i18n-attr="aria-label:theme.toggle">◐</button>
+        <a id="languageSwitch" class="icon-btn" href="?lang=en" hreflang="en" lang="en" data-i18n="lang.switch">English</a>
+        <button id="themeButton" class="icon-btn" type="button" aria-pressed="false" aria-label="Karanlık mod" data-i18n-attr="aria-label:theme.toggle">◐</button>
       </div>
     </nav>
   </header>
@@ -58,24 +58,24 @@
   <main id="main" class="wrap" tabindex="-1">
     <h1 data-i18n="quiz.heading">Bayrak oyunu</h1>
     <p data-i18n="quiz.intro">10 bayrak, her biri için 4 seçenek. Kaçını bilebilirsin?</p>
-    <p id="status" class="status" role="status" data-i18n="common.loading">Yükleniyor…</p>
+    <p id="quizStatus" class="status" role="status" data-i18n="common.loading">Yükleniyor…</p>
 
-    <section id="play" class="game" aria-labelledby="progress" hidden>
+    <section id="quizPlay" class="game" aria-labelledby="quizProgress" hidden>
       <div class="score-bar">
-        <h2 id="progress" class="score-item">Soru 1 / 10</h2>
-        <span id="score"></span>
-        <span id="best"></span>
+        <h2 id="quizProgress" class="score-item">Soru 1 / 10</h2>
+        <span id="quizScore"></span>
+        <span id="quizBest"></span>
       </div>
-      <img id="flagImg" class="game-flag" src="favicon.svg" alt="Tahmin edilecek bayrak" width="320" height="213" data-i18n-attr="alt:quiz.flagAlt">
-      <div id="options" class="opts" role="group" aria-label="Seçenekler" data-i18n-attr="aria-label:quiz.optionsLabel"></div>
-      <p id="feedback" class="feedback" role="status"></p>
-      <button id="next" class="btn" type="button" hidden></button>
+      <img id="quizFlag" class="game-flag" src="favicon.svg" alt="Tahmin edilecek bayrak" width="320" height="213" data-i18n-attr="alt:quiz.flagAlt">
+      <div id="quizOptions" class="opts" role="group" aria-label="Seçenekler" data-i18n-attr="aria-label:quiz.optionsLabel"></div>
+      <p id="quizFeedback" class="feedback" role="status"></p>
+      <button id="quizNext" class="btn" type="button" hidden></button>
     </section>
 
-    <section id="result" class="game" aria-labelledby="resultTitle" hidden>
-      <h2 id="resultTitle" data-i18n="quiz.heading">Bayrak oyunu</h2>
-      <p id="resultText"></p>
-      <button id="again" class="btn" type="button" data-i18n="quiz.again">Tekrar oyna</button>
+    <section id="quizResult" class="game" aria-labelledby="quizResultTitle" hidden>
+      <h2 id="quizResultTitle" data-i18n="quiz.heading">Bayrak oyunu</h2>
+      <p id="quizResultText"></p>
+      <button id="quizAgain" class="btn" type="button" data-i18n="quiz.again">Tekrar oyna</button>
     </section>
   </main>
 

@@ -28,12 +28,12 @@ for (const { path, ready } of PAGES) {
 test('axe: open dialogs have no violations (countries details, home daily country)', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/countries.html?lang=tr');
-  await page.locator('#grid li button').first().click();
+  await page.locator('#countryList li button').first().click();
   await expect(page.locator('#countryDialog')).toBeVisible();
   expect(await axeViolations(page)).toEqual([]);
 
   await page.goto('/index.html?lang=en');
-  await page.locator('#dCta').click();
+  await page.locator('#dailyDetailsButton').click();
   await expect(page.locator('#dailyDialog')).toBeVisible();
   expect(await axeViolations(page)).toEqual([]);
 });
@@ -48,7 +48,7 @@ test('keyboard: the skip link is the first tab stop and moves focus to main', as
 
 test('keyboard: a dialog opens from the keyboard, closes with Escape and returns focus', async ({ page }) => {
   await page.goto('/countries.html');
-  const trigger = page.locator('#grid li button').first();
+  const trigger = page.locator('#countryList li button').first();
   await trigger.focus();
   await page.keyboard.press('Enter');
   const dialog = page.locator('#countryDialog');
@@ -62,7 +62,7 @@ test('keyboard: a dialog opens from the keyboard, closes with Escape and returns
 test('keyboard: the mobile menu toggles, reports its state and closes with Escape', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/index.html');
-  const button = page.locator('#menuBtn');
+  const button = page.locator('#menuButton');
   await expect(page.locator('#mainNav')).toBeHidden();
   await button.click();
   await expect(button).toHaveAttribute('aria-expanded', 'true');
@@ -85,7 +85,7 @@ test('reflow: no horizontal scrolling at 320 px on any page (WCAG 1.4.10)', asyn
 test('motion: animations can be paused and resumed (WCAG 2.2.2)', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/index.html');
-  const button = page.locator('#motionBtn');
+  const button = page.locator('#motionButton');
   await expect(button).toHaveAttribute('aria-pressed', 'false');
   await button.click();
   await expect(button).toHaveAttribute('aria-pressed', 'true');
@@ -101,5 +101,5 @@ test('motion: animations can be paused and resumed (WCAG 2.2.2)', async ({ page 
 test('motion: starts paused when the visitor prefers reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/index.html');
-  await expect(page.locator('#motionBtn')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#motionButton')).toHaveAttribute('aria-pressed', 'true');
 });

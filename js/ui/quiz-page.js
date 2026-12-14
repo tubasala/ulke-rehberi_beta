@@ -16,13 +16,13 @@ const BEST_SCORE_KEY = STORAGE_KEYS.quizBestScore;
  */
 export async function mountQuizPage({ repository, store, i18n }) {
   const { t } = i18n;
-  const statusEl = byId('status');
-  const playEl = byId('play');
-  const resultEl = byId('result');
-  const optionsEl = byId('options');
-  const nextBtn = byId('next');
-  const feedbackEl = byId('feedback');
-  const flagImg = byId('flagImg');
+  const statusEl = byId('quizStatus');
+  const playEl = byId('quizPlay');
+  const resultEl = byId('quizResult');
+  const optionsEl = byId('quizOptions');
+  const nextBtn = byId('quizNext');
+  const feedbackEl = byId('quizFeedback');
+  const flagImg = byId('quizFlag');
   /** @type {import('../core/types.js').Country[]} */
   let pool = [];
   /** @type {Question[]} */
@@ -34,9 +34,9 @@ export async function mountQuizPage({ repository, store, i18n }) {
   const isLast = () => index === questions.length - 1;
 
   function updateScoreBar() {
-    byId('progress').textContent = t('quiz.progress', { current: index + 1, total: questions.length });
-    byId('score').textContent = t('quiz.score', { score });
-    byId('best').textContent = t('quiz.best', { best: bestScore() });
+    byId('quizProgress').textContent = t('quiz.progress', { current: index + 1, total: questions.length });
+    byId('quizScore').textContent = t('quiz.score', { score });
+    byId('quizBest').textContent = t('quiz.best', { best: bestScore() });
   }
 
   function showQuestion() {
@@ -79,9 +79,9 @@ export async function mountQuizPage({ repository, store, i18n }) {
     if (isNewBest) store.set(BEST_SCORE_KEY, String(score));
     playEl.hidden = true;
     resultEl.hidden = false;
-    byId('resultTitle').textContent = t('quiz.resultTitle', { score, total: questions.length });
-    byId('resultText').textContent = isNewBest ? t('quiz.newBest') : t('quiz.bestWas', { best: bestScore() });
-    byId('again').focus();
+    byId('quizResultTitle').textContent = t('quiz.resultTitle', { score, total: questions.length });
+    byId('quizResultText').textContent = isNewBest ? t('quiz.newBest') : t('quiz.bestWas', { best: bestScore() });
+    byId('quizAgain').focus();
   }
 
   function startRound() {
@@ -100,7 +100,7 @@ export async function mountQuizPage({ repository, store, i18n }) {
     showQuestion();
     optionsEl.querySelector('button')?.focus();
   });
-  byId('again').addEventListener('click', startRound);
+  byId('quizAgain').addEventListener('click', startRound);
 
   try {
     pool = (await repository.getAll()).filter(country => country.independent);

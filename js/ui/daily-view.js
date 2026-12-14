@@ -17,9 +17,9 @@ import { visitSection } from './visit.js';
  */
 export async function mountDaily({ repository, weather, placeInfo, i18n }) {
   const { t } = i18n;
-  const statusEl = byId('dStatus');
-  const card = byId('dCard');
-  const weatherEl = byId('dWeather');
+  const statusEl = byId('dailyStatus');
+  const card = byId('dailyCard');
+  const weatherEl = byId('dailyWeather');
   const dialog = createDialog(byId('dailyDialog'));
   /** @type {string} */
   let weatherText = '';
@@ -57,12 +57,12 @@ export async function mountDaily({ repository, weather, placeInfo, i18n }) {
   function showCountry(country) {
     const name = i18n.countryName(country);
     const [first, second] = country.visit;
-    const flag = byId('dFlag');
+    const flag = byId('dailyFlag');
     flag.src = country.flag;
     flag.alt = t('common.flagAlt', { country: name });
-    byId('dName').textContent = name;
-    byId('dPitch').textContent = t('daily.pitch', { first, second, capital: country.capital[0] });
-    const cta = byId('dCta');
+    byId('dailyName').textContent = name;
+    byId('dailyPitch').textContent = t('daily.pitch', { first, second, capital: country.capital[0] });
+    const cta = byId('dailyDetailsButton');
     cta.setAttribute('aria-label', t('daily.cardLabel', { country: name }));
     cta.addEventListener('click', () => openDetails(country));
     // The whole card is a convenience click target for pointer users; the button is the
@@ -78,7 +78,7 @@ export async function mountDaily({ repository, weather, placeInfo, i18n }) {
   try {
     const country = pickDailyCountry(await repository.getAll());
     if (!country) throw new Error('No eligible country');
-    byId('dDate').textContent = t('daily.date', { date: i18n.formatDate(new Date()) });
+    byId('dailyDate').textContent = t('daily.date', { date: i18n.formatDate(new Date()) });
     showCountry(country);
   } catch {
     statusEl.textContent = t('daily.error');

@@ -9,10 +9,10 @@ import { mountGlobe } from '../ui/globe-view.js';
 import { mountMotionToggle } from '../ui/motion.js';
 import { mountClocks } from '../ui/clocks-view.js';
 import { mountDaily } from '../ui/daily-view.js';
-import { mountNews } from '../ui/news-view.js';
+import { mountFacts } from '../ui/facts-view.js';
 
 const i18n = initShell(createLocalStore());
-mountMotionToggle(byId('motionBtn'), mountGlobe(byId('globe'), i18n));
+mountMotionToggle(byId('motionButton'), mountGlobe(byId('globe'), i18n));
 mountClocks(byId('clockWall'), i18n);
 mountDaily({ repository: createCountryRepository(), weather: createWeatherService(), placeInfo: createPlaceInfoService(), i18n });
-mountNews({ photos: createPhotoService(), i18n });
+mountFacts({ photos: createPhotoService(), i18n });

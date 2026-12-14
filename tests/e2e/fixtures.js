@@ -39,10 +39,10 @@ export const test = base.extend({
 export { expect };
 
 export const PAGES = [
-  { path: 'index.html', ready: '#dCard:not([hidden])' },
-  { path: 'countries.html', ready: '#grid li' },
-  { path: 'quiz.html', ready: '#options button' },
-  { path: 'compare.html', ready: '#cmp:not([hidden])' },
+  { path: 'index.html', ready: '#dailyCard:not([hidden])' },
+  { path: 'countries.html', ready: '#countryList li' },
+  { path: 'quiz.html', ready: '#quizOptions button' },
+  { path: 'compare.html', ready: '#comparisonTable:not([hidden])' },
   { path: 'contact.html', ready: '#contactForm' },
   { path: '404.html', ready: 'h1' }
 ];

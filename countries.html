@@ -39,7 +39,7 @@
   <a class="skip-link" href="#main" data-i18n="site.skip">İçeriğe geç</a>
   <header class="site-header">
     <a class="brand" href="index.html" data-i18n="site.name">Dünya Rehberi</a>
-    <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç/kapat" data-i18n-attr="aria-label:nav.toggle">☰</button>
+    <button id="menuButton" class="icon-btn menu-btn" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç/kapat" data-i18n-attr="aria-label:nav.toggle">☰</button>
     <nav id="mainNav" class="main-nav" aria-label="Ana menü" data-i18n-attr="aria-label:nav.label">
       <ul class="nav-links">
         <li><a href="index.html" data-i18n="nav.home">Ana sayfa</a></li>
@@ -49,22 +49,22 @@
         <li><a href="contact.html" data-i18n="nav.contact">İletişim</a></li>
       </ul>
       <div class="nav-tools">
-        <a id="langSwitch" class="icon-btn" href="?lang=en" hreflang="en" lang="en" data-i18n="lang.switch">English</a>
-        <button id="themeBtn" class="icon-btn" type="button" aria-pressed="false" aria-label="Karanlık mod" data-i18n-attr="aria-label:theme.toggle">◐</button>
+        <a id="languageSwitch" class="icon-btn" href="?lang=en" hreflang="en" lang="en" data-i18n="lang.switch">English</a>
+        <button id="themeButton" class="icon-btn" type="button" aria-pressed="false" aria-label="Karanlık mod" data-i18n-attr="aria-label:theme.toggle">◐</button>
       </div>
     </nav>
   </header>
 
   <main id="main" class="wrap" tabindex="-1">
     <h1 data-i18n="countries.heading">Ülkeler</h1>
-    <div id="controls" class="controls" role="search" aria-label="Ülke ara" data-i18n-attr="aria-label:countries.search">
+    <div id="countryFilters" class="controls" role="search" aria-label="Ülke ara" data-i18n-attr="aria-label:countries.search">
       <div>
-        <label for="search" data-i18n="countries.search">Ülke ara</label>
-        <input id="search" name="q" type="search" autocomplete="off" placeholder="Örn. Almanya" data-i18n-attr="placeholder:countries.searchPlaceholder">
+        <label for="countrySearch" data-i18n="countries.search">Ülke ara</label>
+        <input id="countrySearch" name="q" type="search" autocomplete="off" placeholder="Örn. Almanya" data-i18n-attr="placeholder:countries.searchPlaceholder">
       </div>
       <div>
-        <label for="region" data-i18n="countries.region">Kıta</label>
-        <select id="region" name="region">
+        <label for="regionFilter" data-i18n="countries.region">Kıta</label>
+        <select id="regionFilter" name="region">
           <option value="" data-i18n="countries.allRegions">Tümü</option>
           <option value="Africa" data-i18n="region.Africa">Afrika</option>
           <option value="Americas" data-i18n="region.Americas">Amerika</option>
@@ -75,8 +75,8 @@
         </select>
       </div>
       <div>
-        <label for="sort" data-i18n="countries.sort">Sırala</label>
-        <select id="sort" name="sort">
+        <label for="sortOrder" data-i18n="countries.sort">Sırala</label>
+        <select id="sortOrder" name="sort">
           <option value="name" data-i18n="countries.sortName">Ada göre (A-Z)</option>
           <option value="popDesc" data-i18n="countries.sortPopDesc">Nüfus (çoktan aza)</option>
           <option value="popAsc" data-i18n="countries.sortPopAsc">Nüfus (azdan çoğa)</option>
@@ -84,10 +84,10 @@
       </div>
     </div>
 
-    <section aria-labelledby="listTitle">
-      <h2 id="listTitle" class="sr-only" data-i18n="countries.listLabel">Ülke listesi</h2>
-      <p id="status" class="status" role="status" data-i18n="countries.loading">Ülkeler yükleniyor…</p>
-      <ul id="grid" class="grid"></ul>
+    <section aria-labelledby="countryListTitle">
+      <h2 id="countryListTitle" class="sr-only" data-i18n="countries.listLabel">Ülke listesi</h2>
+      <p id="countryStatus" class="status" role="status" data-i18n="countries.loading">Ülkeler yükleniyor…</p>
+      <ul id="countryList" class="grid"></ul>
     </section>
   </main>
 

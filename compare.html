@@ -39,7 +39,7 @@
   <a class="skip-link" href="#main" data-i18n="site.skip">İçeriğe geç</a>
   <header class="site-header">
     <a class="brand" href="index.html" data-i18n="site.name">Dünya Rehberi</a>
-    <button id="menuBtn" class="icon-btn menu-btn" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç/kapat" data-i18n-attr="aria-label:nav.toggle">☰</button>
+    <button id="menuButton" class="icon-btn menu-btn" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç/kapat" data-i18n-attr="aria-label:nav.toggle">☰</button>
     <nav id="mainNav" class="main-nav" aria-label="Ana menü" data-i18n-attr="aria-label:nav.label">
       <ul class="nav-links">
         <li><a href="index.html" data-i18n="nav.home">Ana sayfa</a></li>
@@ -49,8 +49,8 @@
         <li><a href="contact.html" data-i18n="nav.contact">İletişim</a></li>
       </ul>
       <div class="nav-tools">
-        <a id="langSwitch" class="icon-btn" href="?lang=en" hreflang="en" lang="en" data-i18n="lang.switch">English</a>
-        <button id="themeBtn" class="icon-btn" type="button" aria-pressed="false" aria-label="Karanlık mod" data-i18n-attr="aria-label:theme.toggle">◐</button>
+        <a id="languageSwitch" class="icon-btn" href="?lang=en" hreflang="en" lang="en" data-i18n="lang.switch">English</a>
+        <button id="themeButton" class="icon-btn" type="button" aria-pressed="false" aria-label="Karanlık mod" data-i18n-attr="aria-label:theme.toggle">◐</button>
       </div>
     </nav>
   </header>
@@ -58,35 +58,35 @@
   <main id="main" class="wrap" tabindex="-1">
     <h1 data-i18n="compare.heading">Ülke karşılaştır</h1>
     <p data-i18n="compare.intro">İki ülke seç, bilgilerini yan yana gör.</p>
-    <p id="status" class="status" role="status" data-i18n="common.loading">Yükleniyor…</p>
+    <p id="compareStatus" class="status" role="status" data-i18n="common.loading">Yükleniyor…</p>
 
-    <section aria-labelledby="pickersTitle">
-      <h2 id="pickersTitle" class="sr-only" data-i18n="compare.pickersTitle">Ülkeleri seç</h2>
+    <section aria-labelledby="countryPickersTitle">
+      <h2 id="countryPickersTitle" class="sr-only" data-i18n="compare.pickersTitle">Ülkeleri seç</h2>
       <div class="pickers">
       <div>
-        <label for="selA" data-i18n="compare.first">1. ülke</label>
-        <select id="selA" name="a"></select>
+        <label for="firstCountry" data-i18n="compare.first">1. ülke</label>
+        <select id="firstCountry" name="a"></select>
       </div>
       <div>
-        <label for="selB" data-i18n="compare.second">2. ülke</label>
-        <select id="selB" name="b"></select>
+        <label for="secondCountry" data-i18n="compare.second">2. ülke</label>
+        <select id="secondCountry" name="b"></select>
       </div>
       </div>
     </section>
 
-    <section aria-labelledby="resultTitle">
-      <h2 id="resultTitle" class="sr-only" data-i18n="compare.resultTitle">Karşılaştırma</h2>
+    <section aria-labelledby="comparisonTitle">
+      <h2 id="comparisonTitle" class="sr-only" data-i18n="compare.resultTitle">Karşılaştırma</h2>
       <div class="table-wrap">
-      <table id="cmp" class="compare" hidden>
+      <table id="comparisonTable" class="compare" hidden>
         <caption data-i18n="compare.caption">Seçilen iki ülkenin karşılaştırması. Vurgulu hücre daha yüksek değeri gösterir.</caption>
         <thead>
           <tr>
             <th scope="col"><span class="sr-only" data-i18n="compare.feature">Özellik</span></th>
-            <th scope="col" id="hA"></th>
-            <th scope="col" id="hB"></th>
+            <th scope="col" id="firstCountryHeading"></th>
+            <th scope="col" id="secondCountryHeading"></th>
           </tr>
         </thead>
-        <tbody id="cmpBody"></tbody>
+        <tbody id="comparisonBody"></tbody>
       </table>
       </div>
     </section>

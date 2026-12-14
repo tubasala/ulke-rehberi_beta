@@ -19,8 +19,8 @@ for (const { path, ready } of PAGES) {
       await page.goto(`/${path}?lang=${locale}`);
       await page.locator(ready).first().waitFor();
       // Exercise the parts that load more resources: dialogs with photos and place summaries
-      if (path === 'countries.html') await page.locator('#grid li button').first().click();
-      if (path === 'index.html') await page.locator('#newsGrid button').first().click();
+      if (path === 'countries.html') await page.locator('#countryList li button').first().click();
+      if (path === 'index.html') await page.locator('#factList button').first().click();
       await page.waitForLoadState('networkidle');
       expect(problems).toEqual([]);
     });

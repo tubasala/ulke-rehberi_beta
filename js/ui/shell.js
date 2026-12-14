@@ -10,7 +10,7 @@ import { STORAGE_KEYS } from '../core/storage-keys.js';
 const { theme: THEME_KEY, locale: LOCALE_KEY } = STORAGE_KEYS;
 
 function setUpMenu() {
-  const button = byId('menuBtn');
+  const button = byId('menuButton');
   const nav = byId('mainNav');
   /** @param {boolean} open */
   const setOpen = open => {
@@ -28,7 +28,7 @@ function setUpMenu() {
 
 /** @param {KeyValueStore} store */
 function setUpTheme(store) {
-  const button = byId('themeBtn');
+  const button = byId('themeButton');
   const root = document.documentElement;
   const system = matchMedia('(prefers-color-scheme: dark)');
   const sync = () => button.setAttribute('aria-pressed', String(root.classList.contains('dark')));
@@ -48,7 +48,7 @@ function setUpTheme(store) {
 
 /** @param {I18n} i18n */
 function setUpLanguageSwitch(i18n) {
-  const link = /** @type {HTMLAnchorElement} */ (byId('langSwitch'));
+  const link = /** @type {HTMLAnchorElement} */ (byId('languageSwitch'));
   const other = LOCALES.find(locale => locale !== i18n.locale) ?? i18n.locale;
   // Built from the current URL on every click, so page state (?q=, #hash) carries over
   const updateHref = () => {

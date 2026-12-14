@@ -3,22 +3,22 @@
 // Wikipedia articles in `wiki`.
 
 /**
- * @typedef {object} StoryText
+ * @typedef {object} FactText
  * @property {string} title
  * @property {string} summary
  * @property {string[]} details
  */
 
 /**
- * @typedef {object} Story
+ * @typedef {object} Fact
  * @property {string} country ISO 3166-1 alpha-2 code
  * @property {string[]} wiki English Wikipedia article titles for photos
  * @property {Array<[label: string, url: string]>} sources
- * @property {Record<'tr'|'en', StoryText>} text
+ * @property {Record<'tr'|'en', FactText>} text
  */
 
-/** @type {Story[]} */
-export const STORIES = [
+/** @type {Fact[]} */
+export const FACTS = [
   {
     country: 'VA',
     wiki: ['Vatican_City', "St._Peter's_Basilica"],
@@ -139,7 +139,7 @@ export const STORIES = [
     country: 'BT',
     wiki: ['Bhutan', 'Paro_Taktsang'],
     sources: [
-      ['World Economic Forum', 'https://www.weforum.org/stories/economic-growth/4-lessons-from-bhutan-on-the-pursuit-of-happiness-above-gdp/'],
+      ['World Economic Forum', 'https://www.weforum.org/facts/economic-growth/4-lessons-from-bhutan-on-the-pursuit-of-happiness-above-gdp/'],
       ['IMF working paper', 'https://www.imf.org/~/media/Files/Publications/WP/2019/wp1915.ashx'],
       ['Druk Asia', 'https://www.drukasia.com/blog/bhutan-fourth-king/']
     ],
