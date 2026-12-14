@@ -4,8 +4,8 @@ A multi-page country guide in Turkish and English: country of the day with live 
 searchable list of 250 countries, a flag quiz, a side-by-side comparison with World Bank
 indicators, world clocks and little-known facts. CEN303 final project.
 
-**Live site:** https://tubasala.github.io/ulke-rehberi/ ·
-**Repository:** https://github.com/tubasala/ulke-rehberi
+**Live site:** https://tubasala.github.io/ulke-rehberi_beta/ ·
+**Repository:** https://github.com/tubasala/ulke-rehberi_beta
 
 | Home (desktop) | Countries | Compare (dark, English) |
 |---|---|---|

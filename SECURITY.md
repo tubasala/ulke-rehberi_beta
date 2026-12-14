@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please report security problems privately through
-[GitHub security advisories](https://github.com/tubasala/ulke-rehberi/security/advisories/new),
+[GitHub security advisories](https://github.com/tubasala/ulke-rehberi_beta/security/advisories/new),
 not in a public issue. Reports in Turkish or English are welcome. You can expect a first answer
 within a week.
 

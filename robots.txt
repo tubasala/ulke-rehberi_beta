@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tubasala.github.io/ulke-rehberi/sitemap.xml
+Sitemap: https://tubasala.github.io/ulke-rehberi_beta/sitemap.xml

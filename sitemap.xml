@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://tubasala.github.io/ulke-rehberi/</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi/?lang=tr"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi/"/>
+    <loc>https://tubasala.github.io/ulke-rehberi_beta/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi_beta/?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi_beta/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi_beta/"/>
   </url>
   <url>
-    <loc>https://tubasala.github.io/ulke-rehberi/countries.html</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi/countries.html?lang=tr"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi/countries.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi/countries.html"/>
+    <loc>https://tubasala.github.io/ulke-rehberi_beta/countries.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi_beta/countries.html?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi_beta/countries.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi_beta/countries.html"/>
   </url>
   <url>
-    <loc>https://tubasala.github.io/ulke-rehberi/quiz.html</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi/quiz.html?lang=tr"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi/quiz.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi/quiz.html"/>
+    <loc>https://tubasala.github.io/ulke-rehberi_beta/quiz.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi_beta/quiz.html?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi_beta/quiz.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi_beta/quiz.html"/>
   </url>
   <url>
-    <loc>https://tubasala.github.io/ulke-rehberi/compare.html</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi/compare.html?lang=tr"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi/compare.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi/compare.html"/>
+    <loc>https://tubasala.github.io/ulke-rehberi_beta/compare.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi_beta/compare.html?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi_beta/compare.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi_beta/compare.html"/>
   </url>
   <url>
-    <loc>https://tubasala.github.io/ulke-rehberi/contact.html</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi/contact.html?lang=tr"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi/contact.html?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi/contact.html"/>
+    <loc>https://tubasala.github.io/ulke-rehberi_beta/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi_beta/contact.html?lang=tr"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi_beta/contact.html?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi_beta/contact.html"/>
   </url>
 </urlset>

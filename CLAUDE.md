@@ -60,7 +60,7 @@ Use the matching skill for each kind of work; they encode this repository's work
   territories have `population: null`, empty `capital`, `languages` or `currencies`.
 - A new external host must be added to the CSP `<meta>` in every HTML page, or requests fail.
 - `README.md` is the course hand-in; keep its requirements table accurate.
-- The public site URL `https://tubasala.github.io/ulke-rehberi/` is written in every page's
+- The public site URL `https://tubasala.github.io/ulke-rehberi_beta/` is written in every page's
   canonical/hreflang/Open Graph tags, `sitemap.xml`, `robots.txt` and `tests/unit/seo.test.js`; change
   all of them together if the site moves. Regenerate `img/` with `npm run images` after a brand change.
 - Track web quality items (WCAG, SEO, performance, security) in [docs/quality-checklist.md](docs/quality-checklist.md); update an item's status in the commit that changes it.
