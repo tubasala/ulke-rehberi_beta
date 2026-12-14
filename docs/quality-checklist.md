@@ -10,26 +10,26 @@ Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit th
 |---|---|---|---|
 | Every page has a language, a unique title and one `h1`; headings in order | 3.1.1, 2.4.2, 1.3.1 | html-validate, axe | 🟡 |
 | Language of parts: content in another language carries `lang` | 3.1.2 | review | ⬜ |
-| Text contrast ≥ 4.5:1 (large text ≥ 3:1), UI components and focus ≥ 3:1, both themes | 1.4.3, 1.4.11 | axe in e2e, both themes | ⬜ |
+| Text contrast ≥ 4.5:1 (large text ≥ 3:1), UI components and focus ≥ 3:1, both themes | 1.4.3, 1.4.11 | ratios noted next to each CSS token; axe in e2e | 🟡 |
 | Everything works with the keyboard; no traps; logical order | 2.1.1, 2.1.2, 2.4.3 | e2e keyboard tests | ⬜ |
-| Visible focus that is not hidden by the sticky header | 2.4.7, 2.4.11 | CSS `scroll-padding`, review | ⬜ |
-| Skip link to main content | 2.4.1 | e2e | ⬜ |
-| Dialogs: focus moves in, is contained, returns to the trigger; Escape closes | 2.4.3, 2.1.2 | native `<dialog>`, e2e | ⬜ |
-| Form fields labelled, errors described in text and linked to the field | 3.3.1, 3.3.2, 1.3.1 | axe, e2e | 🟡 |
+| Visible focus that is not hidden by the sticky header | 2.4.7, 2.4.11 | CSS `scroll-padding`, review | ✅ |
+| Skip link to main content | 2.4.1 | e2e | 🟡 |
+| Dialogs: focus moves in, is contained, returns to the trigger; Escape closes | 2.4.3, 2.1.2 | native `<dialog>`, e2e | 🟡 |
+| Form fields labelled, errors described in text and linked to the field | 3.3.1, 3.3.2, 1.3.1 | axe, e2e | ✅ |
 | Status messages announced without moving focus | 4.1.3 | `role="status"` review | 🟡 |
-| Target size at least 24 × 24 CSS px | 2.5.8 | CSS review | ⬜ |
+| Target size at least 24 × 24 CSS px | 2.5.8 | CSS: buttons ≥ 36 px, icon buttons 44 px | ✅ |
 | Content reflows at 320 px without horizontal scrolling; works at 200 % zoom | 1.4.10, 1.4.4 | e2e at 320 px | ⬜ |
 | Text spacing can be increased without loss of content | 1.4.12 | no fixed heights on text | ⬜ |
 | Motion respects `prefers-reduced-motion`; animation can be paused | 2.3.3, 2.2.2 | CSS + globe review | 🟡 |
 | Images: informative ones have alt text, decorative ones `alt=""` | 1.1.1 | axe | 🟡 |
-| Name, role, value correct for custom controls (no `div role="button"`) | 4.1.2 | axe | ⬜ |
+| Name, role, value correct for custom controls (no `div role="button"`) | 4.1.2 | axe | ✅ |
 | Automated audit with axe-core finds no violations | all | `npm run test:e2e` | ⬜ |
 
 ## Internationalisation
 
 | Item | Verified by | Status |
 |---|---|---|
-| UI in Turkish and English from catalogs; switcher; `<html lang>` follows | i18n tests, e2e | 🟡 |
+| UI in Turkish and English from catalogs; switcher; `<html lang>` follows | i18n tests, e2e | ✅ |
 | Country, language, currency names localized (Intl) | i18n tests | ✅ |
 | Locale-aware numbers, dates, sorting, diacritic-insensitive search | core and i18n tests | ✅ |
 | `hreflang` alternates for both languages | review | ⬜ |
@@ -38,7 +38,7 @@ Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit th
 
 | Item | Verified by | Status |
 |---|---|---|
-| Meta description per page | html-validate rule, review | ⬜ |
+| Meta description per page | html-validate rule, review | ✅ |
 | Canonical URL | review | ⬜ |
 | Open Graph and Twitter card tags with a preview image | review | ⬜ |
 | Structured data (JSON-LD `WebSite`) | review | ⬜ |
@@ -60,9 +60,9 @@ Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit th
 
 | Item | Verified by | Status |
 |---|---|---|
-| Favicon (SVG) and Apple touch icon | review | ⬜ |
+| Favicon (SVG) and Apple touch icon | review | 🟡 |
 | Web app manifest with name, icons, theme colour | review | ⬜ |
-| `theme-color` and `color-scheme` meta; dark mode follows the system by default | review | ⬜ |
+| `theme-color` and `color-scheme` meta; dark mode follows the system by default | review | ✅ |
 | Useful message when JavaScript is off (`<noscript>`) | review | ⬜ |
 | Print stylesheet for country details | review | ⬜ |
 
@@ -75,7 +75,7 @@ Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit th
 | No `innerHTML`; external links `rel="noopener noreferrer"` | ESLint rule | ✅ |
 | No secrets in the repository; keyless APIs only | ADR 0004 | ✅ |
 | Third-party requests documented (fonts, flags, APIs) in README | review | ⬜ |
-| Image credits with author and licence (CC BY-SA) | review | ⬜ |
+| Image credits with author and licence (CC BY-SA) | link to each file page | ✅ |
 | `security.txt` with a contact | review | ⬜ |
 
 ## Engineering

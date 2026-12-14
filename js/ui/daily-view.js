@@ -46,7 +46,7 @@ export async function mountDaily({ repository, weather, placeInfo, i18n }) {
     /** @type {Array<[string, string]>} */
     const extra = weatherText ? [[t('daily.weatherField'), weatherText]] : [];
     byId('dailyDialogBody').replaceChildren(
-      image(country.flag, t('common.flagAlt', { country: name })),
+      image(country.flag, t('common.flagAlt', { country: name }), { className: 'dialog-flag' }),
       el('p', t('daily.intro', { country: name, first, second })),
       countryFacts(country, i18n, { extra }),
       visitSection(country.visit, { placeInfo, i18n }));

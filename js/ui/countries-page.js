@@ -97,7 +97,7 @@ export async function mountCountriesPage({ repository, placeInfo, i18n }) {
   function openDetails(country) {
     dialogTitle.textContent = nameOf(country);
     const facts = countryFacts(country, i18n, { extra: [[t('field.borders'), bordersList(country)]] });
-    dialogBody.replaceChildren(image(country.flag, t('common.flagAlt', { country: nameOf(country) })), facts);
+    dialogBody.replaceChildren(image(country.flag, t('common.flagAlt', { country: nameOf(country) }), { className: 'dialog-flag' }), facts);
     if (country.visit.length) dialogBody.append(visitSection(country.visit, { placeInfo, i18n }));
     dialog.open();
   }
