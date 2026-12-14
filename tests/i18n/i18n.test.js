@@ -79,3 +79,14 @@ test('regionName: continents are translated', () => {
   assert.equal(createI18n('tr').regionName('Europe'), 'Avrupa');
   assert.equal(createI18n('en').regionName('Americas'), 'Americas');
 });
+
+test('countryNameFromCode: localized name from an alpha-2 code, the code itself as fallback', () => {
+  assert.equal(createI18n('tr').countryNameFromCode('VA'), 'Vatikan');
+  assert.equal(createI18n('en').countryNameFromCode('PE'), 'Peru');
+  assert.equal(createI18n('tr').countryNameFromCode('ZZ'), 'ZZ');
+});
+
+test('languageName: BCP 47 codes used by the globe greetings', () => {
+  assert.equal(createI18n('tr').languageName('sw', 'sw'), 'Svahili dili');
+  assert.equal(createI18n('en').languageName('ha', 'ha'), 'Hausa');
+});

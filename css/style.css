@@ -153,3 +153,18 @@ html:has(.dialog[open]){overflow:hidden}
 .notice{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:var(--r);padding:.8rem 1rem}
 [aria-invalid="true"]{border-color:#b3261e}
 html.dark [aria-invalid="true"]{border-color:#ffb4a8}
+ul.news-grid{list-style:none;margin:0;padding:0}
+.news-grid > li{display:flex}
+.news-grid > li > .news-card{flex:1}
+p.news-meta{margin:0}
+.gallery figure{margin:0}
+.gallery img{width:100%;border-radius:8px}
+.daily-card .btn{margin-top:.8rem}
+.clock-face{fill:#FAF9F6;stroke:#D97706;stroke-width:5}
+.clock-tick{stroke:#1C2B1A;stroke-width:1.2}
+.clock-tick.major{stroke-width:2.4}
+.clock-hand{stroke:#1C2B1A;stroke-linecap:round}
+.clock-hand.hour{stroke-width:4}
+.clock-hand.minute{stroke-width:3}
+.clock-hand.second{stroke:#D97706;stroke-width:1.4}
+.clock-pin{fill:#D97706}

@@ -56,14 +56,22 @@ export function createI18n(locale) {
     try { return names.of(code) ?? fallback; } catch { return fallback; }
   }
 
+  /**
+   * @param {string} code ISO 3166-1 alpha-2
+   * @param {string} fallback
+   */
+  function regionDisplayName(code, fallback) {
+    const name = displayName(regions, code, fallback);
+    return name === UNKNOWN_REGION ? fallback : name;
+  }
+
   return {
     locale,
     t,
     /** @param {Country} country */
-    countryName: country => {
-      const name = displayName(regions, country.cca2, country.name.common);
-      return name === UNKNOWN_REGION ? country.name.common : name;
-    },
+    countryName: country => regionDisplayName(country.cca2, country.name.common),
+    /** @param {string} code ISO 3166-1 alpha-2 */
+    countryNameFromCode: code => regionDisplayName(code, code),
     /** @param {string} code ISO 639 code @param {string} fallback */
     languageName: (code, fallback) => displayName(languages, code, fallback),
     /** @param {string} code ISO 4217 code @param {string} fallback */

@@ -57,7 +57,6 @@ export default {
   'clocks.sydney': 'Sidney',
   'clocks.tokyo': 'Tokyo',
   'clocks.hongKong': 'Hong Kong',
-  'clocks.clockLabel': '{city}: {time}',
   'daily.title': 'Günün ülkesi',
   'daily.date': '{date} · Her gün yeni bir ülke seçilir.',
   'daily.kicker': 'Bugün seni bekliyor',
