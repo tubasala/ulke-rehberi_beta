@@ -14,7 +14,7 @@ the commit history has the details and the reasons for each change.
   paint.
 - 404 page, web app manifest and icons, social preview image, sitemap, structured data,
   Content Security Policy.
-- 94 unit tests, 65 end-to-end tests (including a WCAG 2.2 AA audit with axe in both languages
+- 93 unit tests, 65 end-to-end tests (including a WCAG 2.2 AA audit with axe in both languages
   and themes), linting, strict type checking and a CI pipeline.
 - Architecture overview, decision records, contributing guide, security policy, quality
   checklist and project skills for Claude Code.
