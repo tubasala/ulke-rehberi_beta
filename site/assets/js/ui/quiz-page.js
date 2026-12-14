@@ -1,6 +1,7 @@
 // Flag quiz: one round of questions from core/quiz.js; the best score is kept in storage.
 import { buildRound, isCorrect } from '../core/quiz.js';
 import { byId, el } from './dom.js';
+import { STORAGE_KEYS } from '../core/storage-keys.js';
 
 /** @typedef {import('../core/quiz.js').Question} Question */
 /** @typedef {import('../ports.js').CountryRepository} CountryRepository */
@@ -8,7 +9,7 @@ import { byId, el } from './dom.js';
 /** @typedef {import('../i18n/index.js').I18n} I18n */
 
 const ROUND_SIZE = 10;
-const BEST_SCORE_KEY = 'bayrakEnYuksek'; // existing key, kept so saved scores survive
+const BEST_SCORE_KEY = STORAGE_KEYS.quizBestScore;
 
 /**
  * @param {{ repository: CountryRepository, store: KeyValueStore, i18n: I18n }} deps

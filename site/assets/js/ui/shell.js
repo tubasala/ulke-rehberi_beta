@@ -2,13 +2,12 @@
 import { createI18n, resolveLocale, LOCALES } from '../i18n/index.js';
 import { applyTranslations } from './i18n-dom.js';
 import { byId } from './dom.js';
+import { STORAGE_KEYS } from '../core/storage-keys.js';
 
 /** @typedef {import('../ports.js').KeyValueStore} KeyValueStore */
 /** @typedef {import('../i18n/index.js').I18n} I18n */
 
-// Existing key names are kept so saved preferences survive (CLAUDE.md, Gotchas)
-const THEME_KEY = 'tema';
-const LOCALE_KEY = 'dil';
+const { theme: THEME_KEY, locale: LOCALE_KEY } = STORAGE_KEYS;
 
 function setUpMenu() {
   const button = byId('menuBtn');

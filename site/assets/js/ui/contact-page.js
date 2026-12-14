@@ -2,12 +2,13 @@
 // storage. The site is static, so a valid form is not sent anywhere; the page says so.
 import { CONTACT_FIELDS, validateContact } from '../core/validation.js';
 import { byId } from './dom.js';
+import { STORAGE_KEYS } from '../core/storage-keys.js';
 
 /** @typedef {import('../core/validation.js').ContactField} ContactField */
 /** @typedef {import('../ports.js').KeyValueStore} KeyValueStore */
 /** @typedef {import('../i18n/index.js').I18n} I18n */
 
-const DRAFT_KEY = 'iletisimTaslak'; // existing key, kept so saved drafts survive
+const DRAFT_KEY = STORAGE_KEYS.contactDraft;
 
 /**
  * @param {{ store: KeyValueStore, i18n: I18n }} deps

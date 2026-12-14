@@ -4,6 +4,7 @@ import { createWeatherService } from '../../../site/assets/js/adapters/open-mete
 import { createIndicatorService } from '../../../site/assets/js/adapters/world-bank.js';
 import { createPlaceInfoService, createPhotoService } from '../../../site/assets/js/adapters/wikipedia.js';
 import { createLocalStore } from '../../../site/assets/js/adapters/storage.js';
+import { STORAGE_KEYS } from '../../../site/assets/js/core/storage-keys.js';
 import { fakeFetch } from './fake-fetch.js';
 
 const GEO = 'https://geocoding-api.open-meteo.com/v1/search';
@@ -106,4 +107,31 @@ test('local store: blocked storage never throws', () => {
   assert.equal(store.get('tema'), null);
   assert.doesNotThrow(() => store.set('tema', 'dark'));
   assert.doesNotThrow(() => store.remove('tema'));
+});
+
+test('local store: moves values from the old Turkish keys to the English keys once', () => {
+  const memory = new Map([['tema', 'dark'], ['dil', 'en'], ['bayrakEnYuksek', '7'], ['iletisimTaslak', '{"name":"Ada"}']]);
+  const storage = /** @type {Storage} */ (/** @type {unknown} */ ({
+    getItem: (/** @type {string} */ k) => memory.get(k) ?? null,
+    setItem: (/** @type {string} */ k, /** @type {string} */ v) => memory.set(k, v),
+    removeItem: (/** @type {string} */ k) => memory.delete(k)
+  }));
+  const store = createLocalStore(() => storage);
+  assert.equal(store.get(STORAGE_KEYS.theme), 'dark');
+  assert.equal(store.get(STORAGE_KEYS.locale), 'en');
+  assert.equal(store.get(STORAGE_KEYS.quizBestScore), '7');
+  assert.equal(store.get(STORAGE_KEYS.contactDraft), '{"name":"Ada"}');
+  assert.deepEqual([...memory.keys()].sort(), ['contactDraft', 'locale', 'quizBestScore', 'theme']);
+});
+
+test('local store: an existing English key wins over a leftover old key', () => {
+  const memory = new Map([['theme', 'light'], ['tema', 'dark']]);
+  const storage = /** @type {Storage} */ (/** @type {unknown} */ ({
+    getItem: (/** @type {string} */ k) => memory.get(k) ?? null,
+    setItem: (/** @type {string} */ k, /** @type {string} */ v) => memory.set(k, v),
+    removeItem: (/** @type {string} */ k) => memory.delete(k)
+  }));
+  createLocalStore(() => storage);
+  assert.equal(memory.get('theme'), 'light');
+  assert.equal(memory.has('tema'), false);
 });

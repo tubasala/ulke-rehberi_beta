@@ -74,7 +74,7 @@ test.describe('quiz', () => {
     await expect(page.locator('#again')).toBeFocused();
     // A fresh browser has no best score, so any score above zero becomes the new best
     const score = Number((await page.locator('#resultTitle').textContent())?.split(' ')[0]);
-    const saved = await page.evaluate(() => localStorage.getItem('bayrakEnYuksek'));
+    const saved = await page.evaluate(() => localStorage.getItem('quizBestScore'));
     expect(saved).toBe(score > 0 ? String(score) : null);
   });
 
@@ -185,4 +185,19 @@ test.describe('site shell', () => {
     await page.getByRole('link', { name: 'Back to the home page' }).click();
     await expect(page).toHaveURL(/index\.html$/);
   });
+});
+
+test('storage: values saved under the old Turkish keys are kept after the rename', async ({ page }) => {
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    localStorage.setItem('tema', 'dark');
+    localStorage.setItem('dil', 'en');
+    localStorage.setItem('bayrakEnYuksek', '9');
+  });
+  await page.goto('/oyun.html');
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#best')).toHaveText('Best: 9');
+  expect(await page.evaluate(() => [localStorage.getItem('tema'), localStorage.getItem('theme')])).toEqual([null, 'dark']);
 });

@@ -25,8 +25,8 @@ other header-only protections are not available; HTTPS is enforced by GitHub Pag
 
 ## Data stored in the browser
 
-Only in the visitor's own `localStorage`, never sent anywhere: theme (`tema`), language (`dil`),
-best quiz score (`bayrakEnYuksek`) and a contact form draft (`iletisimTaslak`, removed after a
+Only in the visitor's own `localStorage`, never sent anywhere: theme (`theme`), language (`locale`),
+best quiz score (`quizBestScore`) and a contact form draft (`contactDraft`, removed after a
 valid submission).
 
 ## Third-party requests
