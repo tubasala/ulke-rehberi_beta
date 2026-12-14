@@ -142,6 +142,7 @@ export default {
   'compare.life': 'Life expectancy',
   'compare.localTime': 'Local time now',
   'compare.neighbours': 'Land neighbours',
+  'compare.higher': '(higher)',
   'compare.statError': 'Unavailable',
   'compare.noData': 'No data',
   'compare.youthValue': '{value}% ({year})',

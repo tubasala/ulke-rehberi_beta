@@ -143,6 +143,7 @@ export default {
   'compare.life': 'Ortalama yaşam süresi',
   'compare.localTime': 'Şu an yerel saat',
   'compare.neighbours': 'Kara komşusu sayısı',
+  'compare.higher': '(daha yüksek)',
   'compare.statError': 'Alınamadı',
   'compare.noData': 'Veri yok',
   'compare.youthValue': '%{value} ({year})',
