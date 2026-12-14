@@ -47,6 +47,7 @@ export default {
   'hero.text': 'Every day we pick a new country. Click its flag, see the places to visit and pack your bag.',
   'hero.cta': "See today's country",
   'globe.label': 'A slowly spinning dotted globe; countries pop up speech bubbles saying hello in their own language',
+  'motion.pause': 'Pause animations',
   'clocks.label': 'World clocks',
   'clocks.newYork': 'New York',
   'clocks.losAngeles': 'Los Angeles',

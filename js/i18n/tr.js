@@ -48,6 +48,7 @@ export default {
   'hero.text': 'Her gün yeni bir ülke seçiyoruz. Bayrağına tıkla, gezilecek yerlerini gör, bavulunu hazırla.',
   'hero.cta': 'Günün ülkesini gör',
   'globe.label': 'Yavaşça dönen noktalı dünya; ülkelerden kendi dillerinde selam veren balonlar çıkıyor',
+  'motion.pause': 'Animasyonları durdur',
   'clocks.label': 'Dünya saatleri',
   'clocks.newYork': 'New York',
   'clocks.losAngeles': 'Los Angeles',

@@ -156,14 +156,22 @@ export function mountGlobe(canvas, i18n) {
     draw(performance.now());
   }
 
+  let frame = 0;
+
   /** @param {number} now */
   function loop(now) {
     angle += ROTATION_PER_FRAME;
     draw(now);
-    requestAnimationFrame(loop);
+    frame = requestAnimationFrame(loop);
+  }
+
+  /** @param {boolean} paused */
+  function setPaused(paused) {
+    cancelAnimationFrame(frame);
+    frame = paused ? 0 : requestAnimationFrame(loop);
   }
 
   window.addEventListener('resize', resize);
   resize();
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(loop);
+  return { setPaused };
 }

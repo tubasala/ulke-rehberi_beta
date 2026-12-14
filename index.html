@@ -45,6 +45,9 @@
         </div>
         <canvas id="globe" class="globe" role="img" aria-label="Yavaşça dönen noktalı dünya; ülkelerden kendi dillerinde selam veren balonlar çıkıyor" data-i18n-attr="aria-label:globe.label"></canvas>
       </div>
+      <div class="motion-bar">
+        <button id="motionBtn" class="icon-btn" type="button" aria-pressed="false" data-i18n="motion.pause">Animasyonları durdur</button>
+      </div>
       <div id="clockWall" class="clock-wall" role="group" aria-label="Dünya saatleri" data-i18n-attr="aria-label:clocks.label"></div>
     </section>
 
@@ -79,7 +82,7 @@
   <dialog id="dailyDialog" class="dialog" aria-labelledby="dailyDialogTitle">
     <div class="modal-box">
       <form method="dialog">
-        <button type="submit" class="icon-btn close" aria-label="Kapat" data-i18n-attr="aria-label:dialog.close">✕</button>
+        <button type="submit" class="icon-btn close" autofocus aria-label="Kapat" data-i18n-attr="aria-label:dialog.close">✕</button>
       </form>
       <h2 id="dailyDialogTitle" data-i18n="daily.title">Günün ülkesi</h2>
       <div id="dailyDialogBody"></div>
@@ -89,7 +92,7 @@
   <dialog id="newsDialog" class="dialog" aria-labelledby="newsDialogTitle">
     <div class="modal-box">
       <form method="dialog">
-        <button type="submit" class="icon-btn close" aria-label="Kapat" data-i18n-attr="aria-label:dialog.close">✕</button>
+        <button type="submit" class="icon-btn close" autofocus aria-label="Kapat" data-i18n-attr="aria-label:dialog.close">✕</button>
       </form>
       <h2 id="newsDialogTitle" data-i18n="news.title">Ülkeler hakkında az bilinenler</h2>
       <div id="newsDialogBody"></div>

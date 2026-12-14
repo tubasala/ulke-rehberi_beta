@@ -26,5 +26,10 @@ export default [
   {
     files: ['tests/**/*.js', '*.config.js'],
     languageOptions: { ecmaVersion: 2022, sourceType: 'module', globals: globals.node }
+  },
+  {
+    // page.evaluate() callbacks run in the browser
+    files: ['tests/e2e/**/*.js'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } }
   }
 ];

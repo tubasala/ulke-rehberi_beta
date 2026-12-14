@@ -74,6 +74,11 @@ html {
   scroll-padding-top: calc(var(--header-height) + 1rem);
 }
 
+/* The hidden attribute must win over component display values (e.g. .btn, .daily-card) */
+[hidden] {
+  display: none !important;
+}
+
 html:has(.dialog[open]) {
   overflow: hidden;
 }
@@ -637,6 +642,20 @@ textarea:focus-visible {
   color: var(--stone);
 }
 
+.motion-bar {
+  display: flex;
+  justify-content: flex-end;
+  max-width: 74rem;
+  margin: 1.5rem auto 0;
+}
+
+/* Pauses every CSS animation (WCAG 2.2.2); the globe reads the same switch */
+html.motion-paused *,
+html.motion-paused *::before,
+html.motion-paused *::after {
+  animation-play-state: paused !important;
+}
+
 /* Home: country of the day */
 .daily {
   max-width: 74rem;
@@ -656,10 +675,6 @@ textarea:focus-visible {
   border-top: 6px solid var(--accent);
   border-radius: var(--radius);
   transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.daily-card[hidden] {
-  display: none;
 }
 
 .daily-flag {
@@ -859,7 +874,7 @@ textarea:focus-visible {
 /* Countries */
 .controls {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: 1rem;
   align-items: end;
   margin-bottom: 1.5rem;
@@ -944,12 +959,14 @@ textarea:focus-visible {
 /* Compare */
 .pickers {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1rem;
 }
 
 .table-wrap {
+  /* Containing block for the visually hidden "higher" labels, so they cannot widen the page */
+  position: relative;
   overflow-x: auto;
 }
 
@@ -1081,7 +1098,7 @@ textarea:focus-visible {
   }
 
   .controls {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .daily-card {
@@ -1115,7 +1132,7 @@ textarea:focus-visible {
   .controls,
   .opts,
   .pickers {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
