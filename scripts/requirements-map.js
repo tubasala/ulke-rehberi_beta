@@ -32,7 +32,7 @@ export const REQUIREMENTS = [
   { group: 'HTML', requirement: 'Doğrulama nitelikli form (required, type="email", minlength)', where: [
     { file: 'contact.html', find: 'type="text" required minlength="2"', label: 'required, minlength' },
     { file: 'contact.html', find: 'type="email" required', label: 'type="email"' }] },
-  { group: 'HTML', requirement: 'Görsellerde anlamlı alt metni', where: [
+  { group: 'HTML', requirement: 'Görsellerde anlamlı alt metin', where: [
     { file: 'quiz.html', find: 'alt="Tahmin edilecek bayrak"', label: 'statik' },
     { file: 'js/ui/countries-page.js', find: "t('common.flagAlt'", label: 'dinamik (ör. "Almanya bayrağı")' }] },
   { group: 'CSS', requirement: 'Tek bir harici stil dosyası', where: [

@@ -1,7 +1,7 @@
 # Dünya Rehberi
 
-**Canlı site:** https://tubasala.github.io/ulke-rehberi_beta/
-**GitHub deposu:** https://github.com/tubasala/ulke-rehberi_beta
+- **Canlı site:** https://tubasala.github.io/ulke-rehberi_beta/
+- **GitHub deposu:** https://github.com/tubasala/ulke-rehberi_beta
 
 CEN303 Web Mobil Programlama final projesi. Yalnızca HTML, CSS ve JavaScript ile (çerçeve veya
 kütüphane olmadan) yazılmış, çok sayfalı, duyarlı ve etkileşimli bir ülke rehberi.
@@ -40,7 +40,7 @@ satırı açar.
 | HTML | Anlamsal etiketler: header, nav, main, section, article, footer | [index.html, 49. satır](index.html#L49) (header)<br>[index.html, 67. satır](index.html#L67) (main)<br>[index.html, 68. satır](index.html#L68) (section)<br>[index.html, 87. satır](index.html#L87) (article)<br>[index.html, 131. satır](index.html#L131) (footer) |
 | HTML | meta viewport etiketi | [index.html, 5. satır](index.html#L5) |
 | HTML | Doğrulama nitelikli form (required, type="email", minlength) | [contact.html, 66. satır](contact.html#L66) (required, minlength)<br>[contact.html, 71. satır](contact.html#L71) (type="email") |
-| HTML | Görsellerde anlamlı alt metni | [quiz.html, 67. satır](quiz.html#L67) (statik)<br>[js/ui/countries-page.js, 74. satır](js/ui/countries-page.js#L74) (dinamik (ör. "Almanya bayrağı")) |
+| HTML | Görsellerde anlamlı alt metin | [quiz.html, 67. satır](quiz.html#L67) (statik)<br>[js/ui/countries-page.js, 74. satır](js/ui/countries-page.js#L74) (dinamik (ör. "Almanya bayrağı")) |
 | CSS | Tek bir harici stil dosyası | [index.html, 31. satır](index.html#L31) |
 | CSS | Flexbox | [css/style.css, 156. satır](css/style.css#L156) (.site-header) |
 | CSS | CSS Grid | [css/style.css, 338. satır](css/style.css#L338) (.grid (ülke kartları))<br>[css/style.css, 564. satır](css/style.css#L564) (.hero-inner) |
@@ -63,6 +63,19 @@ satırı açar.
 | Güvenli kodlama | Ekrana yalnızca textContent ile yazma (innerHTML yok) | [js/ui/dom.js, 22. satır](js/ui/dom.js#L22) (textContent)<br>[eslint.config.js, 16. satır](eslint.config.js#L16) (innerHTML yasağı (lint kuralı)) |
 | Güvenli kodlama | API anahtarı depoda yok (yalnızca anahtarsız API) | [js/adapters/world-bank.js, 22. satır](js/adapters/world-bank.js#L22) (ör. Dünya Bankası) |
 <!-- requirements:end -->
+
+**Notlar:**
+
+- `<article>` öğeleri statik HTML'de ana sayfadaki günün ülkesi kartında ([index.html](index.html))
+  ve bayrak oyununun soru kartında ([quiz.html](quiz.html)) bulunur; ülke kartları, bilgi kartları
+  ve gezilecek yerler `data.json` ile içerik dosyalarından JavaScript ile `<article>`/`<li>` olarak
+  üretilir.
+- [index.html](index.html) içindeki `<script type="application/ld+json">` çalıştırılan bir betik
+  değil, arama motorları için yapılandırılmış veridir (JSON); sayfada satır içi JavaScript veya
+  `onclick` gibi satır içi olay yoktur.
+- İletişim formunda `required`, `minlength` ve `type="email"` nitelikleri JavaScript kapalıyken
+  tarayıcı tarafından uygulanır; JavaScript açıkken aynı kurallar alanların yanında Türkçe/İngilizce
+  mesajlarla gösterilir.
 
 **Kod yönetimi:**
 

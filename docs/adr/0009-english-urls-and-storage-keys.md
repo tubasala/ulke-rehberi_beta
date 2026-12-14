@@ -3,6 +3,8 @@
 - Status: Accepted
 - Date: 2026-12-14
 - Supersedes the URL and storage-key exceptions in [0007](0007-language-policy.md)
+- Note: paths below predate [0010](0010-course-folder-structure.md); the redirect script is now
+  `js/redirect.js` at the repository root, and storage keys carry the `dunyaRehberi.` prefix.
 
 ## Context
 

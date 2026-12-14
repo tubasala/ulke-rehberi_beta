@@ -65,6 +65,7 @@ Status: ✅ done · 🟡 partial · ⬜ open · ➖ not applicable (reason given
 | `theme-color` and `color-scheme` meta; dark mode follows the system by default | review | ✅ |
 | Useful message when JavaScript is off (`<noscript>`) | review | ⬜ |
 | Print stylesheet for country details | review | ⬜ |
+| 404 page styled for missing top-level paths (nested paths load it unstyled: relative asset URLs) | review | 🟡 |
 
 ## Security and privacy
 
