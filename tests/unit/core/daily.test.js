@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickDailyCountry, pickDailyItems } from '../../../site/assets/js/core/daily.js';
+import { pickDailyCountry, pickDailyItems } from '../../../js/core/daily.js';
 
 const country = (cca3, overrides = {}) => ({ cca3, independent: true, capital: ['X'], visit: ['A', 'B'], ...overrides });
 const list = [

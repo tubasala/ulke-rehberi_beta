@@ -1,6 +1,6 @@
 # 0008. Separate the deployed site from tooling
 
-- Status: Accepted
+- Status: Superseded by [0010](0010-course-folder-structure.md)
 - Date: 2026-12-14
 
 ## Context

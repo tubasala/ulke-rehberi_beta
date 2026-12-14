@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { foldText } from '../../../site/assets/js/core/text.js';
+import { foldText } from '../../../js/core/text.js';
 
 test('foldText: removes diacritics and unifies apostrophes', () => {
   assert.equal(foldText('Côte d’Ivoire'), "cote d'ivoire");

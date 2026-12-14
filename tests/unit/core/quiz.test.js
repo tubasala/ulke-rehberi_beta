@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildRound, isCorrect, CONFUSABLE_FLAGS } from '../../../site/assets/js/core/quiz.js';
-import { seededRandom } from '../../../site/assets/js/core/random.js';
+import { buildRound, isCorrect, CONFUSABLE_FLAGS } from '../../../js/core/quiz.js';
+import { seededRandom } from '../../../js/core/random.js';
 
 const codes = ['ROU', 'TCD', 'AND', 'MDA', 'IDN', 'MCO', 'FRA', 'DEU', 'JPN', 'BRA', 'KEN', 'PER', 'NOR', 'ITA'];
 const pool = codes.map(cca3 => ({ cca3 }));

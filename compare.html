@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com https://api.worldbank.org https://tr.wikipedia.org https://en.wikipedia.org; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title data-i18n="quiz.title">Dünya Rehberi – Bayrak oyunu</title>
-  <meta name="description" content="10 soruluk bayrak bilmece oyunu: bayrağı gör, doğru ülkeyi seç." data-i18n-attr="content:quiz.description">
+  <title data-i18n="compare.title">Dünya Rehberi – Karşılaştır</title>
+  <meta name="description" content="İki ülkenin nüfusunu, yaşam süresini, genç nüfus oranını ve yerel saatini yan yana gör." data-i18n-attr="content:compare.description">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#2D5A27">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="canonical" href="https://tubasala.github.io/ulke-rehberi/quiz.html">
-  <link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi/quiz.html?lang=tr">
-  <link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi/quiz.html?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi/quiz.html">
+  <link rel="canonical" href="https://tubasala.github.io/ulke-rehberi/compare.html">
+  <link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi/compare.html?lang=tr">
+  <link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi/compare.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi/compare.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dünya Rehberi">
-  <meta property="og:title" content="Dünya Rehberi – Bayrak oyunu">
-  <meta property="og:description" content="10 soruluk bayrak bilmece oyunu: bayrağı gör, doğru ülkeyi seç.">
-  <meta property="og:url" content="https://tubasala.github.io/ulke-rehberi/quiz.html">
-  <meta property="og:image" content="https://tubasala.github.io/ulke-rehberi/assets/images/og-image.png">
+  <meta property="og:title" content="Dünya Rehberi – Karşılaştır">
+  <meta property="og:description" content="İki ülkenin nüfusunu, yaşam süresini, genç nüfus oranını ve yerel saatini yan yana gör.">
+  <meta property="og:url" content="https://tubasala.github.io/ulke-rehberi/compare.html">
+  <meta property="og:image" content="https://tubasala.github.io/ulke-rehberi/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Dünya Rehberi: yeşil zemin üzerinde site adı ve dünya simgesi">
@@ -31,9 +31,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/theme-init.js"></script>
-  <script type="module" src="assets/js/pages/quiz.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme-init.js"></script>
+  <script type="module" src="js/pages/compare.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="site.skip">İçeriğe geç</a>
@@ -44,8 +44,8 @@
       <ul class="nav-links">
         <li><a href="index.html" data-i18n="nav.home">Ana sayfa</a></li>
         <li><a href="countries.html" data-i18n="nav.countries">Ülkeler</a></li>
-        <li><a href="quiz.html" aria-current="page" data-i18n="nav.quiz">Bayrak oyunu</a></li>
-        <li><a href="compare.html" data-i18n="nav.compare">Karşılaştır</a></li>
+        <li><a href="quiz.html" data-i18n="nav.quiz">Bayrak oyunu</a></li>
+        <li><a href="compare.html" aria-current="page" data-i18n="nav.compare">Karşılaştır</a></li>
         <li><a href="contact.html" data-i18n="nav.contact">İletişim</a></li>
       </ul>
       <div class="nav-tools">
@@ -56,27 +56,35 @@
   </header>
 
   <main id="main" class="wrap" tabindex="-1">
-    <h1 data-i18n="quiz.heading">Bayrak oyunu</h1>
-    <p data-i18n="quiz.intro">10 bayrak, her biri için 4 seçenek. Kaçını bilebilirsin?</p>
+    <h1 data-i18n="compare.heading">Ülke karşılaştır</h1>
+    <p data-i18n="compare.intro">İki ülke seç, bilgilerini yan yana gör.</p>
     <p id="status" class="status" role="status" data-i18n="common.loading">Yükleniyor…</p>
 
-    <section id="play" class="game" aria-labelledby="progress" hidden>
-      <div class="score-bar">
-        <h2 id="progress" class="score-item">Soru 1 / 10</h2>
-        <span id="score"></span>
-        <span id="best"></span>
+    <div class="pickers">
+      <div>
+        <label for="selA" data-i18n="compare.first">1. ülke</label>
+        <select id="selA" name="a"></select>
       </div>
-      <img id="flagImg" class="game-flag" src="favicon.svg" alt="Tahmin edilecek bayrak" width="320" height="213" data-i18n-attr="alt:quiz.flagAlt">
-      <div id="options" class="opts" role="group" aria-label="Seçenekler" data-i18n-attr="aria-label:quiz.optionsLabel"></div>
-      <p id="feedback" class="feedback" role="status"></p>
-      <button id="next" class="btn" type="button" hidden></button>
-    </section>
+      <div>
+        <label for="selB" data-i18n="compare.second">2. ülke</label>
+        <select id="selB" name="b"></select>
+      </div>
+    </div>
 
-    <section id="result" class="game" aria-labelledby="resultTitle" hidden>
-      <h2 id="resultTitle" data-i18n="quiz.heading">Bayrak oyunu</h2>
-      <p id="resultText"></p>
-      <button id="again" class="btn" type="button" data-i18n="quiz.again">Tekrar oyna</button>
-    </section>
+    <div class="table-wrap">
+      <table id="cmp" class="compare" hidden>
+        <caption data-i18n="compare.caption">Seçilen iki ülkenin karşılaştırması. Vurgulu hücre daha yüksek değeri gösterir.</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only" data-i18n="compare.feature">Özellik</span></th>
+            <th scope="col" id="hA"></th>
+            <th scope="col" id="hB"></th>
+          </tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+    <p class="status" data-i18n="compare.note">Yaşam süresi ve 0-14 yaş nüfus oranı: Dünya Bankası (her ülke için en son mevcut yıl). Saatler yerel saat dilimine göre canlı güncellenir.</p>
   </main>
 
   <footer class="site-footer">

@@ -7,7 +7,7 @@ description: Add or change a user-visible text in Dünya Rehberi. Use whenever a
 
 1. Pick a key: `area.thing` in lowerCamelCase segments, e.g. `compare.loading`,
    `contact.errors.email`. Reuse an existing key if the meaning is identical.
-2. Add the Turkish message to `site/assets/js/i18n/tr.js` and the English one to `site/assets/js/i18n/en.js`, at the
+2. Add the Turkish message to `js/i18n/tr.js` and the English one to `js/i18n/en.js`, at the
    same position. Use `{name}` placeholders for values.
 3. Write the message so the inserted value needs no grammatical suffix
    (`"{city}: {temp} °C"`, not `"{city}'da {temp} °C"`).

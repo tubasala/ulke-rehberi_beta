@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 
 export const SITE = 'https://tubasala.github.io/ulke-rehberi/';
 const PAGES = ['index.html', 'countries.html', 'quiz.html', 'compare.html', 'contact.html'];
-const root = new URL('../../site/', import.meta.url);
+const root = new URL('../../', import.meta.url);
 const read = (/** @type {string} */ file) => readFile(new URL(file, root), 'utf8');
 
 /** @param {string} html @param {RegExp} pattern */
@@ -30,7 +30,7 @@ for (const page of PAGES) {
     assert.equal(attr(html, /<meta property="og:title" content="([^"]+)">/), title);
     assert.equal(attr(html, /<meta property="og:description" content="([^"]+)">/), description);
     assert.equal(attr(html, /<meta property="og:url" content="([^"]+)">/), `${SITE}${page === 'index.html' ? '' : page}`);
-    assert.equal(attr(html, /<meta property="og:image" content="([^"]+)">/), `${SITE}assets/images/og-image.png`);
+    assert.equal(attr(html, /<meta property="og:image" content="([^"]+)">/), `${SITE}img/og-image.png`);
     assert.equal(attr(html, /<meta property="og:type" content="([^"]+)">/), 'website');
     assert.equal(attr(html, /<meta property="og:locale" content="([^"]+)">/), 'tr_TR');
     assert.equal(attr(html, /<meta name="twitter:card" content="([^"]+)">/), 'summary_large_image');
@@ -39,7 +39,7 @@ for (const page of PAGES) {
   test(`${page}: installable (manifest, icons)`, async () => {
     const html = await read(page);
     assert.match(html, /<link rel="manifest" href="manifest\.webmanifest">/);
-    assert.match(html, /<link rel="apple-touch-icon" href="assets\/images\/apple-touch-icon\.png">/);
+    assert.match(html, /<link rel="apple-touch-icon" href="img\/apple-touch-icon\.png">/);
   });
 }
 

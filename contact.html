@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com https://api.worldbank.org https://tr.wikipedia.org https://en.wikipedia.org; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title data-i18n="compare.title">Dünya Rehberi – Karşılaştır</title>
-  <meta name="description" content="İki ülkenin nüfusunu, yaşam süresini, genç nüfus oranını ve yerel saatini yan yana gör." data-i18n-attr="content:compare.description">
+  <title data-i18n="contact.title">Dünya Rehberi – İletişim</title>
+  <meta name="description" content="Öneri ya da eklenmesini istediğin bir ülke özelliği için yaz." data-i18n-attr="content:contact.description">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#2D5A27">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="canonical" href="https://tubasala.github.io/ulke-rehberi/compare.html">
-  <link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi/compare.html?lang=tr">
-  <link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi/compare.html?lang=en">
-  <link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi/compare.html">
+  <link rel="canonical" href="https://tubasala.github.io/ulke-rehberi/contact.html">
+  <link rel="alternate" hreflang="tr" href="https://tubasala.github.io/ulke-rehberi/contact.html?lang=tr">
+  <link rel="alternate" hreflang="en" href="https://tubasala.github.io/ulke-rehberi/contact.html?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://tubasala.github.io/ulke-rehberi/contact.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dünya Rehberi">
-  <meta property="og:title" content="Dünya Rehberi – Karşılaştır">
-  <meta property="og:description" content="İki ülkenin nüfusunu, yaşam süresini, genç nüfus oranını ve yerel saatini yan yana gör.">
-  <meta property="og:url" content="https://tubasala.github.io/ulke-rehberi/compare.html">
-  <meta property="og:image" content="https://tubasala.github.io/ulke-rehberi/assets/images/og-image.png">
+  <meta property="og:title" content="Dünya Rehberi – İletişim">
+  <meta property="og:description" content="Öneri ya da eklenmesini istediğin bir ülke özelliği için yaz.">
+  <meta property="og:url" content="https://tubasala.github.io/ulke-rehberi/contact.html">
+  <meta property="og:image" content="https://tubasala.github.io/ulke-rehberi/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Dünya Rehberi: yeşil zemin üzerinde site adı ve dünya simgesi">
@@ -31,9 +31,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <script src="assets/js/theme-init.js"></script>
-  <script type="module" src="assets/js/pages/compare.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme-init.js"></script>
+  <script type="module" src="js/pages/contact.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="site.skip">İçeriğe geç</a>
@@ -45,8 +45,8 @@
         <li><a href="index.html" data-i18n="nav.home">Ana sayfa</a></li>
         <li><a href="countries.html" data-i18n="nav.countries">Ülkeler</a></li>
         <li><a href="quiz.html" data-i18n="nav.quiz">Bayrak oyunu</a></li>
-        <li><a href="compare.html" aria-current="page" data-i18n="nav.compare">Karşılaştır</a></li>
-        <li><a href="contact.html" data-i18n="nav.contact">İletişim</a></li>
+        <li><a href="compare.html" data-i18n="nav.compare">Karşılaştır</a></li>
+        <li><a href="contact.html" aria-current="page" data-i18n="nav.contact">İletişim</a></li>
       </ul>
       <div class="nav-tools">
         <a id="langSwitch" class="icon-btn" href="?lang=en" hreflang="en" lang="en" data-i18n="lang.switch">English</a>
@@ -55,36 +55,30 @@
     </nav>
   </header>
 
-  <main id="main" class="wrap" tabindex="-1">
-    <h1 data-i18n="compare.heading">Ülke karşılaştır</h1>
-    <p data-i18n="compare.intro">İki ülke seç, bilgilerini yan yana gör.</p>
-    <p id="status" class="status" role="status" data-i18n="common.loading">Yükleniyor…</p>
+  <main id="main" class="wrap narrow" tabindex="-1">
+    <h1 data-i18n="contact.heading">İletişim</h1>
+    <p data-i18n="contact.intro">Öneri ya da eklememizi istediğin bir ülke özelliği varsa yaz.</p>
+    <p class="notice" data-i18n="contact.demoNotice">Bu site statik bir ders projesidir: form doğrulamayı gösterir, ancak mesajı hiçbir yere göndermez.</p>
 
-    <div class="pickers">
-      <div>
-        <label for="selA" data-i18n="compare.first">1. ülke</label>
-        <select id="selA" name="a"></select>
+    <form id="contactForm" novalidate>
+      <div class="field">
+        <label for="name" data-i18n="contact.name">Ad soyad</label>
+        <input id="name" name="name" type="text" required minlength="2" autocomplete="name" aria-describedby="nameErr">
+        <span id="nameErr" class="error"></span>
       </div>
-      <div>
-        <label for="selB" data-i18n="compare.second">2. ülke</label>
-        <select id="selB" name="b"></select>
+      <div class="field">
+        <label for="email" data-i18n="contact.email">E-posta</label>
+        <input id="email" name="email" type="email" required autocomplete="email" spellcheck="false" aria-describedby="emailErr">
+        <span id="emailErr" class="error"></span>
       </div>
-    </div>
-
-    <div class="table-wrap">
-      <table id="cmp" class="compare" hidden>
-        <caption data-i18n="compare.caption">Seçilen iki ülkenin karşılaştırması. Vurgulu hücre daha yüksek değeri gösterir.</caption>
-        <thead>
-          <tr>
-            <th scope="col"><span class="sr-only" data-i18n="compare.feature">Özellik</span></th>
-            <th scope="col" id="hA"></th>
-            <th scope="col" id="hB"></th>
-          </tr>
-        </thead>
-        <tbody id="cmpBody"></tbody>
-      </table>
-    </div>
-    <p class="status" data-i18n="compare.note">Yaşam süresi ve 0-14 yaş nüfus oranı: Dünya Bankası (her ülke için en son mevcut yıl). Saatler yerel saat dilimine göre canlı güncellenir.</p>
+      <div class="field">
+        <label for="message" data-i18n="contact.message">Mesaj</label>
+        <textarea id="message" name="message" rows="5" required minlength="10" aria-describedby="messageErr"></textarea>
+        <span id="messageErr" class="error"></span>
+      </div>
+      <button class="btn" type="submit" data-i18n="contact.submit">Formu kontrol et</button>
+      <p id="formOk" class="ok" role="status"></p>
+    </form>
   </main>
 
   <footer class="site-footer">

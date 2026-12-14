@@ -2,17 +2,17 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
-const countries = JSON.parse(await readFile(new URL('../../site/assets/data/countries.json', import.meta.url), 'utf8'));
+const countries = JSON.parse(await readFile(new URL('../../data.json', import.meta.url), 'utf8'));
 const REGIONS = ['Africa', 'Americas', 'Antarctic', 'Asia', 'Europe', 'Oceania'];
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
-test('countries.json: a non-empty array of countries with unique codes', () => {
+test('data.json: a non-empty array of countries with unique codes', () => {
   assert.ok(Array.isArray(countries) && countries.length > 200);
   assert.equal(new Set(countries.map(c => c.cca3)).size, countries.length);
   assert.equal(new Set(countries.map(c => c.cca2)).size, countries.length);
 });
 
-test('countries.json: every record has the fields the code relies on', () => {
+test('data.json: every record has the fields the code relies on', () => {
   for (const c of countries) {
     const where = c.cca3;
     assert.match(c.cca2, /^[A-Z]{2}$/, where);
@@ -32,13 +32,13 @@ test('countries.json: every record has the fields the code relies on', () => {
   }
 });
 
-test('countries.json: borders reference existing countries', () => {
+test('data.json: borders reference existing countries', () => {
   const codes = new Set(countries.map(c => c.cca3));
   for (const c of countries) {
     for (const border of c.borders) assert.ok(codes.has(border), `${c.cca3} → ${border}`);
   }
 });
 
-test('countries.json: every independent country has two places to visit', () => {
+test('data.json: every independent country has two places to visit', () => {
   for (const c of countries.filter(x => x.independent)) assert.equal(c.visit.length, 2, c.cca3);
 });

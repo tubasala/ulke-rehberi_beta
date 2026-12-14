@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { higherSide } from '../../../site/assets/js/core/compare.js';
+import { higherSide } from '../../../js/core/compare.js';
 
 test('higherSide: index of the larger value', () => {
   assert.equal(higherSide(5, 3), 0);

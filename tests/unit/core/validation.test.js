@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateContact, CONTACT_FIELDS } from '../../../site/assets/js/core/validation.js';
+import { validateContact, CONTACT_FIELDS } from '../../../js/core/validation.js';
 
 const valid = { name: 'Ada Lovelace', email: 'ada@example.com', message: 'Merhaba, harika bir site!' };
 

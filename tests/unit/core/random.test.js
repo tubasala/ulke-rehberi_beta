@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { seededRandom, dayKey, shuffle } from '../../../site/assets/js/core/random.js';
+import { seededRandom, dayKey, shuffle } from '../../../js/core/random.js';
 
 test('seededRandom: the same seed gives the same sequence', () => {
   const a = seededRandom(20261214);

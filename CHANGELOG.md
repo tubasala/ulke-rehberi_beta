@@ -15,12 +15,12 @@ the commit history has the details and the reasons for each change.
 - 404 page, web app manifest and icons, social preview image, sitemap, robots.txt,
   structured data, `security.txt`, Content Security Policy.
 - 89 unit tests, 59 end-to-end tests (including a WCAG 2.2 AA audit with axe in both languages
-  and themes), linting, strict type checking and a CI pipeline that gates deployment.
+  and themes), linting, strict type checking and a CI pipeline.
 - Architecture overview, decision records, contributing guide, security policy, quality
   checklist and project skills for Claude Code.
 
 ### Changed
-- JavaScript reorganised into ES modules with ports and adapters; served files moved to `site/`.
+- JavaScript reorganised into ES modules with ports and adapters in `js/`.
 - Stylesheet rewritten around contrast-checked tokens; native `<dialog>` for all dialogs.
 - Globe draws in about 13 fills per frame instead of about 1,600 and stops when not visible.
 

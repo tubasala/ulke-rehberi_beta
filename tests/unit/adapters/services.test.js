@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createWeatherService } from '../../../site/assets/js/adapters/open-meteo.js';
-import { createIndicatorService } from '../../../site/assets/js/adapters/world-bank.js';
-import { createPlaceInfoService, createPhotoService } from '../../../site/assets/js/adapters/wikipedia.js';
-import { createLocalStore } from '../../../site/assets/js/adapters/storage.js';
-import { STORAGE_KEYS } from '../../../site/assets/js/core/storage-keys.js';
+import { createWeatherService } from '../../../js/adapters/open-meteo.js';
+import { createIndicatorService } from '../../../js/adapters/world-bank.js';
+import { createPlaceInfoService, createPhotoService } from '../../../js/adapters/wikipedia.js';
+import { createLocalStore } from '../../../js/adapters/storage.js';
+import { STORAGE_KEYS } from '../../../js/core/storage-keys.js';
 import { fakeFetch } from './fake-fetch.js';
 
 const GEO = 'https://geocoding-api.open-meteo.com/v1/search';

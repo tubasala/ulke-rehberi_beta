@@ -10,6 +10,6 @@
     "strict": true,
     "skipLibCheck": true
   },
-  "include": ["site/assets/js/**/*.js"],
-  "exclude": ["site/assets/js/content/land-mask.js"]
+  "include": ["js/**/*.js"],
+  "exclude": ["js/content/land-mask.js"]
 }

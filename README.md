@@ -42,7 +42,7 @@ Requirements: Node.js 22+, Python 3, Google Chrome (for end-to-end tests).
 
 ```bash
 npm ci
-npm run serve      # http://localhost:8899 (serves site/)
+npm run serve      # http://localhost:8899 
 npm run check      # lint, type check, unit and end-to-end tests
 ```
 
@@ -61,14 +61,14 @@ double-clicking a file.
 ## Project structure
 
 ```
-site/            Everything GitHub Pages serves: pages, manifest, sitemap, assets/{css,js,data,images}
+*.html, css/, js/, img/, data.json   The site, as GitHub Pages serves it
 tests/unit/      node:test unit tests        tests/e2e/   Playwright end-to-end tests
 docs/            Architecture, decision records (ADR), quality checklist, screenshots
 scripts/         Image and screenshot generators
 .github/         CI and Pages deployment     .claude/     Project skills for Claude Code
 ```
 
-The JavaScript follows ports and adapters: pure domain logic in `site/assets/js/core/`, I/O in
+The JavaScript follows ports and adapters: pure domain logic in `js/core/`, I/O in
 `adapters/`, views in `ui/`, one composition root per page in `pages/`. Details:
 [docs/architecture.md](docs/architecture.md) · decisions: [docs/adr](docs/adr/README.md) ·
 quality status: [docs/quality-checklist.md](docs/quality-checklist.md) · contributing:
@@ -80,28 +80,28 @@ Where each requirement of the course brief is met.
 
 | Requirement | Where |
 |---|---|
-| Semantic tags, viewport, alt text, shared menu | every `site/*.html` (header, nav, main, section, article, dialog, footer) |
-| Form with validation attributes (`required`, `type=email`, `minlength`) | `site/contact.html` |
-| One external stylesheet with `:root` variables | `site/assets/css/style.css` (section 1, tokens) |
+| Semantic tags, viewport, alt text, shared menu | every `*.html` (header, nav, main, section, article, dialog, footer) |
+| Form with validation attributes (`required`, `type=email`, `minlength`) | `contact.html` |
+| One external stylesheet with `:root` variables | `css/style.css` (section 1, tokens) |
 | Flexbox and Grid | `style.css`: `.site-header`, `.nav-links` (flex); `.grid`, `.hero-inner`, `.controls` (grid) |
-| Two breakpoints (900 px, 600 px) and a mobile menu | `style.css` section 7; `site/assets/js/ui/shell.js` |
+| Two breakpoints (900 px, 600 px) and a mobile menu | `style.css` section 7; `js/ui/shell.js` |
 | transition/animation, `:hover`, `:focus` | `style.css`: `.card`, `@keyframes pop`, `flag-in`, `:focus-visible` |
-| `addEventListener` (click, input, change, submit, keydown) | `site/assets/js/ui/*.js` |
-| Dynamic elements with `createElement` | `site/assets/js/ui/dom.js`, `countries-page.js` |
-| Search, filter, sort | `site/assets/js/core/countries.js`, used by `ui/countries-page.js` |
-| `classList` (menu, dark mode) | `site/assets/js/ui/shell.js` |
-| `fetch` + `async/await`, loading and error states | `site/assets/js/adapters/*.js`; status messages in every view |
-| `localStorage` (theme, language, form draft, best score) | `site/assets/js/adapters/storage.js`, `ui/shell.js`, `ui/contact-page.js`, `ui/quiz-page.js` |
-| JS form validation, error next to field, success message | `site/assets/js/core/validation.js`, `ui/contact-page.js` |
-| Canvas animation | `site/assets/js/ui/globe-view.js` |
-| SVG and `Intl.DateTimeFormat`, `setInterval` | `site/assets/js/ui/clocks-view.js` |
-| Safe coding: `textContent` only | all of `site/assets/js/`; `innerHTML` is forbidden by an ESLint rule |
+| `addEventListener` (click, input, change, submit, keydown) | `js/ui/*.js` |
+| Dynamic elements with `createElement` | `js/ui/dom.js`, `countries-page.js` |
+| Search, filter, sort | `js/core/countries.js`, used by `ui/countries-page.js` |
+| `classList` (menu, dark mode) | `js/ui/shell.js` |
+| `fetch` + `async/await`, loading and error states | `js/adapters/*.js`; status messages in every view |
+| `localStorage` (theme, language, form draft, best score) | `js/adapters/storage.js`, `ui/shell.js`, `ui/contact-page.js`, `ui/quiz-page.js` |
+| JS form validation, error next to field, success message | `js/core/validation.js`, `ui/contact-page.js` |
+| Canvas animation | `js/ui/globe-view.js` |
+| SVG and `Intl.DateTimeFormat`, `setInterval` | `js/ui/clocks-view.js` |
+| Safe coding: `textContent` only | all of `js/`; `innerHTML` is forbidden by an ESLint rule |
 
 ## Data and APIs (all keyless)
 
 | Source | Used for | Licence / terms |
 |---|---|---|
-| [mledoze/countries](https://github.com/mledoze/countries) (REST Countries v3.1 data) + [World Bank population](https://github.com/datasets/population) | `site/assets/data/countries.json` snapshot ([why a snapshot](docs/adr/0004-local-country-snapshot.md)) | ODbL / CC BY 4.0 |
+| [mledoze/countries](https://github.com/mledoze/countries) (REST Countries v3.1 data) + [World Bank population](https://github.com/datasets/population) | `data.json` snapshot ([why a snapshot](docs/adr/0004-local-country-snapshot.md)) | ODbL / CC BY 4.0 |
 | [Open-Meteo](https://open-meteo.com) | Capital coordinates and current weather | CC BY 4.0 |
 | [World Bank API](https://data.worldbank.org) | Life expectancy (`SP.DYN.LE00.IN`), population aged 0–14 (`SP.POP.0014.TO.ZS`) | CC BY 4.0 |
 | [Wikipedia](https://www.wikipedia.org) / Wikimedia Commons | Place summaries, story photos (each photo links to its author and licence) | CC BY-SA |
@@ -115,9 +115,7 @@ fact lists its sources in its dialog.
 ## Deployment
 
 `.github/workflows/ci.yml` runs every check on each push and pull request;
-`.github/workflows/pages.yml` publishes `site/` after CI passes on `main`.
-One-time setting: **Settings → Pages → Source: GitHub Actions**
-([ADR 0008](docs/adr/0008-separate-site-from-tooling.md)).
+GitHub Pages publishes the `main` branch root (Settings → Pages → Deploy from a branch → `main`).
 
 ## AI use statement
 

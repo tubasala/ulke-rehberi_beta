@@ -1,28 +1,26 @@
 # Architecture
 
 Dünya Rehberi is a static, multi-page site (vanilla HTML, CSS and JavaScript ES modules) served
-by GitHub Pages. There is no build step: the files in `site/` are exactly the files the browser
-loads. `package.json` exists only for development tools (linters, tests, type checking).
+by GitHub Pages from the root of `main`. There is no build step: the HTML, `css/`, `js/`, `img/`
+and `data.json` in the repository are exactly the files the browser loads. `package.json` exists only for development tools (linters, tests, type checking).
 
 ## Repository layout
 
+The site files follow the folder structure the course brief asks for (`css/`, `js/`, `img/`,
+`data.json`; [ADR 0010](adr/0010-course-folder-structure.md)).
+
 ```
-site/                     Deployed as-is to GitHub Pages (ADR 0008)
-  *.html                  One file per page; file names are public URLs
-  404.html                Served by GitHub Pages for unknown paths
-  favicon.svg, manifest.webmanifest, robots.txt, sitemap.xml, .well-known/security.txt
-  assets/
-    css/style.css         The single stylesheet
-    js/                   ES modules, layered as below
-    data/countries.json   Country snapshot (ADR 0004)
-    images/               Social preview image and app icons (generated)
-tests/
-  unit/                   node:test: core/, adapters/, i18n/, data and SEO checks
-  e2e/                    Playwright: accessibility, security, features
-scripts/                  Developer scripts (image rendering)
-docs/                     Architecture, ADRs, quality checklist
-.claude/                  Project skills and preview configuration for Claude Code
-.github/workflows/        CI and Pages deployment
+*.html                    One file per page (index, countries, quiz, compare, contact, 404);
+                          oyun.html and karsilastir.html redirect old links
+css/style.css             The single stylesheet
+js/                       ES modules, layered as below
+img/                      Social preview image and app icons (generated)
+data.json                 Country snapshot (ADR 0004)
+favicon.svg, manifest.webmanifest, robots.txt, sitemap.xml, .well-known/security.txt
+tests/unit/, tests/e2e/   node:test unit tests and Playwright end-to-end tests
+scripts/                  Developer scripts (images, screenshots, packaging, README references)
+docs/                     Architecture, ADRs, quality checklist, screenshots
+.claude/, .github/        Assistant skills and preview config; CI
 ```
 
 ## Maturity review (starting point)
@@ -42,7 +40,7 @@ docs/                     Architecture, ADRs, quality checklist
 ## Layers
 
 ```
-site/assets/js/
+js/
   core/       Pure domain logic. No DOM, no fetch, no storage. Unit tested in Node.
   ports.js    JSDoc type definitions of what the core and UI need from the outside world.
   adapters/   Implementations of the ports: country snapshot, Open-Meteo, World Bank, Wikipedia, localStorage.
@@ -71,7 +69,7 @@ writing one adapter without touching the views.
 - **Unit (TDD)**: every core module has a test file under `tests/unit/core/`, written before the code.
 - **Adapters**: tested with a fake `fetch` (status codes, malformed payloads, timeouts).
 - **i18n**: every key exists in every catalog; every `data-i18n` key in the HTML exists.
-- **Data**: `site/assets/data/countries.json` matches the schema the core expects.
+- **Data**: `data.json` matches the schema the core expects.
 - **End to end**: Playwright drives the real pages in the system Chrome (no browser download).
 
 Run everything with `npm run check`.
