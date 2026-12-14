@@ -12,9 +12,9 @@ the commit history has the details and the reasons for each change.
 - Comparison and country-list state in shareable URLs.
 - Pause button for animations; dark mode that follows the system; theme applied before first
   paint.
-- 404 page, web app manifest and icons, social preview image, sitemap, robots.txt,
-  structured data, `security.txt`, Content Security Policy.
-- 89 unit tests, 59 end-to-end tests (including a WCAG 2.2 AA audit with axe in both languages
+- 404 page, web app manifest and icons, social preview image, sitemap, structured data,
+  Content Security Policy.
+- 94 unit tests, 65 end-to-end tests (including a WCAG 2.2 AA audit with axe in both languages
   and themes), linting, strict type checking and a CI pipeline.
 - Architecture overview, decision records, contributing guide, security policy, quality
   checklist and project skills for Claude Code.

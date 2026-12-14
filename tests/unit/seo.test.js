@@ -13,13 +13,12 @@ const read = (/** @type {string} */ file) => readFile(new URL(file, root), 'utf8
 const attr = (html, pattern) => html.match(pattern)?.[1];
 
 for (const page of PAGES) {
-  test(`${page}: canonical URL and language alternates`, async () => {
+  test(`${page}: canonical URL; no hreflang alternates`, async () => {
     const html = await read(page);
     const url = `${SITE}${page === 'index.html' ? '' : page}`;
     assert.equal(attr(html, /<link rel="canonical" href="([^"]+)">/), url);
-    assert.equal(attr(html, /<link rel="alternate" hreflang="tr" href="([^"]+)">/), `${url}?lang=tr`);
-    assert.equal(attr(html, /<link rel="alternate" hreflang="en" href="([^"]+)">/), `${url}?lang=en`);
-    assert.equal(attr(html, /<link rel="alternate" hreflang="x-default" href="([^"]+)">/), url);
+    // English is rendered client-side from ?lang=en; alternates would contradict the canonical
+    assert.doesNotMatch(html, /<link rel="alternate" hreflang=/);
   });
 
   test(`${page}: Open Graph and Twitter card`, async () => {
@@ -51,19 +50,11 @@ test('index.html: JSON-LD describes the site', async () => {
   assert.deepEqual(data.inLanguage, ['tr', 'en']);
 });
 
-test('sitemap.xml lists every page with language alternates', async () => {
+test('sitemap.xml lists every page', async () => {
   const xml = await read('sitemap.xml');
   for (const page of PAGES) {
-    const url = `${SITE}${page === 'index.html' ? '' : page}`;
-    assert.ok(xml.includes(`<loc>${url}</loc>`), page);
-    assert.ok(xml.includes(`hreflang="en" href="${url}?lang=en"`), page);
+    assert.ok(xml.includes(`<loc>${SITE}${page === 'index.html' ? '' : page}</loc>`), page);
   }
-});
-
-test('robots.txt allows crawling and points to the sitemap', async () => {
-  const robots = await read('robots.txt');
-  assert.match(robots, /^User-agent: \*$/m);
-  assert.match(robots, new RegExp(`^Sitemap: ${SITE}sitemap\\.xml$`, 'm'));
 });
 
 test('manifest.webmanifest is valid and its icons exist', async () => {

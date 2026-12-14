@@ -16,7 +16,7 @@ css/style.css             The single stylesheet
 js/                       ES modules, layered as below
 img/                      Social preview image and app icons (generated)
 data.json                 Country snapshot (ADR 0004)
-favicon.svg, manifest.webmanifest, robots.txt, sitemap.xml, .well-known/security.txt
+favicon.svg, manifest.webmanifest, sitemap.xml
 tests/unit/, tests/e2e/   node:test unit tests and Playwright end-to-end tests
 scripts/                  Developer scripts (images, screenshots, packaging, README references)
 docs/                     Architecture, ADRs, quality checklist, screenshots

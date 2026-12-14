@@ -2,7 +2,7 @@
 
 What a modern public website is expected to get right, adapted to a static site on GitHub Pages
 (no server, so no HTTP response headers of our own). Each item names how it is verified.
-Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit that changes it.
+Status: ✅ done · 🟡 partial · ⬜ open · ➖ not applicable (reason given). Update the status in the commit that changes it.
 
 ## Accessibility: WCAG 2.2 level AA
 
@@ -32,7 +32,7 @@ Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit th
 | UI in Turkish and English from catalogs; switcher; `<html lang>` follows | i18n tests, e2e | ✅ |
 | Country, language, currency names localized (Intl) | i18n tests | ✅ |
 | Locale-aware numbers, dates, sorting, diacritic-insensitive search | core and i18n tests | ✅ |
-| `hreflang` alternates for both languages | tests/unit/seo.test.js | ✅ |
+| `hreflang` alternates for both languages | not used: English is rendered client-side from `?lang=en`, so alternates would contradict the static canonical; the language link carries `hreflang` | ➖ |
 
 ## Search and sharing
 
@@ -42,7 +42,7 @@ Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit th
 | Canonical URL | tests/unit/seo.test.js | ✅ |
 | Open Graph and Twitter card tags with a preview image | tests/unit/seo.test.js; image rendered by `npm run images` | ✅ |
 | Structured data (JSON-LD `WebSite`) | tests/unit/seo.test.js | ✅ |
-| `robots.txt` and `sitemap.xml` | tests/unit/seo.test.js | ✅ |
+| `robots.txt` and `sitemap.xml` | sitemap.xml (submit in Search Console); robots.txt is only read at the host root, which a project site cannot control | 🟡 |
 | Custom `404.html` (GitHub Pages serves it) | tests/unit/seo.test.js, axe in e2e | ✅ |
 
 ## Performance (Core Web Vitals: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1)
@@ -76,7 +76,7 @@ Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit th
 | No secrets in the repository; keyless APIs only | ADR 0004 | ✅ |
 | Third-party requests documented (fonts, flags, APIs) in README | SECURITY.md | ✅ |
 | Image credits with author and licence (CC BY-SA) | link to each file page | ✅ |
-| `security.txt` with a contact | `.well-known/security.txt` (+ `.nojekyll` so Pages serves it) | ✅ |
+| `security.txt` with a contact | only read at the host root; reporting is described in SECURITY.md | ➖ |
 
 ## Engineering
 
@@ -85,5 +85,5 @@ Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit th
 | Lint (JS, CSS, HTML) and type check pass | `npm run check` | ✅ |
 | Unit tests for core, adapters, i18n, data | `npm test` | ✅ |
 | End-to-end tests for every page | tests/e2e/features.spec.js, accessibility, security | ✅ |
-| CI runs all checks on push and pull request | .github/workflows/ci.yml; deploy waits for it | ✅ |
+| CI runs all checks on push and pull request | .github/workflows/ci.yml | ✅ |
 | Licence and changelog | CHANGELOG.md added; licence is the author's choice | 🟡 |
