@@ -20,14 +20,14 @@ function latestValue(records, code) {
 
 /**
  * World Bank API (keyless): latest non-empty value of each indicator (`mrnev=1`).
- * @param {{ fetchImpl?: FetchLike }} [options]
+ * @param {{ fetch?: FetchLike }} [options]
  * @returns {IndicatorService}
  */
-export function createIndicatorService({ fetchImpl } = {}) {
+export function createIndicatorService({ fetch } = {}) {
   /** @param {string[]} codes @param {string} indicator */
   async function fetchIndicator(codes, indicator) {
     const url = `${API}/${codes.join(';')}/indicator/${indicator}?format=json&mrnev=1&per_page=100`;
-    const [meta, records] = await fetchJson(url, { fetchImpl });
+    const [meta, records] = await fetchJson(url, { fetch });
     // The API answers errors with HTTP 200 and a message object instead of data
     if (meta?.message) throw new Error(`World Bank: ${meta.message[0]?.value ?? 'invalid request'}`);
     return records ?? [];

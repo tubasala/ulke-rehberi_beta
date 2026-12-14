@@ -12,19 +12,19 @@ const FORECAST = 'https://api.open-meteo.com/v1/forecast';
 const WB = 'https://api.worldbank.org/v2/country/';
 
 test('weather: geocodes the capital within its country, then reads current conditions', async () => {
-  const { fetchImpl, calls } = fakeFetch({
+  const { fetch, calls } = fakeFetch({
     [GEO]: { results: [{ latitude: 42.87, longitude: 74.59 }] },
     [FORECAST]: { current: { temperature_2m: -12.4, weather_code: 45 } }
   });
-  const weather = await createWeatherService({ fetchImpl }).getCurrent('Bishkek', 'KG');
+  const weather = await createWeatherService({ fetch }).getCurrent('Bishkek', 'KG');
   assert.deepEqual(weather, { temperature: -12.4, code: 45 });
   assert.match(calls[0], /name=Bishkek&countryCode=KG&count=1/);
   assert.match(calls[1], /latitude=42.87&longitude=74.59/);
 });
 
 test('weather: unknown city gives null without asking for a forecast', async () => {
-  const { fetchImpl, calls } = fakeFetch({ [GEO]: {} });
-  assert.equal(await createWeatherService({ fetchImpl }).getCurrent('Nowhere', 'XX'), null);
+  const { fetch, calls } = fakeFetch({ [GEO]: {} });
+  assert.equal(await createWeatherService({ fetch }).getCurrent('Nowhere', 'XX'), null);
   assert.equal(calls.length, 1);
 });
 
@@ -34,8 +34,8 @@ test('indicators: latest non-empty value per country, null when missing', async 
     { countryiso3code: 'JPN', value: null, date: '2024' }
   ]];
   const youth = [{}, [{ countryiso3code: 'TUR', value: 21, date: '2025' }]];
-  const { fetchImpl, calls } = fakeFetch({ [`${WB}TUR;JPN/indicator/SP.DYN`]: life, [`${WB}TUR;JPN/indicator/SP.POP`]: youth });
-  const result = await createIndicatorService({ fetchImpl }).getLatest(['TUR', 'JPN']);
+  const { fetch, calls } = fakeFetch({ [`${WB}TUR;JPN/indicator/SP.DYN`]: life, [`${WB}TUR;JPN/indicator/SP.POP`]: youth });
+  const result = await createIndicatorService({ fetch }).getLatest(['TUR', 'JPN']);
   assert.deepEqual(result, {
     TUR: { lifeExpectancy: { value: 77.4, year: '2024' }, youthShare: { value: 21, year: '2025' } },
     JPN: { lifeExpectancy: null, youthShare: null }
@@ -45,22 +45,22 @@ test('indicators: latest non-empty value per country, null when missing', async 
 
 test('indicators: an error message in a 200 response is an error', async () => {
   const error = [{ message: [{ value: 'Invalid value' }] }];
-  const { fetchImpl } = fakeFetch({ [WB]: error });
-  await assert.rejects(createIndicatorService({ fetchImpl }).getLatest(['XXX']), /Invalid value/);
+  const { fetch } = fakeFetch({ [WB]: error });
+  await assert.rejects(createIndicatorService({ fetch }).getLatest(['XXX']), /Invalid value/);
 });
 
 test('place info: queries the wiki of the locale and maps the first page', async () => {
   const page = { extract: 'Kapadokya…', thumbnail: { source: 'https://upload.wikimedia.org/k.jpg' }, fullurl: 'https://tr.wikipedia.org/wiki/Kapadokya' };
-  const { fetchImpl, calls } = fakeFetch({ 'https://tr.wikipedia.org/w/api.php': { query: { pages: { 1: page } } } });
-  assert.deepEqual(await createPlaceInfoService({ fetchImpl }).getSummary('Kapadokya', 'tr'), {
+  const { fetch, calls } = fakeFetch({ 'https://tr.wikipedia.org/w/api.php': { query: { pages: { 1: page } } } });
+  assert.deepEqual(await createPlaceInfoService({ fetch }).getSummary('Kapadokya', 'tr'), {
     extract: 'Kapadokya…', image: 'https://upload.wikimedia.org/k.jpg', url: 'https://tr.wikipedia.org/wiki/Kapadokya'
   });
   assert.match(calls[0], /gsrsearch=Kapadokya/);
 });
 
 test('place info: unsupported locale falls back to English; no result gives null', async () => {
-  const { fetchImpl, calls } = fakeFetch({ 'https://en.wikipedia.org/w/api.php': {} });
-  assert.equal(await createPlaceInfoService({ fetchImpl }).getSummary('X', 'de'), null);
+  const { fetch, calls } = fakeFetch({ 'https://en.wikipedia.org/w/api.php': {} });
+  assert.equal(await createPlaceInfoService({ fetch }).getSummary('X', 'de'), null);
   assert.match(calls[0], /^https:\/\/en\.wikipedia\.org/);
 });
 
@@ -71,8 +71,8 @@ test('photos: real images only, protocol-relative URLs fixed, file page for attr
     { type: 'video', title: 'File:Clip.webm', srcset: [{ src: '//x/v' }] },
     { type: 'image', title: 'File:Dome.jpg', caption: { text: 'The dome' }, srcset: [{ src: 'https://upload.wikimedia.org/b.jpg' }] }
   ];
-  const { fetchImpl } = fakeFetch({ 'https://en.wikipedia.org/api/rest_v1/page/media-list/': { items } });
-  assert.deepEqual(await createPhotoService({ fetchImpl }).getPhotos(['Vatican_City'], 4), [
+  const { fetch } = fakeFetch({ 'https://en.wikipedia.org/api/rest_v1/page/media-list/': { items } });
+  assert.deepEqual(await createPhotoService({ fetch }).getPhotos(['Vatican_City'], 4), [
     { src: 'https://upload.wikimedia.org/a2.jpg', alt: 'St Peter Square', sourceUrl: 'https://en.wikipedia.org/wiki/File%3ASt_Peter_Square.jpg' },
     { src: 'https://upload.wikimedia.org/b.jpg', alt: 'The dome', sourceUrl: 'https://en.wikipedia.org/wiki/File%3ADome.jpg' }
   ]);
@@ -80,11 +80,11 @@ test('photos: real images only, protocol-relative URLs fixed, file page for attr
 
 test('photos: one failing article does not hide the others; limit applies', async () => {
   const ok = { items: [1, 2, 3].map(n => ({ type: 'image', title: `File:P${n}.jpg`, srcset: [{ src: `https://u/${n}.jpg` }] })) };
-  const { fetchImpl } = fakeFetch({
+  const { fetch } = fakeFetch({
     'https://en.wikipedia.org/api/rest_v1/page/media-list/Broken': { status: 404 },
     'https://en.wikipedia.org/api/rest_v1/page/media-list/': ok
   });
-  const photos = await createPhotoService({ fetchImpl }).getPhotos(['Broken', 'Fine'], 1);
+  const photos = await createPhotoService({ fetch }).getPhotos(['Broken', 'Fine'], 1);
   assert.equal(photos.length, 1);
 });
 

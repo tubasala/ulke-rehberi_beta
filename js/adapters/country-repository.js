@@ -6,15 +6,15 @@ import { fetchJson } from './http.js';
 /**
  * Country data from the local data.json snapshot (docs/adr/0004). The file is requested once
  * per page; a failed request is not cached, so a retry can succeed.
- * @param {{ url?: string, fetchImpl?: FetchLike }} [options]
+ * @param {{ url?: string, fetch?: FetchLike }} [options]
  * @returns {CountryRepository}
  */
-export function createCountryRepository({ url = 'data.json', fetchImpl } = {}) {
+export function createCountryRepository({ url = 'data.json', fetch } = {}) {
   /** @type {Promise<any>|null} */
   let pending = null;
   return {
     getAll() {
-      pending ??= fetchJson(url, { fetchImpl }).catch(error => { pending = null; throw error; });
+      pending ??= fetchJson(url, { fetch }).catch(error => { pending = null; throw error; });
       return pending;
     }
   };

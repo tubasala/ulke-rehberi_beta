@@ -91,14 +91,15 @@ ihtiyaç duyduğunu tanımlar, `adapters/` bu ihtiyaçları gerçek servislerle 
 ## 4. Veri çekme, yükleniyor ve hata durumları
 
 ```js
-export async function fetchJson(url, { fetchImpl = globalThis.fetch.bind(globalThis), timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
-  const res = await fetchImpl(url, { signal: AbortSignal.timeout(timeoutMs), headers: { Accept: 'application/json' } });
-  if (!res.ok) throw new HttpError(url, res.status);
-  return res.json();
+export async function fetchJson(url, { fetch = globalThis.fetch.bind(globalThis), timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
+  // `fetch` is the browser's fetch unless a test passes a fake one
+  const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs), headers: { Accept: 'application/json' } });
+  if (!response.ok) throw new HttpError(url, response.status);
+  return response.json();
 }
 ```
 
-- `await` yanıtı bekler; `res.ok` değilse hata fırlatılır.
+- `await fetch(...)` yanıtı bekler; `response.ok` değilse hata fırlatılır. Testler `fetch` yerine sahte bir fonksiyon verir, böylece ağ olmadan çalışır.
 - Görünüm bu çağrıyı `try { … } catch { … }` içinde yapar: başarılıysa içerik çizilir, değilse
   `t('common.loadError')` mesajı kırmızı olarak gösterilir.
 - Yükleniyor durumu HTML'de hazırdır ("Ülkeler yükleniyor…") ve veri gelince değiştirilir.

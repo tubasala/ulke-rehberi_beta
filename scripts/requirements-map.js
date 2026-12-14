@@ -74,7 +74,7 @@ export const REQUIREMENTS = [
   { group: 'JavaScript: DOM ve olaylar', requirement: 'classList ile görünüm değiştirme (karanlık mod, menü)', where: [
     { file: 'js/ui/shell.js', find: "root.classList.toggle('dark')", label: 'karanlık mod' }] },
   { group: 'JavaScript: veri', requirement: 'fetch ve async/await ile veri çekme (data.json ve ücretsiz API)', where: [
-    { file: 'js/adapters/http.js', find: 'export async function fetchJson', label: 'fetch + await' },
+    { file: 'js/adapters/http.js', find: 'const response = await fetch(url', label: 'await fetch(...)' },
     { file: 'js/adapters/country-repository.js', find: "url = 'data.json'", label: 'data.json' },
     { file: 'js/adapters/open-meteo.js', find: 'const FORECAST', label: 'Open-Meteo API' }] },
   { group: 'JavaScript: veri', requirement: 'Yükleniyor ve hata durumlarının ekranda gösterilmesi', where: [

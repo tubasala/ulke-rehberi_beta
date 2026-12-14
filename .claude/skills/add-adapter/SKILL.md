@@ -10,7 +10,7 @@ description: Connect Dünya Rehberi to a new external service or storage (an API
    code } | null`). Return `null` for "not found"; throw for failures.
 2. **Keyless only.** Never add an API that needs a key or secret (ADR 0004). If the service
    needs one, stop and write an ADR with the `write-adr` skill instead.
-3. **Adapter.** Create `js/adapters/<service>.js` exporting `create<Thing>Service({ fetchImpl } =
+3. **Adapter.** Create `js/adapters/<service>.js` exporting `create<Thing>Service({ fetch } =
    {})`. Use `fetchJson` from `adapters/http.js` (timeout, `HttpError`); build URLs with
    `URLSearchParams`; translate the API's shape into the port's shape inside the adapter;
    handle the API's quirks there (e.g. World Bank errors with HTTP 200).

@@ -12,10 +12,10 @@ const PHOTOS_PER_ARTICLE = 2;
 
 /**
  * Place summaries from the Wikipedia search API (keyless), in the visitor's language.
- * @param {{ fetchImpl?: FetchLike }} [options]
+ * @param {{ fetch?: FetchLike }} [options]
  * @returns {PlaceInfoService}
  */
-export function createPlaceInfoService({ fetchImpl } = {}) {
+export function createPlaceInfoService({ fetch } = {}) {
   return {
     async getSummary(name, locale) {
       const wiki = SUPPORTED_WIKIS.includes(locale) ? locale : 'en';
@@ -24,7 +24,7 @@ export function createPlaceInfoService({ fetchImpl } = {}) {
         prop: 'pageimages|extracts|info', piprop: 'thumbnail', pithumbsize: '400',
         exintro: '1', explaintext: '1', exsentences: '2', inprop: 'url', format: 'json', origin: '*'
       });
-      const pages = (await fetchJson(`https://${wiki}.wikipedia.org/w/api.php?${params}`, { fetchImpl })).query?.pages;
+      const pages = (await fetchJson(`https://${wiki}.wikipedia.org/w/api.php?${params}`, { fetch })).query?.pages;
       const page = pages ? Object.values(pages)[0] : null;
       if (!page?.extract) return null;
       return { extract: page.extract, image: page.thumbnail?.source ?? '', url: page.fullurl ?? '' };
@@ -35,13 +35,13 @@ export function createPlaceInfoService({ fetchImpl } = {}) {
 /**
  * Photos of English Wikipedia articles via the REST media-list endpoint (keyless). Each photo
  * links to its file page, where author and licence are stated (required by CC licences).
- * @param {{ fetchImpl?: FetchLike }} [options]
+ * @param {{ fetch?: FetchLike }} [options]
  * @returns {PhotoService}
  */
-export function createPhotoService({ fetchImpl } = {}) {
+export function createPhotoService({ fetch } = {}) {
   /** @param {string} article @returns {Promise<Photo[]>} */
   async function photosOf(article) {
-    const { items = [] } = await fetchJson(`https://en.wikipedia.org/api/rest_v1/page/media-list/${encodeURIComponent(article)}`, { fetchImpl });
+    const { items = [] } = await fetchJson(`https://en.wikipedia.org/api/rest_v1/page/media-list/${encodeURIComponent(article)}`, { fetch });
     return items
       .filter((/** @type {any} */ item) => item.type === 'image' && item.srcset?.length && !NOT_A_PHOTO.test(item.title))
       .slice(0, PHOTOS_PER_ARTICLE)

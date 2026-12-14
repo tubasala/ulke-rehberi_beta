@@ -6,7 +6,7 @@ export function fakeFetch(routes) {
   /** @type {string[]} */
   const calls = [];
   /** @param {string} url */
-  async function fetchImpl(url) {
+  async function fetch(url) {
     calls.push(url);
     const prefix = Object.keys(routes).find(p => url.startsWith(p));
     if (!prefix) throw new TypeError(`Unexpected request: ${url}`);
@@ -16,5 +16,5 @@ export function fakeFetch(routes) {
     const body = isResponseSpec ? route.body : route;
     return new Response(JSON.stringify(body ?? null), { status, headers: { 'Content-Type': 'application/json' } });
   }
-  return { fetchImpl, calls };
+  return { fetch, calls };
 }
