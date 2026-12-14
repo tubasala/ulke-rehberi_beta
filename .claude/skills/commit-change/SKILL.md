@@ -6,7 +6,8 @@ description: Commit a finished step in Dünya Rehberi. Use every time work is re
 # Commit a change
 
 1. **Checks.** `npm run readme` (refreshes the README's line references), then `npm run check`
-   (lint, types, tests). Never commit red. If an unrelated, older
+   (lint, types, tests). Never commit red. Judge by the exit code (`npm run check; echo $?`),
+   not by searching the output: Stylelint marks errors with ✖, not the word "error". If an unrelated, older
    file still fails lint during a migration, run the linters on the touched files and say so
    in the body.
 2. **Scope.** `git status --short`. Stage only files of this step by name (`git add <paths>`);
