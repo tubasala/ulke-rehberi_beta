@@ -1,127 +1,169 @@
-# Dünya Rehberi · World Guide
+# Dünya Rehberi
 
-A multi-page country guide in Turkish and English: country of the day with live weather, a
-searchable list of 250 countries, a flag quiz, a side-by-side comparison with World Bank
-indicators, world clocks and little-known facts. CEN303 final project.
+**Canlı site:** https://tubasala.github.io/ulke-rehberi_beta/
+**GitHub deposu:** https://github.com/tubasala/ulke-rehberi_beta
 
-**Live site:** https://tubasala.github.io/ulke-rehberi_beta/ ·
-**Repository:** https://github.com/tubasala/ulke-rehberi_beta
+CEN303 Web Mobil Programlama final projesi. Yalnızca HTML, CSS ve JavaScript ile (çerçeve veya
+kütüphane olmadan) yazılmış, çok sayfalı, duyarlı ve etkileşimli bir ülke rehberi.
 
-| Home (desktop) | Countries | Compare |
+## Sitenin amacı
+
+Dünya Rehberi, ülkeleri keşfetmeyi kolay ve eğlenceli hale getirir: her gün yeni bir "günün
+ülkesi" ve başkentindeki canlı hava durumu, 250 ülkenin aranabilir listesi, bayrak bilmece oyunu,
+iki ülkeyi Dünya Bankası verileriyle yan yana karşılaştırma, dünya saatleri ve ülkeler hakkında
+az bilinen bilgiler. Arayüz Türkçe ve İngilizcedir; açık/koyu tema, klavye ve ekran okuyucu
+desteği vardır.
+
+## Sayfalar
+
+| Sayfa | Kısa açıklama |
+|---|---|
+| [index.html](index.html) | Ana sayfa: dönen noktalı dünya ve 20 dilde "Selam" balonları (durdurulabilir), 8 dünya saati, günün ülkesi (bayrak, başkentte hava durumu, detay penceresi), az bilinen 5 bilgi (kaynaklar ve lisanslı Vikipedi fotoğrafları), her gün değişen 5 gezilecek yer |
+| [countries.html](countries.html) | Ülkeler: Türkçe veya İngilizce ad ile arama (ç, ş, ı gibi harfler olmadan da bulur), kıta filtresi, ada veya nüfusa göre sıralama, sınır komşuları ve gezilecek yerlerle detay penceresi; seçimler adres çubuğunda saklanır |
+| [quiz.html](quiz.html) | Bayrak oyunu: 10 soru, 4 seçenek; birbirine çok benzeyen bayraklar aynı soruda çıkmaz; en yüksek puan saklanır |
+| [compare.html](compare.html) | Karşılaştır: iki ülkenin nüfusu, 0-14 yaş oranı, ortalama yaşam süresi (Dünya Bankası), canlı yerel saati, dilleri, para birimi ve kara komşuları; yüksek değer vurgulanır |
+| [contact.html](contact.html) | İletişim: doğrulamalı form, hata mesajları alanın yanında, taslak otomatik saklanır (statik site olduğu için mesaj gönderilmez, sayfa bunu açıkça belirtir) |
+
+Ayrıca: [404.html](404.html) (bulunamayan sayfa) ve eski adreslerin yönlendirmeleri
+([oyun.html](oyun.html) → quiz.html, [karsilastir.html](karsilastir.html) → compare.html).
+
+## Gereksinimlerin karşılandığı yerler
+
+Satır numaraları koddan otomatik üretilir (`npm run readme`); bir test, tablonun kodla uyumlu
+olduğunu her değişiklikte kontrol eder (`tests/unit/readme.test.js`). Bağlantılar GitHub'da ilgili
+satırı açar.
+
+<!-- requirements:start (npm run readme ile üretilir) -->
+| Katman | Gereksinim | Nerede (dosya, satır) |
 |---|---|---|
-| ![Home page with the spinning globe and world clocks](docs/screenshots/home-desktop.png) | ![Country list with search, continent filter and sort](docs/screenshots/countries-desktop.png) | ![Two countries side by side](docs/screenshots/compare-desktop.png) |
+| HTML | En az 3 ayrı sayfa ve tüm sayfalarda ortak gezinme menüsü | [index.html, 55. satır](index.html#L55) (menü (5 sayfada aynı))<br>[countries.html, 44. satır](countries.html#L44)<br>[quiz.html, 44. satır](quiz.html#L44)<br>[compare.html, 44. satır](compare.html#L44)<br>[contact.html, 44. satır](contact.html#L44) |
+| HTML | Anlamsal etiketler: header, nav, main, section, article, footer | [index.html, 52. satır](index.html#L52) (header)<br>[index.html, 70. satır](index.html#L70) (main)<br>[index.html, 71. satır](index.html#L71) (section)<br>[index.html, 90. satır](index.html#L90) (article)<br>[index.html, 134. satır](index.html#L134) (footer) |
+| HTML | meta viewport etiketi | [index.html, 5. satır](index.html#L5) |
+| HTML | Doğrulama nitelikli form (required, type="email", minlength) | [contact.html, 69. satır](contact.html#L69) (required, minlength)<br>[contact.html, 74. satır](contact.html#L74) (type="email") |
+| HTML | Görsellerde anlamlı alt metni | [quiz.html, 70. satır](quiz.html#L70) (statik)<br>[js/ui/countries-page.js, 73. satır](js/ui/countries-page.js#L73) (dinamik (ör. "Almanya bayrağı")) |
+| CSS | Tek bir harici stil dosyası | [index.html, 34. satır](index.html#L34) |
+| CSS | Flexbox | [css/style.css, 156. satır](css/style.css#L156) (.site-header) |
+| CSS | CSS Grid | [css/style.css, 338. satır](css/style.css#L338) (.grid (ülke kartları))<br>[css/style.css, 545. satır](css/style.css#L545) (.hero-inner) |
+| CSS | En az iki kırılma noktalı medya sorgusu (telefon, tablet, masaüstü) | [css/style.css, 1117. satır](css/style.css#L1117) (tablet)<br>[css/style.css, 1135. satır](css/style.css#L1135) (telefon) |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css, 1148. satır](css/style.css#L1148) (CSS)<br>[js/ui/shell.js, 17. satır](js/ui/shell.js#L17) (JS) |
+| CSS | CSS değişkenleri (:root) | [css/style.css, 11. satır](css/style.css#L11) |
+| CSS | Geçiş (transition) ve animasyon | [css/style.css, 235. satır](css/style.css#L235) (transition)<br>[css/style.css, 471. satır](css/style.css#L471) (@keyframes) |
+| CSS | :hover ve :focus durumları | [css/style.css, 1083. satır](css/style.css#L1083) (:hover)<br>[css/style.css, 125. satır](css/style.css#L125) (:focus-visible)<br>[css/style.css, 1052. satır](css/style.css#L1052) (:focus) |
+| JavaScript: DOM ve olaylar | Harici .js dosyası, satır içi olay (onclick) yok | [index.html, 48. satır](index.html#L48) |
+| JavaScript: DOM ve olaylar | addEventListener ile en az 3 farklı olay | [js/ui/shell.js, 20. satır](js/ui/shell.js#L20) (click)<br>[js/ui/countries-page.js, 104. satır](js/ui/countries-page.js#L104) (input)<br>[js/ui/countries-page.js, 105. satır](js/ui/countries-page.js#L105) (change)<br>[js/ui/contact-page.js, 51. satır](js/ui/contact-page.js#L51) (submit)<br>[js/ui/shell.js, 21. satır](js/ui/shell.js#L21) (keydown) |
+| JavaScript: DOM ve olaylar | JSON verisinden createElement ile dinamik öğeler | [js/ui/dom.js, 21. satır](js/ui/dom.js#L21) (el())<br>[js/ui/countries-page.js, 56. satır](js/ui/countries-page.js#L56) (ülke kartı) |
+| JavaScript: DOM ve olaylar | Arama veya filtreleme | [js/core/countries.js, 15. satır](js/core/countries.js#L15) (arama + kıta filtresi)<br>[js/core/countries.js, 32. satır](js/core/countries.js#L32) (sıralama) |
+| JavaScript: DOM ve olaylar | classList ile görünüm değiştirme (karanlık mod, menü) | [js/ui/shell.js, 37. satır](js/ui/shell.js#L37) (karanlık mod) |
+| JavaScript: veri | fetch ve async/await ile veri çekme (data.json ve ücretsiz API) | [js/adapters/http.js, 24. satır](js/adapters/http.js#L24) (fetch + await)<br>[js/adapters/country-repository.js, 12. satır](js/adapters/country-repository.js#L12) (data.json)<br>[js/adapters/open-meteo.js, 7. satır](js/adapters/open-meteo.js#L7) (Open-Meteo API) |
+| JavaScript: veri | Yükleniyor ve hata durumlarının ekranda gösterilmesi | [countries.html, 90. satır](countries.html#L90) (yükleniyor)<br>[js/ui/countries-page.js, 114. satır](js/ui/countries-page.js#L114) (hata) |
+| JavaScript: veri | localStorage ile bilgi saklama (tema, dil, form taslağı, en yüksek puan) | [js/adapters/storage.js, 32. satır](js/adapters/storage.js#L32) (kayıt)<br>[js/core/storage-keys.js, 3. satır](js/core/storage-keys.js#L3) (anahtarlar) |
+| JavaScript: form | Gönderimde JavaScript ile doğrulama (preventDefault) | [js/ui/contact-page.js, 52. satır](js/ui/contact-page.js#L52) |
+| JavaScript: form | Hata mesajları ilgili alanın yanında | [contact.html, 70. satır](contact.html#L70) (HTML)<br>[js/ui/contact-page.js, 29. satır](js/ui/contact-page.js#L29) (JS) |
+| JavaScript: form | Başarılı gönderimde geri bildirim | [js/ui/contact-page.js, 62. satır](js/ui/contact-page.js#L62) |
+| Güvenli kodlama | Ekrana yalnızca textContent ile yazma (innerHTML yok) | [js/ui/dom.js, 22. satır](js/ui/dom.js#L22) (textContent)<br>[eslint.config.js, 16. satır](eslint.config.js#L16) (innerHTML yasağı (lint kuralı)) |
+| Güvenli kodlama | API anahtarı depoda yok (yalnızca anahtarsız API) | [js/adapters/world-bank.js, 22. satır](js/adapters/world-bank.js#L22) (ör. Dünya Bankası) |
+<!-- requirements:end -->
 
-| Home (phone) | Flag quiz (phone) |
+**Kod yönetimi:**
+
+- Klasör yapısı: [css/](css/), [js/](js/), [img/](img/), [data.json](data.json); testler
+  [tests/](tests/), belgeler [docs/](docs/).
+- Commit mesajları anlamlı ve düzenlidir; her commit neyin ve neden değiştiğini açıklar
+  ([commit geçmişi](https://github.com/tubasala/ulke-rehberi_beta/commits/main)).
+- Açıklayıcı adlar: ör. `filterCountries`, `pickDailyCountry`, `buildRound`, `validateContact`,
+  `dailyCard`, `firstCountry`.
+- Kütüphane yok: sayfalar hiçbir kütüphane yüklemez (yalnızca Google Fonts, briefte izin verilen).
+  `package.json` yalnızca geliştirme araçları içindir (lint ve testler); siteye dahil değildir.
+
+**Yayına alma:** GitHub Pages, ayarlarda `main` dalının kökü seçilerek
+(Settings → Pages → Deploy from a branch → `main` / root).
+
+## Kullanılan API'ler ve veriler (hepsi anahtarsız)
+
+| Kaynak | Ne için | Lisans |
+|---|---|---|
+| [data.json](data.json): [REST Countries v3.1 verisi (mledoze/countries)](https://github.com/mledoze/countries) + [Dünya Bankası nüfusu](https://github.com/datasets/population) | Ülke adı, başkent, kıta, nüfus, diller, para birimi, komşular, gezilecek yerler. REST Countries artık API anahtarı istediği ve anahtar herkese açık depoya konamayacağı için yerel dosya kullanıldı. | ODbL / CC BY 4.0 |
+| [Open-Meteo](https://open-meteo.com) (geocoding + forecast) | Başkentin koordinatı ve anlık hava durumu | CC BY 4.0 |
+| [Dünya Bankası API](https://data.worldbank.org) | Ortalama yaşam süresi (`SP.DYN.LE00.IN`), 0-14 yaş nüfus oranı (`SP.POP.0014.TO.ZS`) | CC BY 4.0 |
+| [Vikipedi](https://www.wikipedia.org) (tr/en arama ve REST media-list) | Gezilecek yerlerin kısa bilgisi ve fotoğrafları; her fotoğraf yazar ve lisans sayfasına bağlanır | CC BY-SA |
+| [flagcdn.com](https://flagcdn.com) | Bayrak görselleri | ücretsiz kullanım |
+| Tarayıcının `Intl` API'si | Ülke, dil ve para birimi adlarının Türkçe/İngilizce karşılıkları, sayı ve tarih biçimleri | — |
+
+Az bilinen bilgiler; Britannica, CIA World Factbook, CNN, Vatican News, EBSCO, ESA, World Economic
+Forum ve IMF gibi kaynaklardan okunup kendi cümlelerimizle özetlendi; her bilginin kaynakları
+detay penceresinde bağlantı olarak verilir.
+
+## Ekran görüntüleri
+
+`npm run screenshots` ile üretilir ([docs/screenshots/](docs/screenshots/)).
+
+| Sayfa | Masaüstü | Telefon |
+|---|---|---|
+| Ana sayfa | <img src="docs/screenshots/home-desktop.png" alt="Ana sayfa, masaüstü" width="420"> | <img src="docs/screenshots/home-phone.png" alt="Ana sayfa, telefon" width="160"> |
+| Ülkeler | <img src="docs/screenshots/countries-desktop.png" alt="Ülkeler sayfası, masaüstü" width="420"> | <img src="docs/screenshots/countries-phone.png" alt="Ülkeler sayfası, telefon" width="160"> |
+| Bayrak oyunu | <img src="docs/screenshots/quiz-desktop.png" alt="Bayrak oyunu, masaüstü" width="420"> | <img src="docs/screenshots/quiz-phone.png" alt="Bayrak oyunu, telefon" width="160"> |
+| Karşılaştır | <img src="docs/screenshots/compare-desktop.png" alt="Karşılaştırma sayfası, masaüstü" width="420"> | <img src="docs/screenshots/compare-phone.png" alt="Karşılaştırma sayfası, telefon" width="160"> |
+| İletişim | <img src="docs/screenshots/contact-desktop.png" alt="İletişim sayfası, masaüstü" width="420"> | <img src="docs/screenshots/contact-phone.png" alt="İletişim sayfası, telefon" width="160"> |
+
+## Asgari gereksinimlerin ötesinde (artı puan)
+
+| Ek özellik | Nerede |
 |---|---|
-| <img src="docs/screenshots/home-phone.png" alt="Home page on a phone" width="260"> | <img src="docs/screenshots/quiz-phone.png" alt="Flag quiz on a phone" width="260"> |
+| İki dil (Türkçe/İngilizce): metin katalogları, `Intl` ile yerelleştirilmiş ülke/dil/para birimi adları, dil seçimi saklanır | [js/i18n/](js/i18n/), [js/ui/shell.js](js/ui/shell.js) |
+| Erişilebilirlik (WCAG 2.2 AA): klavye ile kullanım, "içeriğe geç" bağlantısı, odak yönetimli `<dialog>`, kontrastı ölçülmüş renkler, animasyonu durdurma düğmesi; otomatik axe denetimi | [tests/e2e/accessibility.spec.js](tests/e2e/accessibility.spec.js) |
+| Otomatik testler: birim testleri (node:test) ve uçtan uca testler (Playwright) | [tests/](tests/) |
+| Katmanlı mimari (ports & adapters), JSDoc tipleri ve `tsc` ile tip denetimi | [docs/architecture.md](docs/architecture.md) |
+| Güvenlik: Content Security Policy, referrer politikası, `innerHTML` yasağı lint kuralı, [SECURITY.md](SECURITY.md) | her HTML sayfasının `<head>` bölümü |
+| Kalite denetimi: ESLint, Stylelint, html-validate; her push'ta GitHub Actions | [.github/workflows/ci.yml](.github/workflows/ci.yml) |
+| SEO ve paylaşım: açıklama, canonical, hreflang, Open Graph görseli, sitemap, robots.txt, 404 sayfası | [sitemap.xml](sitemap.xml), [404.html](404.html) |
+| Yüklenebilir web uygulaması: manifest ve ikonlar | [manifest.webmanifest](manifest.webmanifest) |
+| Performans: dünya animasyonu yalnızca görünürken çalışır, kare başına ~13 çizim çağrısı | [js/ui/globe-view.js](js/ui/globe-view.js) |
+| Mimari kararlar ve kalite kontrol listesi | [docs/adr/](docs/adr/README.md), [docs/quality-checklist.md](docs/quality-checklist.md) |
 
-## Türkçe özet
+## Yapay zekâ kullanım beyanı
 
-Dünya Rehberi; günün ülkesi (başkentte canlı hava durumu), 250 ülkelik aranabilir liste, bayrak
-oyunu, Dünya Bankası verileriyle ülke karşılaştırma, dünya saatleri ve az bilinen bilgiler sunan
-çok sayfalı bir rehberdir. Arayüz Türkçe ve İngilizcedir; açık/koyu tema, klavye ve ekran okuyucu
-desteği (WCAG 2.2 AA) vardır. Ders gereksinimlerinin hangi dosyada karşılandığı aşağıdaki
-[tabloda](#cen303-requirements) gösterilmiştir.
+Briefin kuralı gereği yapay zekânın **nerede ve nasıl** kullanıldığı aşağıda belirtilmiştir.
 
-## Features
+| Ne | Araç | Nasıl |
+|---|---|---|
+| İlk sürümün kod iskeleti (tüm sayfalar, ilk CSS ve JS) | Claude (Anthropic) | İstem ile üretildi, ardından incelenip çalıştırılarak test edildi |
+| Kod incelemesi ve yeniden yapılandırma (`quality-overhaul` dalı) | Claude Code (Anthropic) | Hata ve eksik tespiti; JS'nin modüllere ve katmanlara ayrılması; hataların düzeltilmesi (iletişim formu, karşılaştırma sayfası, arama, hava durumu metni); CSS'in yeniden düzenlenmesi; erişilebilirlik, güvenlik ve SEO eklemeleri. Her değişiklik ayrı bir commit; Claude'un yazdığı commit'lerde `Co-Authored-By: Claude` satırı vardır |
+| Testler, lint ve CI yapılandırması | Claude Code | Birim ve uçtan uca testler, lint/tip denetimi ayarları, GitHub Actions |
+| İngilizce çeviriler | Claude Code | Arayüz metinleri ([js/i18n/en.js](js/i18n/en.js)) ve bilgi/yer metinlerinin İngilizcesi ([js/content/](js/content/)) |
+| Belgeler | Claude Code | Bu README, [docs/](docs/), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) |
+| Görseller | Claude Code | Paylaşım görseli ve ikonlar, [scripts/render-images.js](scripts/render-images.js) ile koddan üretildi |
+| Kodun açıklaması | — | Her dosyanın ne yaptığı Türkçe olarak [docs/kod-rehberi.md](docs/kod-rehberi.md) belgesinde anlatılır |
 
-| Page | What it does |
-|---|---|
-| `index.html` | Country of the day (same for everyone on a given date) with live weather in its capital; dotted globe saying hello in 20 languages (pausable); 8 world clocks; five little-known facts with credited Wikipedia photos and sources; five must-see places that change daily |
-| `countries.html` | Search in Turkish or English, with or without diacritics; filter by continent; sort by name or population; details dialog with neighbours and places to visit; state kept in the URL |
-| `quiz.html` | 10-question flag quiz; look-alike flags never appear together; best score saved |
-| `compare.html` | Two countries side by side: population, share aged 0–14, life expectancy, live local time, languages, currencies, neighbours; shareable URL |
-| `contact.html` | Validated form with accessible error messages and a saved draft (demo: nothing is sent) |
+> **Yazarın kendi katkısı (doldurulacak):** konu seçimi, içerik araştırması ve kaynaklar,
+> tasarım kararları, test edilen tarayıcı/cihazlar, kendi yaptığın değişiklikler ve neyi nasıl
+> doğruladığın.
 
-Everywhere: Turkish and English (`?lang=en`), light and dark theme following the system,
-keyboard and screen-reader support, works at 320 px wide.
+## Yerelde çalıştırma
 
-## Getting started
+Modüller ve `fetch`, dosyayı çift tıklayarak açınca (`file://`) tarayıcı tarafından engellenir;
+bu durumda sayfa bunu açıklayan bir uyarı ve canlı site bağlantısı gösterir. Yerelde şu
+yollardan biriyle açın:
 
-Requirements: Node.js 22+, Python 3, Google Chrome (for end-to-end tests).
+- VS Code **Live Server** eklentisi ile `index.html`, veya
+- Node.js 22+ ve Python 3 ile:
 
 ```bash
 npm ci
-npm run serve      # http://localhost:8899 
-npm run check      # lint, type check, unit and end-to-end tests
+npm run serve      # http://localhost:8899
+npm run check      # lint, tip denetimi, birim ve uçtan uca testler
 ```
 
-The site has no build step. Modules and `fetch` need HTTP, so open it through the server, not by
-double-clicking a file.
+## Teslim
 
-| Command | Runs |
-|---|---|
-| `npm run lint` | ESLint, Stylelint, html-validate |
-| `npm run typecheck` | `tsc` on JSDoc types (strict) |
-| `npm test` | 89 unit tests: domain, adapters, i18n, data schema, SEO tags |
-| `npm run test:e2e` | 59 Playwright tests: features, WCAG 2.2 AA audit with axe, CSP, keyboard, reflow |
-| `npm run images` | Re-renders the social preview image and app icons |
-| `npm run screenshots` | Re-captures the screenshots above (server must be running) |
-
-## Project structure
-
-```
-*.html, css/, js/, img/, data.json   The site, as GitHub Pages serves it
-tests/unit/      node:test unit tests        tests/e2e/   Playwright end-to-end tests
-docs/            Architecture, decision records (ADR), quality checklist, screenshots
-scripts/         Image and screenshot generators
-.github/         CI and Pages deployment     .claude/     Project skills for Claude Code
+```bash
+npm run package -- AdSoyad OgrenciNo   # dist/AdSoyad_OgrenciNo.zip
 ```
 
-The JavaScript follows ports and adapters: pure domain logic in `js/core/`, I/O in
-`adapters/`, views in `ui/`, one composition root per page in `pages/`. Details:
-[docs/architecture.md](docs/architecture.md) · decisions: [docs/adr](docs/adr/README.md) ·
-quality status: [docs/quality-checklist.md](docs/quality-checklist.md) · contributing:
-[CONTRIBUTING.md](CONTRIBUTING.md) · security: [SECURITY.md](SECURITY.md).
+Zip son commit'ten oluşturulur; `node_modules` ve test çıktıları içermez.
 
-## CEN303 requirements
+## Geliştirici belgeleri
 
-Where each requirement of the course brief is met.
-
-| Requirement | Where |
-|---|---|
-| Semantic tags, viewport, alt text, shared menu | every `*.html` (header, nav, main, section, article, dialog, footer) |
-| Form with validation attributes (`required`, `type=email`, `minlength`) | `contact.html` |
-| One external stylesheet with `:root` variables | `css/style.css` (section 1, tokens) |
-| Flexbox and Grid | `style.css`: `.site-header`, `.nav-links` (flex); `.grid`, `.hero-inner`, `.controls` (grid) |
-| Two breakpoints (900 px, 600 px) and a mobile menu | `style.css` section 7; `js/ui/shell.js` |
-| transition/animation, `:hover`, `:focus` | `style.css`: `.card`, `@keyframes pop`, `flag-in`, `:focus-visible` |
-| `addEventListener` (click, input, change, submit, keydown) | `js/ui/*.js` |
-| Dynamic elements with `createElement` | `js/ui/dom.js`, `countries-page.js` |
-| Search, filter, sort | `js/core/countries.js`, used by `ui/countries-page.js` |
-| `classList` (menu, dark mode) | `js/ui/shell.js` |
-| `fetch` + `async/await`, loading and error states | `js/adapters/*.js`; status messages in every view |
-| `localStorage` (theme, language, form draft, best score) | `js/adapters/storage.js`, `ui/shell.js`, `ui/contact-page.js`, `ui/quiz-page.js` |
-| JS form validation, error next to field, success message | `js/core/validation.js`, `ui/contact-page.js` |
-| Canvas animation | `js/ui/globe-view.js` |
-| SVG and `Intl.DateTimeFormat`, `setInterval` | `js/ui/clocks-view.js` |
-| Safe coding: `textContent` only | all of `js/`; `innerHTML` is forbidden by an ESLint rule |
-
-## Data and APIs (all keyless)
-
-| Source | Used for | Licence / terms |
-|---|---|---|
-| [mledoze/countries](https://github.com/mledoze/countries) (REST Countries v3.1 data) + [World Bank population](https://github.com/datasets/population) | `data.json` snapshot ([why a snapshot](docs/adr/0004-local-country-snapshot.md)) | ODbL / CC BY 4.0 |
-| [Open-Meteo](https://open-meteo.com) | Capital coordinates and current weather | CC BY 4.0 |
-| [World Bank API](https://data.worldbank.org) | Life expectancy (`SP.DYN.LE00.IN`), population aged 0–14 (`SP.POP.0014.TO.ZS`) | CC BY 4.0 |
-| [Wikipedia](https://www.wikipedia.org) / Wikimedia Commons | Place summaries, story photos (each photo links to its author and licence) | CC BY-SA |
-| [flagcdn.com](https://flagcdn.com) | Flag images | free use |
-| `Intl.DisplayNames` (browser) | Country, language and currency names in Turkish and English | — |
-
-The facts on the home page were read in Britannica, the CIA World Factbook, CNN, Vatican News,
-EBSCO, ESA, the World Economic Forum, the IMF and others, and summarised in our own words; each
-fact lists its sources in its dialog.
-
-## Deployment
-
-`.github/workflows/ci.yml` runs every check on each push and pull request;
-GitHub Pages publishes the `main` branch root (Settings → Pages → Deploy from a branch → `main`).
-
-## AI use statement
-
-The first version of the code was generated with Claude (Anthropic). It was then reviewed and
-restructured with Claude Code: layered architecture, tests, accessibility, internationalisation,
-security and documentation, step by step in the commits of the `quality-overhaul` branch.
-
-> **To do (author):** describe your own contribution here: what you reviewed, tested, changed
-> and decided yourself.
+Teknik belgeler İngilizcedir: [docs/architecture.md](docs/architecture.md) (yapı ve katmanlar),
+[docs/adr/](docs/adr/README.md) (mimari kararlar), [docs/quality-checklist.md](docs/quality-checklist.md)
+(WCAG, SEO, performans, güvenlik), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md),
+[CHANGELOG.md](CHANGELOG.md).

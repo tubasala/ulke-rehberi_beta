@@ -15,7 +15,8 @@
     "images": "node scripts/render-images.js",
     "typecheck": "tsc -p jsconfig.json",
     "screenshots": "node scripts/screenshots.js",
-    "package": "node scripts/package.js"
+    "package": "node scripts/package.js",
+    "readme": "node scripts/update-readme.js"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

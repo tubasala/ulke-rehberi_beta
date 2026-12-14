@@ -59,7 +59,9 @@ Use the matching skill for each kind of work; they encode this repository's work
 - `data.json` is a snapshot ([ADR 0004](docs/adr/0004-local-country-snapshot.md)); some
   territories have `population: null`, empty `capital`, `languages` or `currencies`.
 - A new external host must be added to the CSP `<meta>` in every HTML page, or requests fail.
-- `README.md` is the course hand-in; keep its requirements table accurate.
+- `README.md` is the course hand-in, written in Turkish. Its requirements table (file and line of
+  every CEN303 requirement) is generated from `scripts/requirements-map.js`: run `npm run readme`
+  after any edit that moves lines; `tests/unit/readme.test.js` fails until you do.
 - The public site URL `https://tubasala.github.io/ulke-rehberi_beta/` is written in every page's
   canonical/hreflang/Open Graph tags, `sitemap.xml`, `robots.txt` and `tests/unit/seo.test.js`; change
   all of them together if the site moves. Regenerate `img/` with `npm run images` after a brand change.
