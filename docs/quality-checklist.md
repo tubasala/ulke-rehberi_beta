@@ -70,13 +70,13 @@ Status: ✅ done · 🟡 partial · ⬜ open. Update the status in the commit th
 
 | Item | Verified by | Status |
 |---|---|---|
-| Content Security Policy via `<meta>` listing every external host | e2e (no CSP errors) | ⬜ |
-| `referrer` policy via `<meta>` | review | ⬜ |
+| Content Security Policy via `<meta>` listing every external host | e2e: no violations on any page (tr/en, dialogs open); inline script blocked | ✅ |
+| `referrer` policy via `<meta>` | `<meta name="referrer">` on every page | ✅ |
 | No `innerHTML`; external links `rel="noopener noreferrer"` | ESLint rule | ✅ |
 | No secrets in the repository; keyless APIs only | ADR 0004 | ✅ |
-| Third-party requests documented (fonts, flags, APIs) in README | review | ⬜ |
+| Third-party requests documented (fonts, flags, APIs) in README | SECURITY.md | ✅ |
 | Image credits with author and licence (CC BY-SA) | link to each file page | ✅ |
-| `security.txt` with a contact | review | ⬜ |
+| `security.txt` with a contact | `.well-known/security.txt` (+ `.nojekyll` so Pages serves it) | ✅ |
 
 ## Engineering
 

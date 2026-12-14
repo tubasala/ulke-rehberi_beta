@@ -10,7 +10,7 @@ const json = body => ({ status: 200, contentType: 'application/json', body: JSON
 
 /** @param {import('@playwright/test').Page} page */
 async function stubExternalServices(page) {
-  await page.route(/^https:\/\/(flagcdn\.com|upload\.wikimedia\.org)\//, route =>
+  await page.route(/^https:\/\/(flagcdn\.com|(upload|thumb)\.wikimedia\.org)\//, route =>
     route.fulfill({ status: 200, contentType: 'image/svg+xml', body: IMAGE }));
   await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, route =>
     route.fulfill({ status: 200, contentType: 'text/css', body: '' }));
@@ -24,9 +24,9 @@ async function stubExternalServices(page) {
     return route.fulfill(json([{ page: 1 }, codes.map((code, i) => ({ countryiso3code: code, value: isLife ? 70 + i : 20 + i, date: '2024' }))]));
   });
   await page.route(/^https:\/\/(tr|en)\.wikipedia\.org\/w\/api\.php/, route =>
-    route.fulfill(json({ query: { pages: { 1: { extract: 'Test extract.', fullurl: 'https://en.wikipedia.org/wiki/Test', thumbnail: { source: 'https://upload.wikimedia.org/test.jpg' } } } } })));
+    route.fulfill(json({ query: { pages: { 1: { extract: 'Test extract.', fullurl: 'https://en.wikipedia.org/wiki/Test', thumbnail: { source: 'https://thumb.wikimedia.org/test.jpg' } } } } })));
   await page.route(/^https:\/\/en\.wikipedia\.org\/api\/rest_v1\/page\/media-list\//, route =>
-    route.fulfill(json({ items: [{ type: 'image', title: 'File:Test_photo.jpg', srcset: [{ src: '//upload.wikimedia.org/test.jpg' }] }] })));
+    route.fulfill(json({ items: [{ type: 'image', title: 'File:Test_photo.jpg', srcset: [{ src: '//thumb.wikimedia.org/test.jpg' }] }] })));
 }
 
 export const test = base.extend({

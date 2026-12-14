@@ -1,0 +1,5 @@
+Contact: https://github.com/tubasala/ulke-rehberi/security/advisories/new
+Expires: 2027-12-14T00:00:00.000Z
+Preferred-Languages: tr, en
+Canonical: https://tubasala.github.io/ulke-rehberi/.well-known/security.txt
+Policy: https://github.com/tubasala/ulke-rehberi/blob/main/SECURITY.md
