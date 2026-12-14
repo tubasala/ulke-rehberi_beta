@@ -1,10 +1,14 @@
 // Names of the values the site keeps in the visitor's browser (see SECURITY.md).
 
+// Prefixed because every GitHub Pages site of the same user shares the tubasala.github.io origin,
+// and therefore one localStorage
+const PREFIX = 'dunyaRehberi.';
+
 export const STORAGE_KEYS = Object.freeze({
-  theme: 'theme',
-  locale: 'locale',
-  quizBestScore: 'quizBestScore',
-  contactDraft: 'contactDraft'
+  theme: `${PREFIX}theme`,
+  locale: `${PREFIX}locale`,
+  quizBestScore: `${PREFIX}quizBestScore`,
+  contactDraft: `${PREFIX}contactDraft`
 });
 
 /** Keys used before the English rename, mapped to their replacement; migrated once on load. */

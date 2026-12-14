@@ -54,7 +54,8 @@ export function mountFacts({ photos, i18n }) {
       const figure = el('figure');
       const link = externalLink(photo.sourceUrl, '');
       link.setAttribute('aria-label', t('facts.photoSourceLabel', { alt: photo.alt }));
-      link.append(image(photo.src, photo.alt, { lazy: true }));
+      // Wikipedia captions are English (WCAG 3.1.2: language of parts)
+      link.append(image(photo.src, photo.alt, { lazy: true, lang: 'en' }));
       figure.append(link);
       return figure;
     }));

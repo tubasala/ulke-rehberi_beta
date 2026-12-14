@@ -154,7 +154,11 @@ export async function mountComparePage({ repository, indicators, i18n }) {
       }));
       const requested = params.get(side === 0 ? 'a' : 'b') ?? '';
       select.value = byCode.has(requested) ? requested : DEFAULT_PAIR[side];
-      select.addEventListener('change', render);
+      select.addEventListener('change', () => {
+        // Countries whose indicators failed earlier are requested again on the next change
+        for (const [code, entry] of stats) if (entry.status === 'error') stats.delete(code);
+        render();
+      });
     });
     statusEl.textContent = '';
     render();

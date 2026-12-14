@@ -121,17 +121,17 @@ test('local store: moves values from the old Turkish keys to the English keys on
   assert.equal(store.get(STORAGE_KEYS.locale), 'en');
   assert.equal(store.get(STORAGE_KEYS.quizBestScore), '7');
   assert.equal(store.get(STORAGE_KEYS.contactDraft), '{"name":"Ada"}');
-  assert.deepEqual([...memory.keys()].sort(), ['contactDraft', 'locale', 'quizBestScore', 'theme']);
+  assert.deepEqual([...memory.keys()].sort(), ['dunyaRehberi.contactDraft', 'dunyaRehberi.locale', 'dunyaRehberi.quizBestScore', 'dunyaRehberi.theme']);
 });
 
 test('local store: an existing English key wins over a leftover old key', () => {
-  const memory = new Map([['theme', 'light'], ['tema', 'dark']]);
+  const memory = new Map([['dunyaRehberi.theme', 'light'], ['tema', 'dark']]);
   const storage = /** @type {Storage} */ (/** @type {unknown} */ ({
     getItem: (/** @type {string} */ k) => memory.get(k) ?? null,
     setItem: (/** @type {string} */ k, /** @type {string} */ v) => memory.set(k, v),
     removeItem: (/** @type {string} */ k) => memory.delete(k)
   }));
   createLocalStore(() => storage);
-  assert.equal(memory.get('theme'), 'light');
+  assert.equal(memory.get('dunyaRehberi.theme'), 'light');
   assert.equal(memory.has('tema'), false);
 });

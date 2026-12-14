@@ -70,7 +70,9 @@ export async function mountCountriesPage({ repository, placeInfo, i18n }) {
       el('p', `${t('field.population')}: ${i18n.formatNumber(country.population)}`),
       el('p', `${t('field.language')}: ${languages.join(', ') || '—'}`),
       actions);
-    article.append(image(country.flag, t('common.flagAlt', { country: nameOf(country) }), { lazy: true }), body);
+    // flagcdn w320 images are 320 px wide; the CSS crops them to the card height
+    const flag = image(country.flag, t('common.flagAlt', { country: nameOf(country) }), { lazy: true, width: 320, height: 213 });
+    article.append(flag, body);
     item.append(article);
     return item;
   }

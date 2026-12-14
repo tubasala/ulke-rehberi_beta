@@ -74,7 +74,7 @@ test.describe('quiz', () => {
     await expect(page.locator('#quizAgain')).toBeFocused();
     // A fresh browser has no best score, so any score above zero becomes the new best
     const score = Number((await page.locator('#quizResultTitle').textContent())?.split(' ')[0]);
-    const saved = await page.evaluate(() => localStorage.getItem('quizBestScore'));
+    const saved = await page.evaluate(() => localStorage.getItem('dunyaRehberi.quizBestScore'));
     expect(saved).toBe(score > 0 ? String(score) : null);
   });
 
@@ -200,7 +200,7 @@ test('storage: values saved under the old Turkish keys are kept after the rename
   await expect(page.locator('html')).toHaveClass(/dark/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('#quizBest')).toHaveText('Best: 9');
-  expect(await page.evaluate(() => [localStorage.getItem('tema'), localStorage.getItem('theme')])).toEqual([null, 'dark']);
+  expect(await page.evaluate(() => [localStorage.getItem('tema'), localStorage.getItem('dunyaRehberi.theme')])).toEqual([null, 'dark']);
 });
 
 test('redirects: old Turkish page addresses forward to the English ones with their parameters', async ({ page }) => {

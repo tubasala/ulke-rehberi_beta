@@ -41,13 +41,17 @@ export function externalLink(href, text, className) {
 /**
  * @param {string} src
  * @param {string} alt Empty string for a decorative image
- * @param {{ lazy?: boolean, className?: string }} [options]
+ * @param {{ lazy?: boolean, className?: string, width?: number, height?: number, lang?: string }} [options]
+ *   width/height reserve space before the image loads (no layout shift); lang marks alt text
+ *   written in another language than the page
  */
-export function image(src, alt, { lazy = false, className } = {}) {
+export function image(src, alt, { lazy = false, className, width, height, lang } = {}) {
   const img = el('img', null, className);
   img.src = src;
   img.alt = alt;
   img.decoding = 'async';
   if (lazy) img.loading = 'lazy';
+  if (width && height) { img.width = width; img.height = height; }
+  if (lang) img.lang = lang;
   return img;
 }

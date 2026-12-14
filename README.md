@@ -40,7 +40,7 @@ satırı açar.
 | HTML | Anlamsal etiketler: header, nav, main, section, article, footer | [index.html, 52. satır](index.html#L52) (header)<br>[index.html, 70. satır](index.html#L70) (main)<br>[index.html, 71. satır](index.html#L71) (section)<br>[index.html, 90. satır](index.html#L90) (article)<br>[index.html, 134. satır](index.html#L134) (footer) |
 | HTML | meta viewport etiketi | [index.html, 5. satır](index.html#L5) |
 | HTML | Doğrulama nitelikli form (required, type="email", minlength) | [contact.html, 69. satır](contact.html#L69) (required, minlength)<br>[contact.html, 74. satır](contact.html#L74) (type="email") |
-| HTML | Görsellerde anlamlı alt metni | [quiz.html, 70. satır](quiz.html#L70) (statik)<br>[js/ui/countries-page.js, 73. satır](js/ui/countries-page.js#L73) (dinamik (ör. "Almanya bayrağı")) |
+| HTML | Görsellerde anlamlı alt metni | [quiz.html, 70. satır](quiz.html#L70) (statik)<br>[js/ui/countries-page.js, 74. satır](js/ui/countries-page.js#L74) (dinamik (ör. "Almanya bayrağı")) |
 | CSS | Tek bir harici stil dosyası | [index.html, 34. satır](index.html#L34) |
 | CSS | Flexbox | [css/style.css, 156. satır](css/style.css#L156) (.site-header) |
 | CSS | CSS Grid | [css/style.css, 338. satır](css/style.css#L338) (.grid (ülke kartları))<br>[css/style.css, 564. satır](css/style.css#L564) (.hero-inner) |
@@ -50,13 +50,13 @@ satırı açar.
 | CSS | Geçiş (transition) ve animasyon | [css/style.css, 235. satır](css/style.css#L235) (transition)<br>[css/style.css, 471. satır](css/style.css#L471) (@keyframes) |
 | CSS | :hover ve :focus durumları | [css/style.css, 1084. satır](css/style.css#L1084) (:hover)<br>[css/style.css, 125. satır](css/style.css#L125) (:focus-visible)<br>[css/style.css, 1071. satır](css/style.css#L1071) (:focus) |
 | JavaScript: DOM ve olaylar | Harici .js dosyası, satır içi olay (onclick) yok | [index.html, 48. satır](index.html#L48) |
-| JavaScript: DOM ve olaylar | addEventListener ile en az 3 farklı olay | [js/ui/shell.js, 20. satır](js/ui/shell.js#L20) (click)<br>[js/ui/countries-page.js, 104. satır](js/ui/countries-page.js#L104) (input)<br>[js/ui/countries-page.js, 105. satır](js/ui/countries-page.js#L105) (change)<br>[js/ui/contact-page.js, 55. satır](js/ui/contact-page.js#L55) (submit)<br>[js/ui/shell.js, 21. satır](js/ui/shell.js#L21) (keydown) |
+| JavaScript: DOM ve olaylar | addEventListener ile en az 3 farklı olay | [js/ui/shell.js, 20. satır](js/ui/shell.js#L20) (click)<br>[js/ui/countries-page.js, 106. satır](js/ui/countries-page.js#L106) (input)<br>[js/ui/countries-page.js, 107. satır](js/ui/countries-page.js#L107) (change)<br>[js/ui/contact-page.js, 55. satır](js/ui/contact-page.js#L55) (submit)<br>[js/ui/shell.js, 21. satır](js/ui/shell.js#L21) (keydown) |
 | JavaScript: DOM ve olaylar | JSON verisinden createElement ile dinamik öğeler | [js/ui/dom.js, 21. satır](js/ui/dom.js#L21) (el())<br>[js/ui/countries-page.js, 56. satır](js/ui/countries-page.js#L56) (ülke kartı) |
 | JavaScript: DOM ve olaylar | Arama veya filtreleme | [js/core/countries.js, 15. satır](js/core/countries.js#L15) (arama + kıta filtresi)<br>[js/core/countries.js, 32. satır](js/core/countries.js#L32) (sıralama) |
 | JavaScript: DOM ve olaylar | classList ile görünüm değiştirme (karanlık mod, menü) | [js/ui/shell.js, 37. satır](js/ui/shell.js#L37) (karanlık mod) |
 | JavaScript: veri | fetch ve async/await ile veri çekme (data.json ve ücretsiz API) | [js/adapters/http.js, 26. satır](js/adapters/http.js#L26) (await fetch(...))<br>[js/adapters/country-repository.js, 12. satır](js/adapters/country-repository.js#L12) (data.json)<br>[js/adapters/open-meteo.js, 7. satır](js/adapters/open-meteo.js#L7) (Open-Meteo API) |
-| JavaScript: veri | Yükleniyor ve hata durumlarının ekranda gösterilmesi | [countries.html, 90. satır](countries.html#L90) (yükleniyor)<br>[js/ui/countries-page.js, 114. satır](js/ui/countries-page.js#L114) (hata) |
-| JavaScript: veri | localStorage ile bilgi saklama (tema, dil, form taslağı, en yüksek puan) | [js/adapters/storage.js, 32. satır](js/adapters/storage.js#L32) (kayıt)<br>[js/core/storage-keys.js, 3. satır](js/core/storage-keys.js#L3) (anahtarlar) |
+| JavaScript: veri | Yükleniyor ve hata durumlarının ekranda gösterilmesi | [countries.html, 90. satır](countries.html#L90) (yükleniyor)<br>[js/ui/countries-page.js, 116. satır](js/ui/countries-page.js#L116) (hata) |
+| JavaScript: veri | localStorage ile bilgi saklama (tema, dil, form taslağı, en yüksek puan) | [js/adapters/storage.js, 32. satır](js/adapters/storage.js#L32) (kayıt)<br>[js/core/storage-keys.js, 7. satır](js/core/storage-keys.js#L7) (anahtarlar) |
 | JavaScript: form | Gönderimde JavaScript ile doğrulama (preventDefault) | [js/ui/contact-page.js, 56. satır](js/ui/contact-page.js#L56) |
 | JavaScript: form | Hata mesajları ilgili alanın yanında | [contact.html, 70. satır](contact.html#L70) (HTML)<br>[js/ui/contact-page.js, 29. satır](js/ui/contact-page.js#L29) (JS) |
 | JavaScript: form | Başarılı gönderimde geri bildirim | [js/ui/contact-page.js, 66. satır](js/ui/contact-page.js#L66) |
