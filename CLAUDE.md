@@ -45,3 +45,4 @@ Read [docs/architecture.md](docs/architecture.md) before structural changes.
   territories have `population: null`, empty `capital`, `languages` or `currencies`.
 - A new external host must be added to the CSP `<meta>` in every HTML page, or requests fail.
 - `README.md` is the course hand-in; keep its requirements table accurate.
+- Track web quality items (WCAG, SEO, performance, security) in [docs/quality-checklist.md](docs/quality-checklist.md); update an item's status in the commit that changes it.

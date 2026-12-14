@@ -57,4 +57,6 @@ Run everything with `npm run check`.
 
 ## Decisions
 
+The web quality checklist (WCAG 2.2 AA, i18n, SEO, performance, security) with the status of each item is in [quality-checklist.md](quality-checklist.md).
+
 Architecture decision records live in [docs/adr](adr/README.md). Contribution rules and coding guidelines are in [CONTRIBUTING.md](../CONTRIBUTING.md).
