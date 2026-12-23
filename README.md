@@ -44,8 +44,8 @@ satırı açar.
 | CSS | Tek bir harici stil dosyası | [index.html, 31. satır](index.html#L31) |
 | CSS | Flexbox | [css/style.css, 156. satır](css/style.css#L156) (.site-header) |
 | CSS | CSS Grid | [css/style.css, 338. satır](css/style.css#L338) (.grid (ülke kartları))<br>[css/style.css, 564. satır](css/style.css#L564) (.hero-inner) |
-| CSS | En az iki kırılma noktalı medya sorgusu (telefon, tablet, masaüstü) | [css/style.css, 1193. satır](css/style.css#L1193) (tablet)<br>[css/style.css, 1211. satır](css/style.css#L1211) (telefon) |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css, 1224. satır](css/style.css#L1224) (CSS)<br>[js/ui/shell.js, 17. satır](js/ui/shell.js#L17) (JS) |
+| CSS | En az iki kırılma noktalı medya sorgusu (telefon, tablet, masaüstü) | [css/style.css, 1193. satır](css/style.css#L1193) (tablet)<br>[css/style.css, 1217. satır](css/style.css#L1217) (telefon) |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css, 1230. satır](css/style.css#L1230) (CSS)<br>[js/ui/shell.js, 17. satır](js/ui/shell.js#L17) (JS) |
 | CSS | CSS değişkenleri (:root) | [css/style.css, 11. satır](css/style.css#L11) |
 | CSS | Geçiş (transition) ve animasyon | [css/style.css, 235. satır](css/style.css#L235) (transition)<br>[css/style.css, 471. satır](css/style.css#L471) (@keyframes) |
 | CSS | :hover ve :focus durumları | [css/style.css, 1154. satır](css/style.css#L1154) (:hover)<br>[css/style.css, 125. satır](css/style.css#L125) (:focus-visible)<br>[css/style.css, 1141. satır](css/style.css#L1141) (:focus) |

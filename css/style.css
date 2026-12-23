@@ -1206,6 +1206,12 @@ html.motion-paused *::after {
   .daily-card {
     grid-template-columns: 1fr;
   }
+
+  /* The wave animation widens the flag's right edge; a full-width flag left the screen */
+  .daily-flag {
+    justify-self: center;
+    max-width: 22rem;
+  }
 }
 
 @media (width <= 600px) {
