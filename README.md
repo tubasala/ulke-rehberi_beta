@@ -44,11 +44,11 @@ satırı açar.
 | CSS | Tek bir harici stil dosyası | [index.html, 31. satır](index.html#L31) |
 | CSS | Flexbox | [css/style.css, 156. satır](css/style.css#L156) (.site-header) |
 | CSS | CSS Grid | [css/style.css, 338. satır](css/style.css#L338) (.grid (ülke kartları))<br>[css/style.css, 564. satır](css/style.css#L564) (.hero-inner) |
-| CSS | En az iki kırılma noktalı medya sorgusu (telefon, tablet, masaüstü) | [css/style.css, 1118. satır](css/style.css#L1118) (tablet)<br>[css/style.css, 1136. satır](css/style.css#L1136) (telefon) |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css, 1149. satır](css/style.css#L1149) (CSS)<br>[js/ui/shell.js, 17. satır](js/ui/shell.js#L17) (JS) |
+| CSS | En az iki kırılma noktalı medya sorgusu (telefon, tablet, masaüstü) | [css/style.css, 1149. satır](css/style.css#L1149) (tablet)<br>[css/style.css, 1167. satır](css/style.css#L1167) (telefon) |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css, 1180. satır](css/style.css#L1180) (CSS)<br>[js/ui/shell.js, 17. satır](js/ui/shell.js#L17) (JS) |
 | CSS | CSS değişkenleri (:root) | [css/style.css, 11. satır](css/style.css#L11) |
 | CSS | Geçiş (transition) ve animasyon | [css/style.css, 235. satır](css/style.css#L235) (transition)<br>[css/style.css, 471. satır](css/style.css#L471) (@keyframes) |
-| CSS | :hover ve :focus durumları | [css/style.css, 1084. satır](css/style.css#L1084) (:hover)<br>[css/style.css, 125. satır](css/style.css#L125) (:focus-visible)<br>[css/style.css, 1071. satır](css/style.css#L1071) (:focus) |
+| CSS | :hover ve :focus durumları | [css/style.css, 1115. satır](css/style.css#L1115) (:hover)<br>[css/style.css, 125. satır](css/style.css#L125) (:focus-visible)<br>[css/style.css, 1102. satır](css/style.css#L1102) (:focus) |
 | JavaScript: DOM ve olaylar | Harici .js dosyası, satır içi olay (onclick) yok | [index.html, 45. satır](index.html#L45) |
 | JavaScript: DOM ve olaylar | addEventListener ile en az 3 farklı olay | [js/ui/shell.js, 20. satır](js/ui/shell.js#L20) (click)<br>[js/ui/countries-page.js, 106. satır](js/ui/countries-page.js#L106) (input)<br>[js/ui/countries-page.js, 107. satır](js/ui/countries-page.js#L107) (change)<br>[js/ui/contact-page.js, 55. satır](js/ui/contact-page.js#L55) (submit)<br>[js/ui/shell.js, 21. satır](js/ui/shell.js#L21) (keydown) |
 | JavaScript: DOM ve olaylar | JSON verisinden createElement ile dinamik öğeler | [js/ui/dom.js, 21. satır](js/ui/dom.js#L21) (el())<br>[js/ui/countries-page.js, 56. satır](js/ui/countries-page.js#L56) (ülke kartı) |
