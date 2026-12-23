@@ -18,7 +18,13 @@ test('fetchJson: rejects with HttpError on a non-2xx status', async () => {
 test('fetchJson: aborts a request that exceeds the timeout', async () => {
   /** @param {string} _url @param {RequestInit} [init] */
   const neverAnswers = (_url, init) => new Promise((_resolve, reject) => {
-    init?.signal?.addEventListener('abort', () => reject(init.signal?.reason));
+    // AbortSignal.timeout does not keep Node alive (a real request's socket does); without
+    // this handle Node 22 ends the run and cancels this test and the ones after it
+    const socket = setTimeout(() => {}, 1000);
+    init?.signal?.addEventListener('abort', () => {
+      clearTimeout(socket);
+      reject(init.signal?.reason);
+    });
   });
   await assert.rejects(fetchJson('https://api.test/slow', { fetch: neverAnswers, timeoutMs: 20 }), { name: 'TimeoutError' });
 });
