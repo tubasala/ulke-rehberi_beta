@@ -37,18 +37,18 @@ satırı açar.
 | Katman | Gereksinim | Nerede (dosya, satır) |
 |---|---|---|
 | HTML | En az 3 ayrı sayfa ve tüm sayfalarda ortak gezinme menüsü | [index.html, 52. satır](index.html#L52) (menü (5 sayfada aynı))<br>[countries.html, 41. satır](countries.html#L41)<br>[quiz.html, 41. satır](quiz.html#L41)<br>[compare.html, 41. satır](compare.html#L41)<br>[contact.html, 41. satır](contact.html#L41) |
-| HTML | Anlamsal etiketler: header, nav, main, section, article, footer | [index.html, 49. satır](index.html#L49) (header)<br>[index.html, 67. satır](index.html#L67) (main)<br>[index.html, 68. satır](index.html#L68) (section)<br>[index.html, 87. satır](index.html#L87) (article)<br>[index.html, 131. satır](index.html#L131) (footer) |
+| HTML | Anlamsal etiketler: header, nav, main, section, article, footer | [index.html, 49. satır](index.html#L49) (header)<br>[index.html, 67. satır](index.html#L67) (main)<br>[index.html, 68. satır](index.html#L68) (section)<br>[index.html, 87. satır](index.html#L87) (article)<br>[index.html, 132. satır](index.html#L132) (footer) |
 | HTML | meta viewport etiketi | [index.html, 5. satır](index.html#L5) |
 | HTML | Doğrulama nitelikli form (required, type="email", minlength) | [contact.html, 66. satır](contact.html#L66) (required, minlength)<br>[contact.html, 71. satır](contact.html#L71) (type="email") |
 | HTML | Görsellerde anlamlı alt metin | [quiz.html, 67. satır](quiz.html#L67) (statik)<br>[js/ui/countries-page.js, 74. satır](js/ui/countries-page.js#L74) (dinamik (ör. "Almanya bayrağı")) |
 | CSS | Tek bir harici stil dosyası | [index.html, 31. satır](index.html#L31) |
 | CSS | Flexbox | [css/style.css, 156. satır](css/style.css#L156) (.site-header) |
 | CSS | CSS Grid | [css/style.css, 338. satır](css/style.css#L338) (.grid (ülke kartları))<br>[css/style.css, 564. satır](css/style.css#L564) (.hero-inner) |
-| CSS | En az iki kırılma noktalı medya sorgusu (telefon, tablet, masaüstü) | [css/style.css, 1118. satır](css/style.css#L1118) (tablet)<br>[css/style.css, 1136. satır](css/style.css#L1136) (telefon) |
-| CSS | Mobilde açılıp kapanan menü | [css/style.css, 1149. satır](css/style.css#L1149) (CSS)<br>[js/ui/shell.js, 17. satır](js/ui/shell.js#L17) (JS) |
+| CSS | En az iki kırılma noktalı medya sorgusu (telefon, tablet, masaüstü) | [css/style.css, 1193. satır](css/style.css#L1193) (tablet)<br>[css/style.css, 1211. satır](css/style.css#L1211) (telefon) |
+| CSS | Mobilde açılıp kapanan menü | [css/style.css, 1224. satır](css/style.css#L1224) (CSS)<br>[js/ui/shell.js, 17. satır](js/ui/shell.js#L17) (JS) |
 | CSS | CSS değişkenleri (:root) | [css/style.css, 11. satır](css/style.css#L11) |
 | CSS | Geçiş (transition) ve animasyon | [css/style.css, 235. satır](css/style.css#L235) (transition)<br>[css/style.css, 471. satır](css/style.css#L471) (@keyframes) |
-| CSS | :hover ve :focus durumları | [css/style.css, 1084. satır](css/style.css#L1084) (:hover)<br>[css/style.css, 125. satır](css/style.css#L125) (:focus-visible)<br>[css/style.css, 1071. satır](css/style.css#L1071) (:focus) |
+| CSS | :hover ve :focus durumları | [css/style.css, 1154. satır](css/style.css#L1154) (:hover)<br>[css/style.css, 125. satır](css/style.css#L125) (:focus-visible)<br>[css/style.css, 1141. satır](css/style.css#L1141) (:focus) |
 | JavaScript: DOM ve olaylar | Harici .js dosyası, satır içi olay (onclick) yok | [index.html, 45. satır](index.html#L45) |
 | JavaScript: DOM ve olaylar | addEventListener ile en az 3 farklı olay | [js/ui/shell.js, 20. satır](js/ui/shell.js#L20) (click)<br>[js/ui/countries-page.js, 106. satır](js/ui/countries-page.js#L106) (input)<br>[js/ui/countries-page.js, 107. satır](js/ui/countries-page.js#L107) (change)<br>[js/ui/contact-page.js, 55. satır](js/ui/contact-page.js#L55) (submit)<br>[js/ui/shell.js, 21. satır](js/ui/shell.js#L21) (keydown) |
 | JavaScript: DOM ve olaylar | JSON verisinden createElement ile dinamik öğeler | [js/ui/dom.js, 21. satır](js/ui/dom.js#L21) (el())<br>[js/ui/countries-page.js, 56. satır](js/ui/countries-page.js#L56) (ülke kartı) |

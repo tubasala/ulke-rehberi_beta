@@ -133,6 +133,7 @@ test.describe('home', () => {
   test('facts open with credited photos and sources; five places are listed', async ({ page }) => {
     await page.goto('/index.html?lang=en');
     await expect(page.locator('#placeList li')).toHaveCount(5);
+    await expect(page.locator('#placeList .place-photo img')).toHaveCount(5);
     await page.locator('#factList button').first().click();
     const dialog = page.locator('#factDialog');
     // The first fact has two Wikipedia articles; the stub returns one photo for each

@@ -1,5 +1,6 @@
 // Home: little-known-facts cards with a details dialog (photos with credits, sources) and the
-// daily list of five must-see places.
+// daily list of five must-see places
+// with their Wikipedia photos.
 import { pickDailyItems } from '../core/daily.js';
 import { FACTS } from '../content/facts.js';
 import { PLACES } from '../content/places.js';
@@ -103,9 +104,20 @@ export function mountFacts({ photos, i18n }) {
   byId('placeList').append(...pickDailyItems(PLACES, PLACES_PER_DAY, today).map(place => {
     const text = place.text[locale];
     const item = el('li');
-    const body = el('div');
+    const body = el('div', null, 'place-body');
+    const media = el('div', null, 'place-media');
     body.append(el('h3', text.name), countryLine(place.countries, i18n), el('p', text.text));
-    item.append(body);
+    item.append(body, media);
+    // The photo is an extra: without one the text stands on its own. The article's photo list
+    // is used because its lead image is sometimes a map.
+    photos.getPhotos([place.text.en.name.replace(/ /g, '_')], 1).then(([photo]) => {
+      if (!photo) return;
+      const alt = t('visit.photoAlt', { place: text.name });
+      const link = externalLink(photo.sourceUrl, '', 'place-photo');
+      link.setAttribute('aria-label', t('facts.photoSourceLabel', { alt }));
+      link.append(image(photo.src, alt, { lazy: true }));
+      media.append(link);
+    });
     return item;
   }));
 }
