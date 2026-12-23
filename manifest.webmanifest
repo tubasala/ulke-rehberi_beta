@@ -1,0 +1,17 @@
+{
+  "name": "Dünya Rehberi",
+  "short_name": "Dünya Rehberi",
+  "description": "Günün ülkesi, bayrak oyunu, ülke karşılaştırma ve dünya saatleri.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf9f6",
+  "theme_color": "#2d5a27",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

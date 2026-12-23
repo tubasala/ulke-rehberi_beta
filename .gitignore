@@ -1,0 +1,12 @@
+# IDE
+.idea/
+.vscode/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
+test-results/
+playwright-report/
+dist/

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://flagcdn.com https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self' https://geocoding-api.open-meteo.com https://api.open-meteo.com https://api.worldbank.org https://tr.wikipedia.org https://en.wikipedia.org; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title data-i18n="quiz.title">Dünya Rehberi – Bayrak oyunu</title>
+  <meta name="description" content="10 soruluk bayrak bilmece oyunu: bayrağı gör, doğru ülkeyi seç." data-i18n-attr="content:quiz.description">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#2D5A27">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="canonical" href="https://tubasala.github.io/ulke-rehberi_beta/quiz.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dünya Rehberi">
+  <meta property="og:title" content="Dünya Rehberi – Bayrak oyunu">
+  <meta property="og:description" content="10 soruluk bayrak bilmece oyunu: bayrağı gör, doğru ülkeyi seç.">
+  <meta property="og:url" content="https://tubasala.github.io/ulke-rehberi_beta/quiz.html">
+  <meta property="og:image" content="https://tubasala.github.io/ulke-rehberi_beta/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dünya Rehberi: yeşil zemin üzerinde site adı ve dünya simgesi">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&amp;family=DM+Sans:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme-init.js"></script>
+  <script src="js/file-notice.js" defer></script>
+  <script type="module" src="js/pages/quiz.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="site.skip">İçeriğe geç</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" data-i18n="site.name">Dünya Rehberi</a>
+    <button id="menuButton" class="icon-btn menu-btn" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menüyü aç/kapat" data-i18n-attr="aria-label:nav.toggle">☰</button>
+    <nav id="mainNav" class="main-nav" aria-label="Ana menü" data-i18n-attr="aria-label:nav.label">
+      <ul class="nav-links">
+        <li><a href="index.html" data-i18n="nav.home">Ana sayfa</a></li>
+        <li><a href="countries.html" data-i18n="nav.countries">Ülkeler</a></li>
+        <li><a href="quiz.html" aria-current="page" data-i18n="nav.quiz">Bayrak oyunu</a></li>
+        <li><a href="compare.html" data-i18n="nav.compare">Karşılaştır</a></li>
+        <li><a href="contact.html" data-i18n="nav.contact">İletişim</a></li>
+      </ul>
+      <div class="nav-tools">
+        <a id="languageSwitch" class="icon-btn" href="?lang=en" hreflang="en" lang="en" data-i18n="lang.switch">English</a>
+        <button id="themeButton" class="icon-btn" type="button" aria-pressed="false" aria-label="Karanlık mod" data-i18n-attr="aria-label:theme.toggle">◐</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <h1 data-i18n="quiz.heading">Bayrak oyunu</h1>
+    <p data-i18n="quiz.intro">10 bayrak, her biri için 4 seçenek. Kaçını bilebilirsin?</p>
+    <p id="quizStatus" class="status" role="status" data-i18n="common.loading">Yükleniyor…</p>
+
+    <article id="quizPlay" class="game" aria-labelledby="quizProgress" hidden>
+      <div class="score-bar">
+        <h2 id="quizProgress" class="score-item">Soru 1 / 10</h2>
+        <span id="quizScore"></span>
+        <span id="quizBest"></span>
+      </div>
+      <img id="quizFlag" class="game-flag" src="favicon.svg" alt="Tahmin edilecek bayrak" width="320" height="213" data-i18n-attr="alt:quiz.flagAlt">
+      <div id="quizOptions" class="opts" role="group" aria-label="Seçenekler" data-i18n-attr="aria-label:quiz.optionsLabel"></div>
+      <p id="quizFeedback" class="feedback" role="status"></p>
+      <button id="quizNext" class="btn" type="button" hidden></button>
+    </article>
+
+    <section id="quizResult" class="game" aria-labelledby="quizResultTitle" hidden>
+      <h2 id="quizResultTitle" data-i18n="quiz.heading">Bayrak oyunu</h2>
+      <p id="quizResultText"></p>
+      <button id="quizAgain" class="btn" type="button" data-i18n="quiz.again">Tekrar oyna</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="footer.credits">Veriler: REST Countries, Open-Meteo, Vikipedi ve Dünya Bankası. CEN303 final projesi.</p>
+  </footer>
+</body>
+</html>
